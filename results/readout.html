@@ -1,0 +1,11 @@
+<!doctype html><meta charset='utf-8'><body style='font-family:sans-serif;max-width:760px;margin:2em auto'><h2>Experiment readout: advertising exposure test (Criteo Uplift v2.1)</h2>
+<p>13,979,592 users, 85% planned to treatment.</p>
+<h3>1. Checks before reading</h3><ul>
+<li>Sample ratio: observed 85.0000% to treatment, chi-square p = 0.999: <b style="color:#1a7f37">pass</b>.</li>
+<li>A/A inside control: visit difference 0.00055 (p = 0.04): <b style="color:#1a7f37">pass</b>.</li>
+<li>Covariate balance: largest standardised difference 0.049; a classifier predicts the arm with AUC 0.5078 against 0.5020 on shuffled labels: <b style="color:#b42318">fail</b>.</li></ul>
+<h3>2. Result</h3>
+<p>Visit rate 3.82% in control and 4.85% with ads: +1.03 points (95% CI 1.01 to 1.06). Adjusted for the 12 pre-treatment features: +0.70 points (CI 0.67 to 0.72).</p>
+<p>Holm-adjusted p-values: visit 0.0e+00, conversion 0.0e+00, conv_per_visit 0.0e+00.</p>
+<h3>3. Decision and caveats</h3>
+<p><b>Do not ship on this number alone.</b> The arms differ before treatment, so the raw and the adjusted effects disagree (1.03 vs 0.70 points). Both are positive and far from zero, so the direction is safe; the size is not. Ask for the assignment log (test identifier and split per test) before quoting a lift.</p></body>

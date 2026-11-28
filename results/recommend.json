@@ -1,0 +1,311 @@
+{
+ "cards": [
+  {
+   "id": "flat_cashback",
+   "name_en": "No-fee flat cash back",
+   "name_pt": "Cashback fixo sem anuidade",
+   "reward_rate": 0.015,
+   "annual_fee": 0,
+   "apr_min": 0.2,
+   "apr_max": 0.29,
+   "intro_months": 0,
+   "bt_fee": 0.0
+  },
+  {
+   "id": "premium_rewards",
+   "name_en": "Premium rewards",
+   "name_pt": "Recompensas premium",
+   "reward_rate": 0.025,
+   "annual_fee": 95,
+   "apr_min": 0.21,
+   "apr_max": 0.28,
+   "intro_months": 0,
+   "bt_fee": 0.0
+  },
+  {
+   "id": "balance_transfer",
+   "name_en": "0% intro balance transfer",
+   "name_pt": "Transfer\u00c3\u00aancia de saldo com 0% inicial",
+   "reward_rate": 0.0,
+   "annual_fee": 0,
+   "apr_min": 0.18,
+   "apr_max": 0.28,
+   "intro_months": 15,
+   "bt_fee": 0.03
+  },
+  {
+   "id": "low_rate",
+   "name_en": "Low-rate card (credit union style)",
+   "name_pt": "Cart\u00c3\u00a3o de juro baixo (estilo cooperativa)",
+   "reward_rate": 0.0,
+   "annual_fee": 0,
+   "apr_min": 0.12,
+   "apr_max": 0.18,
+   "intro_months": 0,
+   "bt_fee": 0.0
+  },
+  {
+   "id": "secured_starter",
+   "name_en": "Secured starter card",
+   "name_pt": "Cart\u00c3\u00a3o inicial com garantia",
+   "reward_rate": 0.01,
+   "annual_fee": 0,
+   "apr_min": 0.26,
+   "apr_max": 0.3,
+   "intro_months": 0,
+   "bt_fee": 0.0
+  }
+ ],
+ "apr_position": {
+  ">760": 0.0,
+  "720-760": 0.25,
+  "680-719": 0.5,
+  "620-679": 0.75,
+  "<620": 1.0,
+  "don't know": 0.75
+ },
+ "regret": {
+  "0": {
+   "lowest_apr": {
+    "mean_regret": 551.988921,
+    "p90_regret": 1099.475,
+    "share_negative_ev": 0.634333
+   },
+   "highest_reward": {
+    "mean_regret": 351.107659,
+    "p90_regret": 1328.490798,
+    "share_negative_ev": 0.370667
+   },
+   "value_ignoring_approval": {
+    "mean_regret": 56.965293,
+    "p90_regret": 214.075142,
+    "share_negative_ev": 0.359667
+   },
+   "n_profiles": 3000,
+   "denial_cost": 0
+  },
+  "25": {
+   "lowest_apr": {
+    "mean_regret": 553.316749,
+    "p90_regret": 1099.475,
+    "share_negative_ev": 1.0
+   },
+   "highest_reward": {
+    "mean_regret": 352.435487,
+    "p90_regret": 1331.688473,
+    "share_negative_ev": 0.378667
+   },
+   "value_ignoring_approval": {
+    "mean_regret": 58.293121,
+    "p90_regret": 218.455601,
+    "share_negative_ev": 0.368
+   },
+   "n_profiles": 3000,
+   "denial_cost": 25
+  },
+  "100": {
+   "lowest_apr": {
+    "mean_regret": 558.019196,
+    "p90_regret": 1099.475,
+    "share_negative_ev": 1.0
+   },
+   "highest_reward": {
+    "mean_regret": 357.137934,
+    "p90_regret": 1346.639013,
+    "share_negative_ev": 0.399
+   },
+   "value_ignoring_approval": {
+    "mean_regret": 62.995568,
+    "p90_regret": 232.085984,
+    "share_negative_ev": 0.383
+   },
+   "n_profiles": 3000,
+   "denial_cost": 100
+  }
+ },
+ "examples": [
+  {
+   "band": ">760",
+   "p": 0.97,
+   "rank": [
+    {
+     "id": "balance_transfer",
+     "rewards": 0.0,
+     "fee": 0,
+     "interest": 0.0,
+     "bt_fee": 90.0,
+     "apr": 0.18,
+     "value": -90.0,
+     "p": 0.97,
+     "ev": -88.05
+    },
+    {
+     "id": "premium_rewards",
+     "rewards": 450.0,
+     "fee": 95,
+     "interest": 630.0,
+     "bt_fee": 0.0,
+     "apr": 0.21,
+     "value": -275.0,
+     "p": 0.97,
+     "ev": -267.5
+    },
+    {
+     "id": "flat_cashback",
+     "rewards": 270.0,
+     "fee": 0,
+     "interest": 600.0,
+     "bt_fee": 0.0,
+     "apr": 0.2,
+     "value": -330.0,
+     "p": 0.97,
+     "ev": -320.85
+    },
+    {
+     "id": "low_rate",
+     "rewards": 0.0,
+     "fee": 0,
+     "interest": 360.0,
+     "bt_fee": 0.0,
+     "apr": 0.12,
+     "value": -360.0,
+     "p": 0.97,
+     "ev": -349.95
+    },
+    {
+     "id": "secured_starter",
+     "rewards": 180.0,
+     "fee": 0,
+     "interest": 780.0,
+     "bt_fee": 0.0,
+     "apr": 0.26,
+     "value": -600.0,
+     "p": 0.97,
+     "ev": -582.75
+    }
+   ]
+  },
+  {
+   "band": "680-719",
+   "p": 0.83,
+   "rank": [
+    {
+     "id": "balance_transfer",
+     "rewards": 0.0,
+     "fee": 0,
+     "interest": 0.0,
+     "bt_fee": 90.0,
+     "apr": 0.23,
+     "value": -90.0,
+     "p": 0.83,
+     "ev": -78.95
+    },
+    {
+     "id": "premium_rewards",
+     "rewards": 450.0,
+     "fee": 95,
+     "interest": 735.0,
+     "bt_fee": 0.0,
+     "apr": 0.245,
+     "value": -380.0,
+     "p": 0.83,
+     "ev": -319.65
+    },
+    {
+     "id": "low_rate",
+     "rewards": 0.0,
+     "fee": 0,
+     "interest": 450.0,
+     "bt_fee": 0.0,
+     "apr": 0.15,
+     "value": -450.0,
+     "p": 0.83,
+     "ev": -377.75
+    },
+    {
+     "id": "flat_cashback",
+     "rewards": 270.0,
+     "fee": 0,
+     "interest": 735.0,
+     "bt_fee": 0.0,
+     "apr": 0.245,
+     "value": -465.0,
+     "p": 0.83,
+     "ev": -390.2
+    },
+    {
+     "id": "secured_starter",
+     "rewards": 180.0,
+     "fee": 0,
+     "interest": 840.0,
+     "bt_fee": 0.0,
+     "apr": 0.28,
+     "value": -660.0,
+     "p": 0.83,
+     "ev": -552.05
+    }
+   ]
+  },
+  {
+   "band": "<620",
+   "p": 0.4,
+   "rank": [
+    {
+     "id": "balance_transfer",
+     "rewards": 0.0,
+     "fee": 0,
+     "interest": 0.0,
+     "bt_fee": 90.0,
+     "apr": 0.28,
+     "value": -90.0,
+     "p": 0.4,
+     "ev": -51.0
+    },
+    {
+     "id": "premium_rewards",
+     "rewards": 450.0,
+     "fee": 95,
+     "interest": 840.0,
+     "bt_fee": 0.0,
+     "apr": 0.28,
+     "value": -485.0,
+     "p": 0.4,
+     "ev": -209.0
+    },
+    {
+     "id": "low_rate",
+     "rewards": 0.0,
+     "fee": 0,
+     "interest": 540.0,
+     "bt_fee": 0.0,
+     "apr": 0.18,
+     "value": -540.0,
+     "p": 0.4,
+     "ev": -231.0
+    },
+    {
+     "id": "flat_cashback",
+     "rewards": 270.0,
+     "fee": 0,
+     "interest": 870.0,
+     "bt_fee": 0.0,
+     "apr": 0.29,
+     "value": -600.0,
+     "p": 0.4,
+     "ev": -255.0
+    },
+    {
+     "id": "secured_starter",
+     "rewards": 180.0,
+     "fee": 0,
+     "interest": 900.0,
+     "bt_fee": 0.0,
+     "apr": 0.3,
+     "value": -720.0,
+     "p": 0.4,
+     "ev": -303.0
+    }
+   ]
+  }
+ ]
+}

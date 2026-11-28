@@ -1,0 +1,15 @@
+{
+  "note": "Example card types with example terms for the calculator. Not real products; edit freely.",
+  "cards": [
+    {"id": "flat_cashback", "name_en": "No-fee flat cash back", "name_pt": "Cashback fixo sem anuidade",
+     "reward_rate": 0.015, "annual_fee": 0, "apr_min": 0.20, "apr_max": 0.29, "intro_months": 0, "bt_fee": 0.0},
+    {"id": "premium_rewards", "name_en": "Premium rewards", "name_pt": "Recompensas premium",
+     "reward_rate": 0.025, "annual_fee": 95, "apr_min": 0.21, "apr_max": 0.28, "intro_months": 0, "bt_fee": 0.0},
+    {"id": "balance_transfer", "name_en": "0% intro balance transfer", "name_pt": "Transferência de saldo com 0% inicial",
+     "reward_rate": 0.0, "annual_fee": 0, "apr_min": 0.18, "apr_max": 0.28, "intro_months": 15, "bt_fee": 0.03},
+    {"id": "low_rate", "name_en": "Low-rate card (credit union style)", "name_pt": "Cartão de juro baixo (estilo cooperativa)",
+     "reward_rate": 0.0, "annual_fee": 0, "apr_min": 0.12, "apr_max": 0.18, "intro_months": 0, "bt_fee": 0.0},
+    {"id": "secured_starter", "name_en": "Secured starter card", "name_pt": "Cartão inicial com garantia",
+     "reward_rate": 0.01, "annual_fee": 0, "apr_min": 0.26, "apr_max": 0.30, "intro_months": 0, "bt_fee": 0.0}
+  ]
+}

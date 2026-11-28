@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-card-marketplace-analytics"
+version = "0.1.0"
+description = "Approval odds, card recommendation and experiment reading for a credit card marketplace, on public data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rodrigo Hermont Ozon" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyarrow>=14", "scipy>=1.11", "statsmodels>=0.14", "scikit-learn>=1.4",
+                "duckdb>=1", "deltalake>=0.18", "pyyaml>=6", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyspark>=3.5,<4", "mlflow>=2.10"]
+
+[tool.setuptools.packages.find]
+include = ["ccm*"]
+
+[tool.setuptools.package-data]
+ccm = ["catalog_example.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

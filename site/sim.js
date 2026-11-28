@@ -1,0 +1,266 @@
+/* Interactive part of the credit card marketplace case. Plain JavaScript + Chart.js, from data.json
+   (python -m ccm.cli all; python tools/export_site.py site). The approval odds, card value, sample size
+   and mSPRT functions are ports of ccm/approval.py, ccm/recommend.py and ccm/experiment.py, checked
+   against them in CI (tests/check_js.js). */
+(function () {
+  'use strict';
+  var M = {};
+  function erfc(x) {
+    var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  M.ncdf = function (x) { return 0.5 * erfc(-x / Math.SQRT2); };
+  M.nppf = function (p) { var lo = -40, hi = 40; for (var i = 0; i < 200; i++) { var m = (lo + hi) / 2; if (M.ncdf(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; };
+  var BANDS = ['<620', '620-679', '680-719', '720-760', "don't know"];
+  // x: {band, has_card, maxed, late30, able2000 (0-1), balance ($), other_apps}
+  M.design = function (x) {
+    var b = BANDS.map(function (k) { return x.band === k ? 1 : 0; });
+    var bal = x.has_card ? Math.min(Math.max(x.balance, 0), 200000) : 0;
+    return [1].concat(b, [x.has_card ? 1 : 0, x.maxed ? 1 : 0, x.late30 ? 1 : 0, x.able2000, Math.log1p(bal), x.other_apps]);
+  };
+  M.rawOdds = function (x, coef) {
+    var d = M.design(x), s = 0;
+    for (var i = 0; i < d.length; i++) s += coef[i] * d[i];
+    return 1 / (1 + Math.exp(-s));
+  };
+  M.iso = function (p, xs, ys) {                       // sklearn IsotonicRegression.predict: clip, then linear interpolation
+    if (p <= xs[0]) return ys[0];
+    if (p >= xs[xs.length - 1]) return ys[ys.length - 1];
+    var i = 1; while (xs[i] < p) i++;
+    var x0 = xs[i - 1], x1 = xs[i];
+    if (x1 === x0) return ys[i];
+    return ys[i - 1] + (ys[i] - ys[i - 1]) * (p - x0) / (x1 - x0);
+  };
+  M.odds = function (x, mdl) { return M.iso(M.rawOdds(x, mdl.coef), mdl.iso_x, mdl.iso_y); };
+  var APRPOS = {'>760': 0, '720-760': 0.25, '680-719': 0.5, '620-679': 0.75, '<620': 1, "don't know": 0.75};
+  M.annualValue = function (card, band, spend, revolving) {
+    var apr = card.apr_min + APRPOS[band] * (card.apr_max - card.apr_min);
+    var intro = Math.min(card.intro_months || 0, 12);
+    var rewards = card.reward_rate * 12 * spend, interest = apr * revolving * (12 - intro) / 12;
+    var bt = intro > 0 ? (card.bt_fee || 0) * revolving : 0;
+    return {rewards: rewards, fee: card.annual_fee, interest: interest, bt_fee: bt, apr: apr, value: rewards - card.annual_fee - interest - bt};
+  };
+  M.ev = function (value, p, denial) { return p * value - (1 - p) * denial; };
+  M.nTotal = function (base, mdeAbs, alpha, power, shareT, vr) {
+    var za = M.nppf(1 - alpha / 2), zb = M.nppf(power), p1 = base + mdeAbs;
+    var v = base * (1 - base) / (1 - shareT) + p1 * (1 - p1) / shareT;
+    return Math.ceil((za + zb) * (za + zb) * v * (1 - vr) / (mdeAbs * mdeAbs));
+  };
+  M.msprt = function (diff, v, tau2) { return Math.sqrt(v / (v + tau2)) * Math.exp(tau2 * diff * diff / (2 * v * (v + tau2))); };
+  if (typeof module !== 'undefined') { module.exports = M; return; }
+
+  var root = document.getElementById('ccm-app');
+  if (!root) return;
+  var PT = (document.documentElement.lang || '').toLowerCase().indexOf('pt') === 0;
+  var T = PT ? {
+    tabs: ['Chance de aprovação e cartões', 'Desenhe o experimento', 'Leia o experimento', 'Funil e coortes'],
+    loading: 'Carregando...', band: 'Faixa de score (autodeclarada)', bands: ['abaixo de 620', '620 a 679', '680 a 719', '720 a 760', 'acima de 760', 'não sei'],
+    hasCard: 'Já tem cartão', maxed: 'Estourou o limite nos últimos 12 meses', late: 'Atraso acima de 30 dias nos últimos 12 meses',
+    able: 'Chance de conseguir US$ 2.000 em um mês (%)', bal: 'Saldo atual nos cartões (US$)', apps: 'Outros pedidos de crédito no ano',
+    spend: 'Gasto mensal no cartão (US$)', rev: 'Saldo que fica rotativo (US$)', denial: 'Custo de uma negação (US$)', yes: 'sim', no: 'não',
+    odds: 'Chance de aprovação', oddsS: function (b, o, lo, hi) { return 'faixa ' + b + ': no teste 2024 a 2025, ' + o + ' dos pedidos nesta faixa foram aprovados (' + lo + ' a ' + hi + ')'; },
+    bandName: {low: 'baixa', medium: 'média', high: 'alta'},
+    card: 'Cartão', apr: 'Juro anual', rewards: 'Recompensa', fee: 'Anuidade', interest: 'Juros', value: 'Valor no 1º ano', ev: 'Valor esperado',
+    why: 'Por quê', dont: 'Nenhum cartão tem valor esperado positivo para este perfil: a melhor recomendação é não pedir agora.',
+    catNote: 'Tipos de cartão com termos de exemplo, não produtos reais (veja Limites). A chance é a de um pedido genérico de cartão.',
+    base: 'Taxa de visita no controle (%)', mde: 'Menor efeito que importa (% relativo)', alpha: 'Alfa', power: 'Poder', share: 'Parcela no tratamento (%)',
+    vr: 'Redução de variância do CUPED (%)', traffic: 'Usuários por dia', need: 'Usuários necessários', days: 'Dias de teste', without: 'sem CUPED',
+    srm: 'Divisão observada', srmS: 'qui-quadrado p', aa: 'A/A no controle', bal: 'Balanço das covariáveis', balS: 'maior diferença padronizada',
+    pred: 'Prever o braço pelas covariáveis', raw: 'Efeito na visita, sem ajuste', adj: 'Efeito na visita, ajustado', conv: 'Efeito na conversão',
+    looks: 'Número de olhadas', fpr: 'Taxa de falso positivo', fixed: 'Teste fixo parado no primeiro p < 0,05', msprt: 'mSPRT (sempre válido)',
+    seqT: 'O efeito real ao longo do teste', usersSeen: 'Usuários vistos', fixedCI: 'IC 95% fixo', cs: 'Sequência de confiança', est: 'Estimativa',
+    qiniT: 'Curva Qini (visitas incrementais por usuário, amostra de teste)', frac: 'Parcela tratada', rand: 'Aleatório', budget: 'Orçamento', per1000: 'Visitas a mais por 1.000 tratados',
+    hill: 'Hillstrom: e-mail contra nenhum e-mail (ajustado, p de Holm)', metric: 'Métrica', arm: 'Braço', effect: 'Efeito', pHolm: 'p (Holm)',
+    mens: 'E-mail masculino', womens: 'E-mail feminino', visit: 'visita', conversion: 'conversão', spend_w: 'gasto (winsorizado)',
+    funnelT: 'Funil por onda da pesquisa (ponderado)', approval: 'Aprovação entre quem pediu', applied: 'Pediu cartão', disc: 'Desistiu por esperar negação',
+    ns: 'North star: aprovados por pessoa com necessidade de crédito', sloos: 'Bancos apertando o crédito de cartão (SLOOS, % líquido, eixo direito)',
+    bandT: 'Por faixa de score', segT: 'Segmentos (classes latentes)', share2: 'Parcela', appr: 'Aprovação', belT: 'O que as pessoas acham contra o que acontece',
+    belief: 'Chance que a pessoa declara', obs: 'Aprovação observada depois', model: 'Modelo', n: 'n'
+  } : {
+    tabs: ['Approval odds and cards', 'Design the experiment', 'Read the experiment', 'Funnel and cohorts'],
+    loading: 'Loading...', band: 'Credit score band (self-reported)', bands: ['below 620', '620 to 679', '680 to 719', '720 to 760', 'above 760', "don't know"],
+    hasCard: 'Already has a card', maxed: 'Maxed out a card in the past 12 months', late: 'Payment 30+ days late in the past 12 months',
+    able: 'Chance of raising US$ 2,000 within a month (%)', bal: 'Current card balance (US$)', apps: 'Other credit applications this year',
+    spend: 'Monthly card spend (US$)', rev: 'Balance carried month to month (US$)', denial: 'Cost of a denial (US$)', yes: 'yes', no: 'no',
+    odds: 'Approval odds', oddsS: function (b, o, lo, hi) { return b + ' band: in the 2024 to 2025 test, ' + o + ' of applications in this band were approved (' + lo + ' to ' + hi + ')'; },
+    bandName: {low: 'low', medium: 'medium', high: 'high'},
+    card: 'Card', apr: 'APR', rewards: 'Rewards', fee: 'Annual fee', interest: 'Interest', value: 'First-year value', ev: 'Expected value',
+    why: 'Why', dont: 'No card has a positive expected value for this profile: the best recommendation is not to apply now.',
+    catNote: 'Card types with example terms, not real products (see Limits). The odds are those of a generic card application.',
+    base: 'Control visit rate (%)', mde: 'Smallest effect that matters (% relative)', alpha: 'Alpha', power: 'Power', share: 'Share in treatment (%)',
+    vr: 'CUPED variance reduction (%)', traffic: 'Users per day', need: 'Users needed', days: 'Days of testing', without: 'without CUPED',
+    srm: 'Observed split', srmS: 'chi-square p', aa: 'A/A inside control', bal: 'Covariate balance', balS: 'largest standardised difference',
+    pred: 'Predicting the arm from covariates', raw: 'Visit effect, unadjusted', adj: 'Visit effect, adjusted', conv: 'Conversion effect',
+    looks: 'Number of looks', fpr: 'False positive rate', fixed: 'Fixed test stopped at first p < 0.05', msprt: 'mSPRT (always valid)',
+    seqT: 'The real effect as the test runs', usersSeen: 'Users seen', fixedCI: 'Fixed 95% CI', cs: 'Confidence sequence', est: 'Estimate',
+    qiniT: 'Qini curve (incremental visits per user, held-out sample)', frac: 'Share treated', rand: 'Random', budget: 'Budget', per1000: 'Extra visits per 1,000 treated',
+    hill: 'Hillstrom: e-mail against no e-mail (adjusted, Holm p)', metric: 'Metric', arm: 'Arm', effect: 'Effect', pHolm: 'p (Holm)',
+    mens: "Men's e-mail", womens: "Women's e-mail", visit: 'visit', conversion: 'conversion', spend_w: 'spend (winsorised)',
+    funnelT: 'Funnel by survey wave (weighted)', approval: 'Approval among applicants', applied: 'Applied for a card', disc: 'Discouraged (expected a denial)',
+    ns: 'North star: approvals per person with a credit need', sloos: 'Banks tightening card credit (SLOOS, net %, right axis)',
+    bandT: 'By score band', segT: 'Segments (latent classes)', share2: 'Share', appr: 'Approval', belT: 'What people expect against what happens',
+    belief: 'Stated chance', obs: 'Approval observed later', model: 'Model', n: 'n'
+  };
+  var C = {teal: '#0f766e', amber: '#b45309', blue: '#1d4ed8', red: '#b42318', grey: '#6b7280', violet: '#6d28d9'};
+  var D, charts = {};
+  function el(tag, attrs, html) { var e = document.createElement(tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function pct(x, d) { return x == null ? '-' : (100 * x).toFixed(d == null ? 1 : d).replace('.', PT ? ',' : '.') + '%'; }
+  function num(x, d) { return x == null ? '-' : Number(x).toLocaleString(PT ? 'pt-BR' : 'en-US', {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0}); }
+  function usd(x) { return (x < 0 ? '-' : '') + 'US$ ' + num(Math.abs(x)); }
+  function chart(id, cfg) { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
+  function cardBox(l, v, s) { return '<div class="ccm-card"><div class="ccm-card-l">' + l + '</div><div class="ccm-card-v">' + v + '</div>' + (s ? '<div class="ccm-card-s">' + s + '</div>' : '') + '</div>'; }
+  function ctl(label, input) { return '<label class="ccm-ctl"><span>' + label + '</span>' + input + '</label>'; }
+  function sel(id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; }
+  function nin(id, v, step, min, max) { return '<input type="number" id="' + id + '" value="' + v + '" step="' + step + '" min="' + min + '" max="' + max + '">'; }
+  function val(id) { return parseFloat(document.getElementById(id).value); }
+
+  // ---------- tab 1: approval odds and cards ----------
+  function tabOdds(p) {
+    var bandOpts = [['<620', T.bands[0]], ['620-679', T.bands[1]], ['680-719', T.bands[2]], ['720-760', T.bands[3]], ['>760', T.bands[4]], ["don't know", T.bands[5]]];
+    var yn = [[1, T.yes], [0, T.no]];
+    p.innerHTML = '<div class="ccm-ctls">' + ctl(T.band, sel('o-band', bandOpts, '680-719')) + ctl(T.hasCard, sel('o-card', yn, 1)) +
+      ctl(T.maxed, sel('o-max', yn, 0)) + ctl(T.late, sel('o-late', yn, 0)) + ctl(T.able, nin('o-able', 80, 5, 0, 100)) +
+      ctl(T.bal, nin('o-bal', 2500, 250, 0, 200000)) + ctl(T.apps, nin('o-apps', 0, 1, 0, 6)) + ctl(T.spend, nin('o-spend', 1500, 100, 0, 20000)) +
+      ctl(T.rev, nin('o-rev', 1000, 250, 0, 50000)) + ctl(T.denial, nin('o-den', 25, 5, 0, 500)) + '</div>' +
+      '<div class="ccm-cards" id="o-cards"></div><div id="o-table"></div><p class="ccm-note">' + T.catNote + '</p>';
+    p.querySelectorAll('input,select').forEach(function (e) { e.addEventListener('input', drawOdds); });
+    drawOdds();
+  }
+  function drawOdds() {
+    var band = document.getElementById('o-band').value;
+    var x = {band: band, has_card: val('o-card') === 1, maxed: val('o-max') === 1, late30: val('o-late') === 1,
+      able2000: Math.min(Math.max(val('o-able'), 0), 100) / 100, balance: val('o-bal') || 0, other_apps: Math.min(Math.max(val('o-apps') || 0, 0), 6)};
+    var pr = M.odds(x, D.approval.model), bands = D.approval.bands, bk = bands[0];
+    bands.forEach(function (b) { if (pr >= b.lo && pr < (b.hi >= 1 ? 1.01 : b.hi)) bk = b; });
+    document.getElementById('o-cards').innerHTML = cardBox(T.odds, pct(pr, 0), T.oddsS(T.bandName[bk.band], pct(bk.test_obs, 0), pct(bk.test_ci[0], 0), pct(bk.test_ci[1], 0)));
+    var spend = val('o-spend') || 0, rev = val('o-rev') || 0, den = val('o-den') || 0;
+    var rows = D.cards.map(function (c) { var v = M.annualValue(c, band, spend, rev); v.c = c; v.ev = M.ev(v.value, pr, den); return v; })
+      .sort(function (a, b) { return b.ev - a.ev; });
+    var h = '<table class="ccm-table"><thead><tr><th>' + T.card + '</th><th>' + T.apr + '</th><th>' + T.rewards + '</th><th>' + T.fee + '</th><th>' + T.interest +
+      '</th><th>' + T.value + '</th><th>' + T.ev + '</th><th>' + T.why + '</th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      var parts = [];
+      if (r.rewards > 0) parts.push((PT ? 'recompensa ' : 'rewards ') + usd(r.rewards));
+      if (r.interest > 0) parts.push((PT ? 'juros ' : 'interest ') + usd(-r.interest));
+      if (r.c.intro_months) parts.push((PT ? r.c.intro_months + ' meses sem juros' : r.c.intro_months + ' months at 0%'));
+      if (r.fee) parts.push((PT ? 'anuidade ' : 'fee ') + usd(-r.fee));
+      h += '<tr' + (i === 0 && r.ev > 0 ? ' class="best"' : '') + '><td>' + (PT ? r.c.name_pt : r.c.name_en) + '</td><td>' + pct(r.apr, 1) + '</td><td>' + usd(r.rewards) +
+        '</td><td>' + usd(r.fee) + '</td><td>' + usd(r.interest + r.bt_fee) + '</td><td>' + usd(r.value) + '</td><td><b>' + usd(r.ev) + '</b></td><td>' + parts.join(', ') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    if (rows[0].ev <= 0) h += '<p class="ccm-dec">' + T.dont + '</p>';
+    document.getElementById('o-table').innerHTML = h;
+  }
+
+  // ---------- tab 2: design ----------
+  function tabDesign(p) {
+    var e = D.experiment;
+    p.innerHTML = '<div class="ccm-ctls">' + ctl(T.base, nin('d-base', (100 * e.power.base).toFixed(2), 0.1, 0.1, 90)) + ctl(T.mde, nin('d-mde', 5, 0.5, 0.5, 100)) +
+      ctl(T.alpha, sel('d-alpha', [[0.01, '0.01'], [0.05, '0.05'], [0.1, '0.10']], 0.05)) + ctl(T.power, sel('d-power', [[0.8, '0.80'], [0.9, '0.90']], 0.8)) +
+      ctl(T.share, nin('d-share', 50, 5, 5, 95)) + ctl(T.vr, nin('d-vr', Math.round(100 * e.power.var_reduction), 1, 0, 90)) +
+      ctl(T.traffic, nin('d-traffic', 20000, 1000, 100, 10000000)) + '</div><div class="ccm-cards" id="d-cards"></div>';
+    p.querySelectorAll('input,select').forEach(function (x) { x.addEventListener('input', drawDesign); });
+    drawDesign();
+  }
+  function drawDesign() {
+    var base = val('d-base') / 100, mde = base * val('d-mde') / 100, a = val('d-alpha'), pw = val('d-power'), sh = val('d-share') / 100, vr = val('d-vr') / 100, tr = val('d-traffic');
+    var n0 = M.nTotal(base, mde, a, pw, sh, 0), n1 = M.nTotal(base, mde, a, pw, sh, vr);
+    document.getElementById('d-cards').innerHTML = cardBox(T.need, num(n1), num(n0) + ' ' + T.without) + cardBox(T.days, num(Math.ceil(n1 / tr)), num(Math.ceil(n0 / tr)) + ' ' + T.without);
+  }
+
+  // ---------- tab 3: read ----------
+  function tabRead(p) {
+    var c = D.experiment;
+    var maxSmd = Math.max.apply(null, c.balance.map(function (b) { return Math.abs(b.smd); }));
+    var v = c.effects.visit, a = c.cuped.visit.adjusted, cv = c.effects.conversion;
+    function ci(e) { return (PT ? 'IC 95% ' : '95% CI ') + (100 * e.ci[0]).toFixed(2) + (PT ? ' a ' : ' to ') + (100 * e.ci[1]).toFixed(2) + ' pp'; }
+    p.innerHTML = '<div class="ccm-cards">' +
+      cardBox(T.srm, pct(c.srm.observed_share, 4), T.srmS + ' = ' + c.srm.p.toFixed(3)) +
+      cardBox(T.aa, (100 * c.aa.visit.diff).toFixed(3) + ' pp', 'p = ' + c.aa.visit.p.toFixed(2)) +
+      cardBox(T.bal, maxSmd.toFixed(3), T.balS) +
+      cardBox(T.pred, 'AUC ' + c.predictability.auc.toFixed(4), (PT ? 'rótulos embaralhados: até ' : 'shuffled labels: up to ') + c.predictability.null_max.toFixed(4)) +
+      cardBox(T.raw, '+' + (100 * v.diff).toFixed(2) + ' pp', ci(v)) + cardBox(T.adj, '+' + (100 * a.diff).toFixed(2) + ' pp', ci(a)) +
+      cardBox(T.conv, '+' + (100 * cv.diff).toFixed(3) + ' pp', pct(cv.rel, 0) + (PT ? ' relativo' : ' relative')) + '</div>' +
+      '<div class="ccm-split"><div><h4>' + T.fpr + '</h4><div class="ccm-chart ccm-chart-s"><canvas id="r-peek"></canvas></div></div>' +
+      '<div><h4>' + T.seqT + '</h4><div class="ccm-chart ccm-chart-s"><canvas id="r-seq"></canvas></div></div></div>' +
+      '<div class="ccm-split"><div><h4>' + T.qiniT + '</h4><div class="ccm-chart ccm-chart-s"><canvas id="r-qini"></canvas></div></div><div id="r-pol"></div></div>' +
+      '<h4>' + T.hill + '</h4><div id="r-hill"></div>';
+    chart('r-peek', {type: 'line', data: {labels: c.peeking.map(function (r) { return r.looks; }), datasets: [
+      {label: T.fixed, data: c.peeking.map(function (r) { return 100 * r.fpr_fixed; }), borderColor: C.red, backgroundColor: C.red},
+      {label: T.msprt, data: c.peeking.map(function (r) { return 100 * r.fpr_msprt; }), borderColor: C.teal, backgroundColor: C.teal},
+      {label: '5%', data: c.peeking.map(function () { return 5; }), borderColor: C.grey, borderDash: [4, 4], pointRadius: 0}]},
+      options: {maintainAspectRatio: false, scales: {x: {title: {display: true, text: T.looks}}, y: {title: {display: true, text: T.fpr + ' (%)'}, min: 0}}}});
+    var s = c.sequential;
+    chart('r-seq', {type: 'line', data: {labels: s.n, datasets: [
+      {label: T.est, data: s.diff.map(function (d) { return 100 * d; }), borderColor: C.blue, pointRadius: 0},
+      {label: T.fixedCI, data: s.diff.map(function (d, i) { return 100 * (d - s.ci_fixed[i]); }), borderColor: C.red, borderDash: [4, 3], pointRadius: 0},
+      {label: T.cs, data: s.diff.map(function (d, i) { return 100 * (d - s.cs_half[i]); }), borderColor: C.teal, borderDash: [2, 2], pointRadius: 0},
+      {label: '0', data: s.n.map(function () { return 0; }), borderColor: C.grey, pointRadius: 0, borderWidth: 1}]},
+      options: {maintainAspectRatio: false, scales: {x: {title: {display: true, text: T.usersSeen}, ticks: {maxTicksLimit: 6}}, y: {title: {display: true, text: 'pp'}}},
+        plugins: {legend: {labels: {boxWidth: 12}}}}});
+    var h = c.hte, ds = [];
+    [['x_learner', 'X-learner', C.blue], ['dr_learner', 'DR-learner', C.violet]].forEach(function (k) {
+      ds.push({label: k[1], data: h[k[0]].qini.qini, borderColor: k[2], pointRadius: 0}); });
+    ds.push({label: T.rand, data: h.x_learner.qini.random, borderColor: C.grey, borderDash: [4, 4], pointRadius: 0});
+    chart('r-qini', {type: 'line', data: {labels: h.x_learner.qini.frac.map(function (f) { return Math.round(100 * f) + '%'; }), datasets: ds},
+      options: {maintainAspectRatio: false, scales: {x: {title: {display: true, text: T.frac}}}}});
+    var t = '<table class="ccm-table"><thead><tr><th>' + T.budget + '</th><th>X-learner</th><th>DR-learner</th><th>' + T.rand + '</th></tr></thead><tbody>';
+    h.x_learner.policy.forEach(function (r, i) {
+      t += '<tr><td>' + pct(r.budget, 0) + '</td><td>' + num(r.per_1000, 1) + '</td><td>' + num(h.dr_learner.policy[i].per_1000, 1) + '</td><td>' + num(h.random.policy[i].per_1000, 1) + '</td></tr>'; });
+    document.getElementById('r-pol').innerHTML = '<h4>' + T.per1000 + '</h4>' + t + '</tbody></table>';
+    var hl = D.hillstrom, ht = '<table class="ccm-table"><thead><tr><th>' + T.arm + '</th><th>' + T.metric + '</th><th>' + T.effect + '</th><th>' + T.pHolm + '</th></tr></thead><tbody>';
+    ['mens', 'womens'].forEach(function (arm) { ['visit', 'conversion', 'spend_w'].forEach(function (m) {
+      var e = hl.effects[arm][m].adjusted, ph = hl.holm[arm + ':' + m];
+      ht += '<tr><td>' + T[arm] + '</td><td>' + T[m] + '</td><td>' + (m === 'spend_w' ? 'US$ ' + e.diff.toFixed(3) : (100 * e.diff).toFixed(2) + ' pp') + '</td><td>' + (ph < 1e-4 ? '< 0.0001' : ph.toFixed(4)) + '</td></tr>'; }); });
+    document.getElementById('r-hill').innerHTML = ht + '</tbody></table>';
+  }
+
+  // ---------- tab 4: funnel ----------
+  function tabFunnel(p) {
+    var f = D.sce;
+    p.innerHTML = '<h4>' + T.funnelT + '</h4><div class="ccm-chart"><canvas id="f-wave"></canvas></div>' +
+      '<div class="ccm-split"><div><h4>' + T.bandT + '</h4><div class="ccm-chart ccm-chart-s"><canvas id="f-band"></canvas></div></div><div id="f-seg"></div></div>' +
+      '<h4>' + T.belT + '</h4><div id="f-bel"></div>';
+    var w = f.funnel_wave, lab = w.map(function (r) { var s = String(r.wave); return s.slice(0, 4) + '-' + s.slice(4); });
+    var sl = {}; (f.sloos || []).forEach(function (r) { sl[r.date.slice(0, 7)] = r.value; });
+    function sloosAt(s) { var y = +s.slice(0, 4), m = +s.slice(5); var q = Math.floor((m - 1) / 3) * 3 + 1; var k = y + '-' + (q < 10 ? '0' : '') + q; return sl[k] == null ? null : sl[k]; }
+    chart('f-wave', {type: 'line', data: {labels: lab, datasets: [
+      {label: T.approval, data: w.map(function (r) { return 100 * r.approval_rate; }), borderColor: C.teal, yAxisID: 'y'},
+      {label: T.ns, data: w.map(function (r) { return 100 * r.north_star; }), borderColor: C.blue, yAxisID: 'y'},
+      {label: T.applied, data: w.map(function (r) { return 100 * r.applied_card; }), borderColor: C.amber, yAxisID: 'y'},
+      {label: T.disc, data: w.map(function (r) { return r.wave === 201310 ? null : 100 * r.discouraged_card; }), borderColor: C.red, yAxisID: 'y'},
+      {label: T.sloos, data: lab.map(sloosAt), borderColor: C.grey, borderDash: [4, 4], pointRadius: 0, yAxisID: 'y2', spanGaps: true}]},
+      options: {maintainAspectRatio: false, scales: {y: {title: {display: true, text: '%'}, min: 0, max: 100}, y2: {position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: 'SLOOS'}},
+        x: {ticks: {maxTicksLimit: 8}}}, plugins: {legend: {labels: {boxWidth: 12}}}}});
+    var b = f.funnel_band.filter(function (r) { return r.band !== 'missing'; });
+    chart('f-band', {type: 'bar', data: {labels: b.map(function (r) { var i = ['<620', '620-679', '680-719', '720-760', '>760', "don't know"].indexOf(r.band); return T.bands[i]; }), datasets: [
+      {label: T.applied, data: b.map(function (r) { return 100 * r.applied_card; }), backgroundColor: C.amber},
+      {label: T.approval, data: b.map(function (r) { return 100 * r.approval_rate; }), backgroundColor: C.teal},
+      {label: T.disc, data: b.map(function (r) { return 100 * r.discouraged_card; }), backgroundColor: C.red}]},
+      options: {maintainAspectRatio: false, scales: {y: {max: 100, title: {display: true, text: '%'}}}}});
+    var segName = PT ? {'Settled prime': 'Estável, score alto', 'Settled': 'Estável', 'Active shoppers': 'Busca crédito', 'Discouraged': 'Desistente', 'Stretched': 'No limite', 'Thin file': 'Pouco histórico'} : {};
+    var s = '<h4>' + T.segT + '</h4><table class="ccm-table"><thead><tr><th></th><th>' + T.share2 + '</th><th>' + T.appr + '</th><th>' + T.disc + '</th><th>' + (PT ? 'Atraso' : 'Late') + '</th></tr></thead><tbody>';
+    f.segments.classes.forEach(function (c) { s += '<tr><td>' + (segName[c.name] || c.name) + '</td><td>' + pct(c.share, 0) + '</td><td>' + pct(c.approval, 0) + '</td><td>' + pct(c.theta.discouraged_any, 0) + '</td><td>' + pct(c.theta.late30, 0) + '</td></tr>'; });
+    document.getElementById('f-seg').innerHTML = s + '</tbody></table>';
+    var bt = '<table class="ccm-table"><thead><tr><th>' + T.belief + '</th><th>' + T.n + '</th><th>' + (PT ? 'Média declarada' : 'Mean stated') + '</th><th>' + T.obs + '</th><th>' + T.model + '</th></tr></thead><tbody>';
+    f.beliefs.table.forEach(function (r) { var lo = r.bbin.match(/[\d.]+/g); bt += '<tr><td>' + Math.round(100 * lo[0]) + (PT ? ' a ' : ' to ') + Math.min(100, Math.round(100 * lo[1])) + '%</td><td>' + r.n + '</td><td>' + pct(r.belief, 0) + '</td><td>' + pct(r.obs, 0) + '</td><td>' + pct(r.model, 0) + '</td></tr>'; });
+    document.getElementById('f-bel').innerHTML = bt + '</tbody></table>';
+  }
+
+  function init(data) {
+    D = data;
+    root.innerHTML = '';
+    var tabs = el('div', {'class': 'ccm-tabs'}), pane = el('div');
+    var fns = [tabOdds, tabDesign, tabRead, tabFunnel];
+    T.tabs.forEach(function (t, i) {
+      var b = el('button', {type: 'button'}, t);
+      b.addEventListener('click', function () { tabs.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); Object.keys(charts).forEach(function (k) { charts[k].destroy(); delete charts[k]; }); fns[i](pane); });
+      tabs.appendChild(b);
+    });
+    root.appendChild(tabs); root.appendChild(pane);
+    tabs.firstChild.classList.add('on'); fns[0](pane);
+  }
+  root.innerHTML = '<p>' + T.loading + '</p>';
+  fetch(root.getAttribute('data-src')).then(function (r) { return r.json(); }).then(init);
+})();

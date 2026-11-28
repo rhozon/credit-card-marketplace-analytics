@@ -1,0 +1,71 @@
+# Credit card marketplace analytics: approval odds, recommendation and experiments
+
+What a product analytics team behind a card comparison site needs, on public data:
+
+1. **Funnel, metrics and cohorts.** The New York Fed's SCE Credit Access Survey (39,025 interviews,
+   October 2013 to October 2025): who needs credit, who applies for a card, who is approved, who
+   gives up because they expect a denial. A north-star metric with its inputs and guardrails,
+   defined once in SQL (`sql/metrics.sql`, `sql/metrics.yml`) and tested against pandas. Behavioural
+   segments from a latent class model.
+2. **Approval odds.** A spline logit, a monotone gradient boosting model and a small logit for the
+   page, trained up to October 2022, calibrated on 2023 and tested on 2024 to 2025. Calibration is
+   the main criterion (reliability, Brier, ECE, calibration intercept and slope). Odds are shown in
+   three bands whose observed approval rates are reported on the test waves. Selection into applying
+   is modelled with a probit with sample selection fitted by maximum likelihood; it gives the
+   approval odds of discouraged borrowers. Stated beliefs about approval are compared with the
+   outcome the same person reports months later.
+3. **Card recommendation.** First-year value of a card for a spending profile, weighted by the
+   chance of approval and the cost of a denial, and the value lost by simpler ranking rules.
+4. **Experiment reading.** Criteo Uplift v2.1 (13.98 million users) and the Hillstrom e-mail test:
+   sample ratio, A/A, covariate balance and a classifier check, effects with the delta method,
+   regression adjustment (CUPED), power, peeking against the always-valid mSPRT, Holm, and
+   X- and DR-learners with Qini curves and a budgeted targeting policy. The analysis plan is in
+   `docs/analysis-plan.md`; the readout a product manager receives is written by `ccm/report.py`.
+5. **Pipeline.** PySpark bronze, silver and gold for the experiment (`spark/`), the same gold in
+   DuckDB and Delta (`ccm/lake.py`) with a parity test, MLflow tracking of the approval model, and a
+   Databricks Asset Bundle with four jobs (`databricks.yml`), validated in CI and not deployed.
+
+## Run
+
+With Python 3.11 or later:
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+python -m ccm.cli all                 # data in ~/data/card-marketplace (CCM_DIR to change)
+python -m ccm.report                  # results/readout.html
+python tools/export_site.py site
+python -m tests.make_js_reference && node tests/check_js.js
+```
+
+## Data
+
+* Survey of Consumer Expectations, Credit Access Survey microdata, (c) 2013-2026 Federal Reserve
+  Bank of New York. The FRBNY disclaims responsibility for this analysis and interpretation. A
+  1,500-row sample is in `tests/data` for the tests.
+* Criteo Uplift Prediction Dataset v2.1 (Diemert et al.), CC BY-NC-SA 4.0, from the Hugging Face
+  page of Criteo. Only aggregates are published; the tests use a schema-only stand-in.
+* Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008).
+* CFPB Consumer Complaint Database (API) and FRED series DRTSCLCC, TERMCBCCINTNS, TERMCBCCALLNS.
+
+The card terms in `ccm/catalog_example.json` are examples for the calculator, not real products.
+The CFPB Terms of Credit Card Plans files were the intended source; they refused automated download
+when this was built. Placing the semester files in the data folder and mapping their columns to the
+same fields ranks real plans with the same code.
+
+## Layout
+
+```
+ccm/sce.py          survey cleaning, funnel, latent classes
+ccm/metrics_sql.py  runs sql/metrics.sql in DuckDB
+ccm/approval.py     approval models, calibration, selection probit, discouraged borrowers, beliefs
+ccm/recommend.py    card value, expected value, regret of simple rules
+ccm/experiment.py   SRM, balance, delta method, CUPED, power, peeking, mSPRT, Holm, X/DR learners, Qini
+ccm/lake.py         gold statistics in DuckDB and Delta
+ccm/report.py       the experiment readout
+spark/              PySpark job
+databricks/         notebooks called by the bundle
+site/               the page's app (sim.js, sim.css, data.json)
+```
+
+MIT licence for the code.

@@ -1,0 +1,27 @@
+#ccm-app { max-width: 100%; overflow-x: hidden; margin: 1rem 0 2rem; }
+#ccm-app .ccm-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+#ccm-app .ccm-tabs button { font: 500 .85rem 'Source Sans 3', sans-serif; padding: .45rem .8rem; border: 1px solid #0f766e;
+  background: transparent; color: #0f766e; border-radius: 999px; cursor: pointer; }
+#ccm-app .ccm-tabs button.on { background: #0f766e; color: #fff; }
+#ccm-app .ccm-ctls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem 1rem; margin-bottom: .8rem; }
+#ccm-app .ccm-ctl { display: flex; flex-direction: column; font-size: .82rem; gap: .2rem; min-width: 0; }
+#ccm-app .ccm-ctl span { font-weight: 600; }
+#ccm-app .ccm-ctl select, #ccm-app .ccm-ctl input { width: 100%; box-sizing: border-box; font: inherit; padding: .3rem .45rem;
+  border: 1px solid rgba(127,127,127,.5); border-radius: 6px; background: transparent; color: inherit; }
+#ccm-app .ccm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; margin: .6rem 0 1rem; }
+#ccm-app .ccm-card { border: 1px solid rgba(127,127,127,.3); border-radius: 8px; padding: .55rem .7rem; min-width: 0; }
+#ccm-app .ccm-card-l { font-size: .75rem; opacity: .8; }
+#ccm-app .ccm-card-v { font: 600 1.15rem 'IBM Plex Mono', monospace; }
+#ccm-app .ccm-card-s { font-size: .75rem; opacity: .8; }
+#ccm-app .ccm-chart { position: relative; height: 380px; margin: .5rem 0 1rem; }
+#ccm-app .ccm-chart-s { height: 320px; }
+#ccm-app .ccm-note { font-size: .82rem; opacity: .85; }
+#ccm-app .ccm-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+#ccm-app h4 { font-size: .9rem; margin: .8rem 0 .3rem; }
+#ccm-app .ccm-table { width: 100%; border-collapse: collapse; font-size: .8rem; display: block; overflow-x: auto; margin-bottom: .6rem; }
+#ccm-app .ccm-table th, #ccm-app .ccm-table td { padding: .3rem .45rem; border-bottom: 1px solid rgba(127,127,127,.25); text-align: right; }
+#ccm-app .ccm-table th { font-weight: 600; vertical-align: bottom; }
+#ccm-app .ccm-table th:first-child, #ccm-app .ccm-table td:first-child, #ccm-app .ccm-table td:last-child { text-align: left; }
+#ccm-app .ccm-table tr.best { background: rgba(15,118,110,.1); }
+#ccm-app .ccm-dec { font-weight: 600; border-left: 3px solid #b45309; padding: .3rem .7rem; margin: .4rem 0 1rem; }
+@media (max-width: 760px) { #ccm-app .ccm-split { grid-template-columns: minmax(0, 1fr); } #ccm-app .ccm-chart { height: 320px; } }

@@ -1,0 +1,534 @@
+{
+ "model": {
+  "names": [
+   "const",
+   "band_<620",
+   "band_620-679",
+   "band_680-719",
+   "band_720-760",
+   "band_dk",
+   "N1_1_f",
+   "N3_f",
+   "N15_f",
+   "able2000",
+   "log_balance",
+   "n_other_apps"
+  ],
+  "coef": [
+   2.575484,
+   -3.54398,
+   -2.605086,
+   -1.531295,
+   -0.725513,
+   -2.199216,
+   1.757855,
+   -0.389528,
+   -0.48688,
+   0.577759,
+   -0.075146,
+   -0.184709
+  ],
+  "se": [
+   0.168865,
+   0.160524,
+   0.157032,
+   0.168984,
+   0.182102,
+   0.160013,
+   0.195468,
+   0.0925,
+   0.107897,
+   0.104935,
+   0.02216,
+   0.04182
+  ],
+  "iso_x": [
+   0.157815,
+   0.162453,
+   0.179522,
+   0.300909,
+   0.302992,
+   0.43649,
+   0.440169,
+   0.629676,
+   0.631592,
+   0.636496,
+   0.640478,
+   0.741412,
+   0.743209,
+   0.763839,
+   0.766237,
+   0.87892,
+   0.879445,
+   0.935156,
+   0.935928,
+   0.951132,
+   0.951331,
+   0.959036,
+   0.959628,
+   0.978064,
+   0.978067,
+   0.984089,
+   0.984106,
+   0.986225,
+   0.986284,
+   0.992689
+  ],
+  "iso_y": [
+   0.01,
+   0.01,
+   0.216216,
+   0.216216,
+   0.416667,
+   0.416667,
+   0.6,
+   0.6,
+   0.666667,
+   0.666667,
+   0.697674,
+   0.697674,
+   0.714286,
+   0.714286,
+   0.736842,
+   0.736842,
+   0.872093,
+   0.872093,
+   0.941176,
+   0.941176,
+   0.951807,
+   0.951807,
+   0.963303,
+   0.963303,
+   0.970149,
+   0.970149,
+   0.981481,
+   0.981481,
+   0.995,
+   0.995
+  ]
+ },
+ "odds": [
+  {
+   "in": {
+    "band": "680-719",
+    "has_card": 1,
+    "maxed": 0,
+    "late30": 0,
+    "able2000": 0.8,
+    "balance": 2500,
+    "other_apps": 0
+   },
+   "raw": 0.935612108785281,
+   "iso": 0.9129082373232755
+  },
+  {
+   "in": {
+    "band": "<620",
+    "has_card": 1,
+    "maxed": 1,
+    "late30": 1,
+    "able2000": 0.1,
+    "balance": 9000,
+    "other_apps": 2
+   },
+   "raw": 0.2529571829002543,
+   "iso": 0.216216
+  },
+  {
+   "in": {
+    "band": ">760",
+    "has_card": 1,
+    "maxed": 0,
+    "late30": 0,
+    "able2000": 1.0,
+    "balance": 0,
+    "other_apps": 0
+   },
+   "raw": 0.9926894400894832,
+   "iso": 0.995
+  },
+  {
+   "in": {
+    "band": "don't know",
+    "has_card": 0,
+    "maxed": 0,
+    "late30": 0,
+    "able2000": 0.5,
+    "balance": 5000,
+    "other_apps": 1
+   },
+   "raw": 0.617851414811122,
+   "iso": 0.6
+  },
+  {
+   "in": {
+    "band": "620-679",
+    "has_card": 1,
+    "maxed": 0,
+    "late30": 1,
+    "able2000": 0.3,
+    "balance": 250000,
+    "other_apps": 6
+   },
+   "raw": 0.3518787331840536,
+   "iso": 0.416667
+  }
+ ],
+ "value": [
+  {
+   "card": {
+    "id": "flat_cashback",
+    "name_en": "No-fee flat cash back",
+    "name_pt": "Cashback fixo sem anuidade",
+    "reward_rate": 0.015,
+    "annual_fee": 0,
+    "apr_min": 0.2,
+    "apr_max": 0.29,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    ">760",
+    1500,
+    0
+   ],
+   "value": 270.0,
+   "ev": 181.5
+  },
+  {
+   "card": {
+    "id": "flat_cashback",
+    "name_en": "No-fee flat cash back",
+    "name_pt": "Cashback fixo sem anuidade",
+    "reward_rate": 0.015,
+    "annual_fee": 0,
+    "apr_min": 0.2,
+    "apr_max": 0.29,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "<620",
+    500,
+    3000
+   ],
+   "value": -779.9999999999999,
+   "ev": -553.4999999999999
+  },
+  {
+   "card": {
+    "id": "flat_cashback",
+    "name_en": "No-fee flat cash back",
+    "name_pt": "Cashback fixo sem anuidade",
+    "reward_rate": 0.015,
+    "annual_fee": 0,
+    "apr_min": 0.2,
+    "apr_max": 0.29,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "680-719",
+    2000,
+    1200
+   ],
+   "value": 66.0,
+   "ev": 38.699999999999996
+  },
+  {
+   "card": {
+    "id": "premium_rewards",
+    "name_en": "Premium rewards",
+    "name_pt": "Recompensas premium",
+    "reward_rate": 0.025,
+    "annual_fee": 95,
+    "apr_min": 0.21,
+    "apr_max": 0.28,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    ">760",
+    1500,
+    0
+   ],
+   "value": 355.00000000000006,
+   "ev": 241.00000000000003
+  },
+  {
+   "card": {
+    "id": "premium_rewards",
+    "name_en": "Premium rewards",
+    "name_pt": "Recompensas premium",
+    "reward_rate": 0.025,
+    "annual_fee": 95,
+    "apr_min": 0.21,
+    "apr_max": 0.28,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "<620",
+    500,
+    3000
+   ],
+   "value": -785.0000000000001,
+   "ev": -557.0
+  },
+  {
+   "card": {
+    "id": "premium_rewards",
+    "name_en": "Premium rewards",
+    "name_pt": "Recompensas premium",
+    "reward_rate": 0.025,
+    "annual_fee": 95,
+    "apr_min": 0.21,
+    "apr_max": 0.28,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "680-719",
+    2000,
+    1200
+   ],
+   "value": 211.0000000000001,
+   "ev": 140.20000000000007
+  },
+  {
+   "card": {
+    "id": "balance_transfer",
+    "name_en": "0% intro balance transfer",
+    "name_pt": "Transfer\u00c3\u00aancia de saldo com 0% inicial",
+    "reward_rate": 0.0,
+    "annual_fee": 0,
+    "apr_min": 0.18,
+    "apr_max": 0.28,
+    "intro_months": 15,
+    "bt_fee": 0.03
+   },
+   "in": [
+    ">760",
+    1500,
+    0
+   ],
+   "value": 0.0,
+   "ev": -7.500000000000001
+  },
+  {
+   "card": {
+    "id": "balance_transfer",
+    "name_en": "0% intro balance transfer",
+    "name_pt": "Transfer\u00c3\u00aancia de saldo com 0% inicial",
+    "reward_rate": 0.0,
+    "annual_fee": 0,
+    "apr_min": 0.18,
+    "apr_max": 0.28,
+    "intro_months": 15,
+    "bt_fee": 0.03
+   },
+   "in": [
+    "<620",
+    500,
+    3000
+   ],
+   "value": -90.0,
+   "ev": -70.5
+  },
+  {
+   "card": {
+    "id": "balance_transfer",
+    "name_en": "0% intro balance transfer",
+    "name_pt": "Transfer\u00c3\u00aancia de saldo com 0% inicial",
+    "reward_rate": 0.0,
+    "annual_fee": 0,
+    "apr_min": 0.18,
+    "apr_max": 0.28,
+    "intro_months": 15,
+    "bt_fee": 0.03
+   },
+   "in": [
+    "680-719",
+    2000,
+    1200
+   ],
+   "value": -36.0,
+   "ev": -32.7
+  },
+  {
+   "card": {
+    "id": "low_rate",
+    "name_en": "Low-rate card (credit union style)",
+    "name_pt": "Cart\u00c3\u00a3o de juro baixo (estilo cooperativa)",
+    "reward_rate": 0.0,
+    "annual_fee": 0,
+    "apr_min": 0.12,
+    "apr_max": 0.18,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    ">760",
+    1500,
+    0
+   ],
+   "value": 0.0,
+   "ev": -7.500000000000001
+  },
+  {
+   "card": {
+    "id": "low_rate",
+    "name_en": "Low-rate card (credit union style)",
+    "name_pt": "Cart\u00c3\u00a3o de juro baixo (estilo cooperativa)",
+    "reward_rate": 0.0,
+    "annual_fee": 0,
+    "apr_min": 0.12,
+    "apr_max": 0.18,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "<620",
+    500,
+    3000
+   ],
+   "value": -540.0,
+   "ev": -385.5
+  },
+  {
+   "card": {
+    "id": "low_rate",
+    "name_en": "Low-rate card (credit union style)",
+    "name_pt": "Cart\u00c3\u00a3o de juro baixo (estilo cooperativa)",
+    "reward_rate": 0.0,
+    "annual_fee": 0,
+    "apr_min": 0.12,
+    "apr_max": 0.18,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "680-719",
+    2000,
+    1200
+   ],
+   "value": -180.0,
+   "ev": -133.5
+  },
+  {
+   "card": {
+    "id": "secured_starter",
+    "name_en": "Secured starter card",
+    "name_pt": "Cart\u00c3\u00a3o inicial com garantia",
+    "reward_rate": 0.01,
+    "annual_fee": 0,
+    "apr_min": 0.26,
+    "apr_max": 0.3,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    ">760",
+    1500,
+    0
+   ],
+   "value": 180.0,
+   "ev": 118.49999999999999
+  },
+  {
+   "card": {
+    "id": "secured_starter",
+    "name_en": "Secured starter card",
+    "name_pt": "Cart\u00c3\u00a3o inicial com garantia",
+    "reward_rate": 0.01,
+    "annual_fee": 0,
+    "apr_min": 0.26,
+    "apr_max": 0.3,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "<620",
+    500,
+    3000
+   ],
+   "value": -840.0,
+   "ev": -595.5
+  },
+  {
+   "card": {
+    "id": "secured_starter",
+    "name_en": "Secured starter card",
+    "name_pt": "Cart\u00c3\u00a3o inicial com garantia",
+    "reward_rate": 0.01,
+    "annual_fee": 0,
+    "apr_min": 0.26,
+    "apr_max": 0.3,
+    "intro_months": 0,
+    "bt_fee": 0.0
+   },
+   "in": [
+    "680-719",
+    2000,
+    1200
+   ],
+   "value": -96.00000000000006,
+   "ev": -74.70000000000003
+  }
+ ],
+ "n": [
+  {
+   "in": [
+    0.038,
+    0.0019,
+    0.5,
+    0.0
+   ],
+   "n": 325540
+  },
+  {
+   "in": [
+    0.038,
+    0.0038,
+    0.85,
+    0.25
+   ],
+   "n": 118560
+  },
+  {
+   "in": [
+    0.1,
+    0.01,
+    0.5,
+    0.3
+   ],
+   "n": 20648
+  }
+ ],
+ "msprt": [
+  {
+   "in": [
+    0.001,
+    1e-06,
+    1e-05
+   ],
+   "lam": 0.4750181895678037
+  },
+  {
+   "in": [
+    0.0,
+    4e-06,
+    2e-06
+   ],
+   "lam": 0.816496580927726
+  },
+  {
+   "in": [
+    0.003,
+    2e-07,
+    1.4e-05
+   ],
+   "lam": 510937919.7550993
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+# Metric dictionary: name, formula, denominator, window, owner. The SQL lives in metrics.sql.
+north_star:
+  name: Approved card applications per consumer with a credit need
+  formula: sum(weight * approved) / sum(weight * need_credit)
+  denominator: respondents who applied for any credit or did not apply because they expected a denial
+  window: past 12 months, read every survey wave (February, June, October)
+  owner: product analytics
+inputs:
+  application_rate:
+    formula: sum(weight * applied_card) / sum(weight)
+    window: past 12 months
+    owner: growth
+  approval_rate:
+    formula: sum(weight * approved) / sum(weight) among card applicants with a reported outcome
+    note: approved = fully or partly granted
+    owner: product analytics
+  discouragement_rate:
+    formula: sum(weight * discouraged_card) / sum(weight)
+    note: did not apply for a card because they expected to be turned down
+    owner: product analytics
+guardrails:
+  denials_per_100_applications:
+    formula: 100 * sum(weight * rejected) / sum(weight) among applicants
+    owner: risk
+  complaints_application_denied_share:
+    formula: CFPB complaints with sub-issue "Application denied" / credit card complaints
+    source: CFPB Consumer Complaint Database API
+    owner: compliance

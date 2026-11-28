@@ -1,0 +1,2583 @@
+{
+ "n": 39025,
+ "n_people": 17904,
+ "waves": [
+  201310,
+  202510
+ ],
+ "funnel_wave": [
+  {
+   "wave": 201310,
+   "n": 1379,
+   "n_apps": 362,
+   "need_credit": 0.499529,
+   "applied_card": 0.2479,
+   "approval_rate": 0.783215,
+   "rejection_rate": 0.216785,
+   "discouraged_card": 0.0,
+   "north_star": 0.388685
+  },
+  {
+   "wave": 201402,
+   "n": 1103,
+   "n_apps": 323,
+   "need_credit": 0.596718,
+   "applied_card": 0.297438,
+   "approval_rate": 0.796086,
+   "rejection_rate": 0.203914,
+   "discouraged_card": 0.014351,
+   "north_star": 0.396815
+  },
+  {
+   "wave": 201406,
+   "n": 1122,
+   "n_apps": 313,
+   "need_credit": 0.594734,
+   "applied_card": 0.286148,
+   "approval_rate": 0.797594,
+   "rejection_rate": 0.202406,
+   "discouraged_card": 0.064921,
+   "north_star": 0.383751
+  },
+  {
+   "wave": 201410,
+   "n": 1164,
+   "n_apps": 339,
+   "need_credit": 0.527203,
+   "applied_card": 0.275565,
+   "approval_rate": 0.779944,
+   "rejection_rate": 0.220056,
+   "discouraged_card": 0.058194,
+   "north_star": 0.40767
+  },
+  {
+   "wave": 201502,
+   "n": 1129,
+   "n_apps": 312,
+   "need_credit": 0.553416,
+   "applied_card": 0.280418,
+   "approval_rate": 0.796151,
+   "rejection_rate": 0.203849,
+   "discouraged_card": 0.051025,
+   "north_star": 0.40276
+  },
+  {
+   "wave": 201506,
+   "n": 1107,
+   "n_apps": 316,
+   "need_credit": 0.553645,
+   "applied_card": 0.287555,
+   "approval_rate": 0.865172,
+   "rejection_rate": 0.134828,
+   "discouraged_card": 0.040499,
+   "north_star": 0.449357
+  },
+  {
+   "wave": 201510,
+   "n": 1051,
+   "n_apps": 278,
+   "need_credit": 0.576398,
+   "applied_card": 0.274724,
+   "approval_rate": 0.865177,
+   "rejection_rate": 0.134823,
+   "discouraged_card": 0.050591,
+   "north_star": 0.412363
+  },
+  {
+   "wave": 201602,
+   "n": 1026,
+   "n_apps": 297,
+   "need_credit": 0.560155,
+   "applied_card": 0.283988,
+   "approval_rate": 0.827357,
+   "rejection_rate": 0.172643,
+   "discouraged_card": 0.037443,
+   "north_star": 0.419454
+  },
+  {
+   "wave": 201606,
+   "n": 1078,
+   "n_apps": 320,
+   "need_credit": 0.56625,
+   "applied_card": 0.306039,
+   "approval_rate": 0.849969,
+   "rejection_rate": 0.150031,
+   "discouraged_card": 0.03686,
+   "north_star": 0.45938
+  },
+  {
+   "wave": 201610,
+   "n": 1129,
+   "n_apps": 349,
+   "need_credit": 0.562678,
+   "applied_card": 0.291161,
+   "approval_rate": 0.814148,
+   "rejection_rate": 0.185852,
+   "discouraged_card": 0.051143,
+   "north_star": 0.421286
+  },
+  {
+   "wave": 201702,
+   "n": 1158,
+   "n_apps": 309,
+   "need_credit": 0.554853,
+   "applied_card": 0.252609,
+   "approval_rate": 0.82329,
+   "rejection_rate": 0.17671,
+   "discouraged_card": 0.062981,
+   "north_star": 0.374821
+  },
+  {
+   "wave": 201706,
+   "n": 1173,
+   "n_apps": 351,
+   "need_credit": 0.574483,
+   "applied_card": 0.29509,
+   "approval_rate": 0.804716,
+   "rejection_rate": 0.195284,
+   "discouraged_card": 0.052047,
+   "north_star": 0.413352
+  },
+  {
+   "wave": 201710,
+   "n": 1189,
+   "n_apps": 338,
+   "need_credit": 0.561856,
+   "applied_card": 0.281985,
+   "approval_rate": 0.85619,
+   "rejection_rate": 0.14381,
+   "discouraged_card": 0.034352,
+   "north_star": 0.429706
+  },
+  {
+   "wave": 201802,
+   "n": 1137,
+   "n_apps": 311,
+   "need_credit": 0.545249,
+   "applied_card": 0.260496,
+   "approval_rate": 0.798811,
+   "rejection_rate": 0.201189,
+   "discouraged_card": 0.047792,
+   "north_star": 0.381637
+  },
+  {
+   "wave": 201806,
+   "n": 1132,
+   "n_apps": 310,
+   "need_credit": 0.503739,
+   "applied_card": 0.260216,
+   "approval_rate": 0.782452,
+   "rejection_rate": 0.217548,
+   "discouraged_card": 0.044165,
+   "north_star": 0.404191
+  },
+  {
+   "wave": 201810,
+   "n": 1183,
+   "n_apps": 341,
+   "need_credit": 0.548361,
+   "applied_card": 0.305639,
+   "approval_rate": 0.792175,
+   "rejection_rate": 0.207825,
+   "discouraged_card": 0.038177,
+   "north_star": 0.441533
+  },
+  {
+   "wave": 201902,
+   "n": 1173,
+   "n_apps": 320,
+   "need_credit": 0.541426,
+   "applied_card": 0.26953,
+   "approval_rate": 0.823765,
+   "rejection_rate": 0.176235,
+   "discouraged_card": 0.03964,
+   "north_star": 0.410083
+  },
+  {
+   "wave": 201906,
+   "n": 1153,
+   "n_apps": 316,
+   "need_credit": 0.536636,
+   "applied_card": 0.283674,
+   "approval_rate": 0.85431,
+   "rejection_rate": 0.14569,
+   "discouraged_card": 0.034392,
+   "north_star": 0.450923
+  },
+  {
+   "wave": 201910,
+   "n": 1134,
+   "n_apps": 310,
+   "need_credit": 0.523002,
+   "applied_card": 0.272091,
+   "approval_rate": 0.830949,
+   "rejection_rate": 0.169051,
+   "discouraged_card": 0.045714,
+   "north_star": 0.4323
+  },
+  {
+   "wave": 202002,
+   "n": 1153,
+   "n_apps": 302,
+   "need_credit": 0.533723,
+   "applied_card": 0.262639,
+   "approval_rate": 0.902785,
+   "rejection_rate": 0.097215,
+   "discouraged_card": 0.046729,
+   "north_star": 0.44425
+  },
+  {
+   "wave": 202006,
+   "n": 1039,
+   "n_apps": 200,
+   "need_credit": 0.472559,
+   "applied_card": 0.194089,
+   "approval_rate": 0.86301,
+   "rejection_rate": 0.13699,
+   "discouraged_card": 0.035956,
+   "north_star": 0.354454
+  },
+  {
+   "wave": 202010,
+   "n": 1033,
+   "n_apps": 166,
+   "need_credit": 0.425223,
+   "applied_card": 0.157003,
+   "approval_rate": 0.787204,
+   "rejection_rate": 0.212796,
+   "discouraged_card": 0.032295,
+   "north_star": 0.290655
+  },
+  {
+   "wave": 202102,
+   "n": 1072,
+   "n_apps": 209,
+   "need_credit": 0.518224,
+   "applied_card": 0.193564,
+   "approval_rate": 0.737041,
+   "rejection_rate": 0.262959,
+   "discouraged_card": 0.043709,
+   "north_star": 0.275295
+  },
+  {
+   "wave": 202106,
+   "n": 1121,
+   "n_apps": 249,
+   "need_credit": 0.533981,
+   "applied_card": 0.233438,
+   "approval_rate": 0.835546,
+   "rejection_rate": 0.164454,
+   "discouraged_card": 0.030985,
+   "north_star": 0.365272
+  },
+  {
+   "wave": 202110,
+   "n": 1103,
+   "n_apps": 291,
+   "need_credit": 0.533293,
+   "applied_card": 0.264923,
+   "approval_rate": 0.801795,
+   "rejection_rate": 0.198205,
+   "discouraged_card": 0.039113,
+   "north_star": 0.398307
+  },
+  {
+   "wave": 202202,
+   "n": 1063,
+   "n_apps": 271,
+   "need_credit": 0.528764,
+   "applied_card": 0.254065,
+   "approval_rate": 0.799771,
+   "rejection_rate": 0.200229,
+   "discouraged_card": 0.034619,
+   "north_star": 0.38428
+  },
+  {
+   "wave": 202210,
+   "n": 1040,
+   "n_apps": 284,
+   "need_credit": 0.515112,
+   "applied_card": 0.270464,
+   "approval_rate": 0.820395,
+   "rejection_rate": 0.179605,
+   "discouraged_card": 0.035469,
+   "north_star": 0.430757
+  },
+  {
+   "wave": 202302,
+   "n": 1036,
+   "n_apps": 274,
+   "need_credit": 0.4702,
+   "applied_card": 0.241671,
+   "approval_rate": 0.812526,
+   "rejection_rate": 0.187474,
+   "discouraged_card": 0.033831,
+   "north_star": 0.417617
+  },
+  {
+   "wave": 202306,
+   "n": 1007,
+   "n_apps": 248,
+   "need_credit": 0.463578,
+   "applied_card": 0.247724,
+   "approval_rate": 0.784983,
+   "rejection_rate": 0.215017,
+   "discouraged_card": 0.051821,
+   "north_star": 0.419475
+  },
+  {
+   "wave": 202310,
+   "n": 995,
+   "n_apps": 285,
+   "need_credit": 0.483588,
+   "applied_card": 0.289097,
+   "approval_rate": 0.812997,
+   "rejection_rate": 0.187003,
+   "discouraged_card": 0.033638,
+   "north_star": 0.486023
+  },
+  {
+   "wave": 202402,
+   "n": 980,
+   "n_apps": 265,
+   "need_credit": 0.504635,
+   "applied_card": 0.286851,
+   "approval_rate": 0.834123,
+   "rejection_rate": 0.165877,
+   "discouraged_card": 0.039047,
+   "north_star": 0.474143
+  },
+  {
+   "wave": 202406,
+   "n": 944,
+   "n_apps": 258,
+   "need_credit": 0.480269,
+   "applied_card": 0.260002,
+   "approval_rate": 0.782586,
+   "rejection_rate": 0.217414,
+   "discouraged_card": 0.031723,
+   "north_star": 0.422145
+  },
+  {
+   "wave": 202410,
+   "n": 971,
+   "n_apps": 274,
+   "need_credit": 0.487671,
+   "applied_card": 0.285708,
+   "approval_rate": 0.778474,
+   "rejection_rate": 0.221526,
+   "discouraged_card": 0.029551,
+   "north_star": 0.456078
+  },
+  {
+   "wave": 202502,
+   "n": 857,
+   "n_apps": 216,
+   "need_credit": 0.509508,
+   "applied_card": 0.248843,
+   "approval_rate": 0.77524,
+   "rejection_rate": 0.22476,
+   "discouraged_card": 0.056026,
+   "north_star": 0.378627
+  },
+  {
+   "wave": 202506,
+   "n": 971,
+   "n_apps": 248,
+   "need_credit": 0.501606,
+   "applied_card": 0.254383,
+   "approval_rate": 0.777884,
+   "rejection_rate": 0.222116,
+   "discouraged_card": 0.050614,
+   "north_star": 0.394494
+  },
+  {
+   "wave": 202510,
+   "n": 920,
+   "n_apps": 265,
+   "need_credit": 0.497931,
+   "applied_card": 0.266797,
+   "approval_rate": 0.788751,
+   "rejection_rate": 0.211249,
+   "discouraged_card": 0.049527,
+   "north_star": 0.422623
+  }
+ ],
+ "funnel_band": [
+  {
+   "band": "<620",
+   "n": 3289,
+   "n_apps": 1178,
+   "applied_card": 0.341376,
+   "approval_rate": 0.382299,
+   "discouraged_card": 0.190837,
+   "need_credit": 0.809452
+  },
+  {
+   "band": "620-679",
+   "n": 3295,
+   "n_apps": 1300,
+   "applied_card": 0.387146,
+   "approval_rate": 0.701313,
+   "discouraged_card": 0.086053,
+   "need_credit": 0.697884
+  },
+  {
+   "band": "680-719",
+   "n": 3918,
+   "n_apps": 1357,
+   "applied_card": 0.351365,
+   "approval_rate": 0.889256,
+   "discouraged_card": 0.034563,
+   "need_credit": 0.617682
+  },
+  {
+   "band": "720-760",
+   "n": 7039,
+   "n_apps": 1892,
+   "applied_card": 0.259194,
+   "approval_rate": 0.948334,
+   "discouraged_card": 0.008221,
+   "need_credit": 0.492361
+  },
+  {
+   "band": ">760",
+   "n": 17040,
+   "n_apps": 3859,
+   "applied_card": 0.2235,
+   "approval_rate": 0.976673,
+   "discouraged_card": 0.001944,
+   "need_credit": 0.435
+  },
+  {
+   "band": "don't know",
+   "n": 2994,
+   "n_apps": 458,
+   "applied_card": 0.142258,
+   "approval_rate": 0.709261,
+   "discouraged_card": 0.051741,
+   "need_credit": 0.367359
+  },
+  {
+   "band": "missing",
+   "n": 1450,
+   "n_apps": 376,
+   "applied_card": 0.243444,
+   "approval_rate": 0.786022,
+   "discouraged_card": 0.002897,
+   "need_credit": 0.49634
+  }
+ ],
+ "sql_metrics": {
+  "funnel_wave": [
+   {
+    "wave": 201310,
+    "n": 1379,
+    "n_apps": 362.0,
+    "need_credit": 0.499529,
+    "applied_card": 0.2479,
+    "approval_rate": 0.783215,
+    "rejection_rate": 0.216785,
+    "discouraged_card": 0.0,
+    "north_star": 0.388685
+   },
+   {
+    "wave": 201402,
+    "n": 1103,
+    "n_apps": 323.0,
+    "need_credit": 0.596718,
+    "applied_card": 0.297438,
+    "approval_rate": 0.796086,
+    "rejection_rate": 0.203914,
+    "discouraged_card": 0.014351,
+    "north_star": 0.396815
+   },
+   {
+    "wave": 201406,
+    "n": 1122,
+    "n_apps": 313.0,
+    "need_credit": 0.594734,
+    "applied_card": 0.286148,
+    "approval_rate": 0.797594,
+    "rejection_rate": 0.202406,
+    "discouraged_card": 0.064921,
+    "north_star": 0.383751
+   },
+   {
+    "wave": 201410,
+    "n": 1164,
+    "n_apps": 339.0,
+    "need_credit": 0.527203,
+    "applied_card": 0.275565,
+    "approval_rate": 0.779944,
+    "rejection_rate": 0.220056,
+    "discouraged_card": 0.058194,
+    "north_star": 0.40767
+   },
+   {
+    "wave": 201502,
+    "n": 1129,
+    "n_apps": 312.0,
+    "need_credit": 0.553416,
+    "applied_card": 0.280418,
+    "approval_rate": 0.796151,
+    "rejection_rate": 0.203849,
+    "discouraged_card": 0.051025,
+    "north_star": 0.40276
+   },
+   {
+    "wave": 201506,
+    "n": 1107,
+    "n_apps": 316.0,
+    "need_credit": 0.553645,
+    "applied_card": 0.287555,
+    "approval_rate": 0.865172,
+    "rejection_rate": 0.134828,
+    "discouraged_card": 0.040499,
+    "north_star": 0.449357
+   },
+   {
+    "wave": 201510,
+    "n": 1051,
+    "n_apps": 278.0,
+    "need_credit": 0.576398,
+    "applied_card": 0.274724,
+    "approval_rate": 0.865177,
+    "rejection_rate": 0.134823,
+    "discouraged_card": 0.050591,
+    "north_star": 0.412363
+   },
+   {
+    "wave": 201602,
+    "n": 1026,
+    "n_apps": 297.0,
+    "need_credit": 0.560155,
+    "applied_card": 0.283988,
+    "approval_rate": 0.827357,
+    "rejection_rate": 0.172643,
+    "discouraged_card": 0.037443,
+    "north_star": 0.419454
+   },
+   {
+    "wave": 201606,
+    "n": 1078,
+    "n_apps": 320.0,
+    "need_credit": 0.56625,
+    "applied_card": 0.306039,
+    "approval_rate": 0.849969,
+    "rejection_rate": 0.150031,
+    "discouraged_card": 0.03686,
+    "north_star": 0.45938
+   },
+   {
+    "wave": 201610,
+    "n": 1129,
+    "n_apps": 349.0,
+    "need_credit": 0.562678,
+    "applied_card": 0.291161,
+    "approval_rate": 0.814148,
+    "rejection_rate": 0.185852,
+    "discouraged_card": 0.051143,
+    "north_star": 0.421286
+   },
+   {
+    "wave": 201702,
+    "n": 1158,
+    "n_apps": 309.0,
+    "need_credit": 0.554853,
+    "applied_card": 0.252609,
+    "approval_rate": 0.82329,
+    "rejection_rate": 0.17671,
+    "discouraged_card": 0.062981,
+    "north_star": 0.374821
+   },
+   {
+    "wave": 201706,
+    "n": 1173,
+    "n_apps": 351.0,
+    "need_credit": 0.574483,
+    "applied_card": 0.29509,
+    "approval_rate": 0.804716,
+    "rejection_rate": 0.195284,
+    "discouraged_card": 0.052047,
+    "north_star": 0.413352
+   },
+   {
+    "wave": 201710,
+    "n": 1189,
+    "n_apps": 338.0,
+    "need_credit": 0.561856,
+    "applied_card": 0.281985,
+    "approval_rate": 0.85619,
+    "rejection_rate": 0.14381,
+    "discouraged_card": 0.034352,
+    "north_star": 0.429706
+   },
+   {
+    "wave": 201802,
+    "n": 1137,
+    "n_apps": 311.0,
+    "need_credit": 0.545249,
+    "applied_card": 0.260496,
+    "approval_rate": 0.798811,
+    "rejection_rate": 0.201189,
+    "discouraged_card": 0.047792,
+    "north_star": 0.381637
+   },
+   {
+    "wave": 201806,
+    "n": 1132,
+    "n_apps": 310.0,
+    "need_credit": 0.503739,
+    "applied_card": 0.260216,
+    "approval_rate": 0.782452,
+    "rejection_rate": 0.217548,
+    "discouraged_card": 0.044165,
+    "north_star": 0.404191
+   },
+   {
+    "wave": 201810,
+    "n": 1183,
+    "n_apps": 341.0,
+    "need_credit": 0.548361,
+    "applied_card": 0.305639,
+    "approval_rate": 0.792175,
+    "rejection_rate": 0.207825,
+    "discouraged_card": 0.038177,
+    "north_star": 0.441533
+   },
+   {
+    "wave": 201902,
+    "n": 1173,
+    "n_apps": 320.0,
+    "need_credit": 0.541426,
+    "applied_card": 0.26953,
+    "approval_rate": 0.823765,
+    "rejection_rate": 0.176235,
+    "discouraged_card": 0.03964,
+    "north_star": 0.410083
+   },
+   {
+    "wave": 201906,
+    "n": 1153,
+    "n_apps": 316.0,
+    "need_credit": 0.536636,
+    "applied_card": 0.283674,
+    "approval_rate": 0.85431,
+    "rejection_rate": 0.14569,
+    "discouraged_card": 0.034392,
+    "north_star": 0.450923
+   },
+   {
+    "wave": 201910,
+    "n": 1134,
+    "n_apps": 310.0,
+    "need_credit": 0.523002,
+    "applied_card": 0.272091,
+    "approval_rate": 0.830949,
+    "rejection_rate": 0.169051,
+    "discouraged_card": 0.045714,
+    "north_star": 0.4323
+   },
+   {
+    "wave": 202002,
+    "n": 1153,
+    "n_apps": 302.0,
+    "need_credit": 0.533723,
+    "applied_card": 0.262639,
+    "approval_rate": 0.902785,
+    "rejection_rate": 0.097215,
+    "discouraged_card": 0.046729,
+    "north_star": 0.44425
+   },
+   {
+    "wave": 202006,
+    "n": 1039,
+    "n_apps": 200.0,
+    "need_credit": 0.472559,
+    "applied_card": 0.194089,
+    "approval_rate": 0.86301,
+    "rejection_rate": 0.13699,
+    "discouraged_card": 0.035956,
+    "north_star": 0.354454
+   },
+   {
+    "wave": 202010,
+    "n": 1033,
+    "n_apps": 166.0,
+    "need_credit": 0.425223,
+    "applied_card": 0.157003,
+    "approval_rate": 0.787204,
+    "rejection_rate": 0.212796,
+    "discouraged_card": 0.032295,
+    "north_star": 0.290655
+   },
+   {
+    "wave": 202102,
+    "n": 1072,
+    "n_apps": 209.0,
+    "need_credit": 0.518224,
+    "applied_card": 0.193564,
+    "approval_rate": 0.737041,
+    "rejection_rate": 0.262959,
+    "discouraged_card": 0.043709,
+    "north_star": 0.275295
+   },
+   {
+    "wave": 202106,
+    "n": 1121,
+    "n_apps": 249.0,
+    "need_credit": 0.533981,
+    "applied_card": 0.233438,
+    "approval_rate": 0.835546,
+    "rejection_rate": 0.164454,
+    "discouraged_card": 0.030985,
+    "north_star": 0.365272
+   },
+   {
+    "wave": 202110,
+    "n": 1103,
+    "n_apps": 291.0,
+    "need_credit": 0.533293,
+    "applied_card": 0.264923,
+    "approval_rate": 0.801795,
+    "rejection_rate": 0.198205,
+    "discouraged_card": 0.039113,
+    "north_star": 0.398307
+   },
+   {
+    "wave": 202202,
+    "n": 1063,
+    "n_apps": 271.0,
+    "need_credit": 0.528764,
+    "applied_card": 0.254065,
+    "approval_rate": 0.799771,
+    "rejection_rate": 0.200229,
+    "discouraged_card": 0.034619,
+    "north_star": 0.38428
+   },
+   {
+    "wave": 202210,
+    "n": 1040,
+    "n_apps": 284.0,
+    "need_credit": 0.515112,
+    "applied_card": 0.270464,
+    "approval_rate": 0.820395,
+    "rejection_rate": 0.179605,
+    "discouraged_card": 0.035469,
+    "north_star": 0.430757
+   },
+   {
+    "wave": 202302,
+    "n": 1036,
+    "n_apps": 274.0,
+    "need_credit": 0.4702,
+    "applied_card": 0.241671,
+    "approval_rate": 0.812526,
+    "rejection_rate": 0.187474,
+    "discouraged_card": 0.033831,
+    "north_star": 0.417617
+   },
+   {
+    "wave": 202306,
+    "n": 1007,
+    "n_apps": 248.0,
+    "need_credit": 0.463578,
+    "applied_card": 0.247724,
+    "approval_rate": 0.784983,
+    "rejection_rate": 0.215017,
+    "discouraged_card": 0.051821,
+    "north_star": 0.419475
+   },
+   {
+    "wave": 202310,
+    "n": 995,
+    "n_apps": 285.0,
+    "need_credit": 0.483588,
+    "applied_card": 0.289097,
+    "approval_rate": 0.812997,
+    "rejection_rate": 0.187003,
+    "discouraged_card": 0.033638,
+    "north_star": 0.486023
+   },
+   {
+    "wave": 202402,
+    "n": 980,
+    "n_apps": 265.0,
+    "need_credit": 0.504635,
+    "applied_card": 0.286851,
+    "approval_rate": 0.834123,
+    "rejection_rate": 0.165877,
+    "discouraged_card": 0.039047,
+    "north_star": 0.474143
+   },
+   {
+    "wave": 202406,
+    "n": 944,
+    "n_apps": 258.0,
+    "need_credit": 0.480269,
+    "applied_card": 0.260002,
+    "approval_rate": 0.782586,
+    "rejection_rate": 0.217414,
+    "discouraged_card": 0.031723,
+    "north_star": 0.422145
+   },
+   {
+    "wave": 202410,
+    "n": 971,
+    "n_apps": 274.0,
+    "need_credit": 0.487671,
+    "applied_card": 0.285708,
+    "approval_rate": 0.778474,
+    "rejection_rate": 0.221526,
+    "discouraged_card": 0.029551,
+    "north_star": 0.456078
+   },
+   {
+    "wave": 202502,
+    "n": 857,
+    "n_apps": 216.0,
+    "need_credit": 0.509508,
+    "applied_card": 0.248843,
+    "approval_rate": 0.77524,
+    "rejection_rate": 0.22476,
+    "discouraged_card": 0.056026,
+    "north_star": 0.378627
+   },
+   {
+    "wave": 202506,
+    "n": 971,
+    "n_apps": 248.0,
+    "need_credit": 0.501606,
+    "applied_card": 0.254383,
+    "approval_rate": 0.777884,
+    "rejection_rate": 0.222116,
+    "discouraged_card": 0.050614,
+    "north_star": 0.394494
+   },
+   {
+    "wave": 202510,
+    "n": 920,
+    "n_apps": 265.0,
+    "need_credit": 0.497931,
+    "applied_card": 0.266797,
+    "approval_rate": 0.788751,
+    "rejection_rate": 0.211249,
+    "discouraged_card": 0.049527,
+    "north_star": 0.422623
+   }
+  ],
+  "denials_year": [
+   {
+    "year": 2013,
+    "denials_per_100_apps": 21.678464
+   },
+   {
+    "year": 2014,
+    "denials_per_100_apps": 20.877828
+   },
+   {
+    "year": 2015,
+    "denials_per_100_apps": 15.844792
+   },
+   {
+    "year": 2016,
+    "denials_per_100_apps": 16.951203
+   },
+   {
+    "year": 2017,
+    "denials_per_100_apps": 17.200721
+   },
+   {
+    "year": 2018,
+    "denials_per_100_apps": 20.876161
+   },
+   {
+    "year": 2019,
+    "denials_per_100_apps": 16.338532
+   },
+   {
+    "year": 2020,
+    "denials_per_100_apps": 13.783434
+   },
+   {
+    "year": 2021,
+    "denials_per_100_apps": 20.390584
+   },
+   {
+    "year": 2022,
+    "denials_per_100_apps": 18.972447
+   },
+   {
+    "year": 2023,
+    "denials_per_100_apps": 19.613635
+   },
+   {
+    "year": 2024,
+    "denials_per_100_apps": 20.100483
+   },
+   {
+    "year": 2025,
+    "denials_per_100_apps": 21.915794
+   }
+  ]
+ },
+ "sloos": [
+  {
+   "date": "2013-01-01",
+   "value": -2.0
+  },
+  {
+   "date": "2013-04-01",
+   "value": -7.4
+  },
+  {
+   "date": "2013-07-01",
+   "value": -3.6
+  },
+  {
+   "date": "2013-10-01",
+   "value": -5.2
+  },
+  {
+   "date": "2014-01-01",
+   "value": -7.0
+  },
+  {
+   "date": "2014-04-01",
+   "value": -9.3
+  },
+  {
+   "date": "2014-07-01",
+   "value": -13.0
+  },
+  {
+   "date": "2014-10-01",
+   "value": -8.8
+  },
+  {
+   "date": "2015-01-01",
+   "value": -1.9
+  },
+  {
+   "date": "2015-04-01",
+   "value": -1.8
+  },
+  {
+   "date": "2015-07-01",
+   "value": -7.7
+  },
+  {
+   "date": "2015-10-01",
+   "value": -5.8
+  },
+  {
+   "date": "2016-01-01",
+   "value": -1.9
+  },
+  {
+   "date": "2016-04-01",
+   "value": -5.7
+  },
+  {
+   "date": "2016-07-01",
+   "value": -5.6
+  },
+  {
+   "date": "2016-10-01",
+   "value": 0.0
+  },
+  {
+   "date": "2017-01-01",
+   "value": 8.3
+  },
+  {
+   "date": "2017-04-01",
+   "value": -7.8
+  },
+  {
+   "date": "2017-07-01",
+   "value": 5.8
+  },
+  {
+   "date": "2017-10-01",
+   "value": 9.1
+  },
+  {
+   "date": "2018-01-01",
+   "value": 1.9
+  },
+  {
+   "date": "2018-04-01",
+   "value": 9.4
+  },
+  {
+   "date": "2018-07-01",
+   "value": 12.0
+  },
+  {
+   "date": "2018-10-01",
+   "value": -2.2
+  },
+  {
+   "date": "2019-01-01",
+   "value": 6.4
+  },
+  {
+   "date": "2019-04-01",
+   "value": 15.2
+  },
+  {
+   "date": "2019-07-01",
+   "value": 8.5
+  },
+  {
+   "date": "2019-10-01",
+   "value": 10.4
+  },
+  {
+   "date": "2020-01-01",
+   "value": 13.6
+  },
+  {
+   "date": "2020-04-01",
+   "value": 38.5
+  },
+  {
+   "date": "2020-07-01",
+   "value": 71.7
+  },
+  {
+   "date": "2020-10-01",
+   "value": 26.7
+  },
+  {
+   "date": "2021-01-01",
+   "value": -12.8
+  },
+  {
+   "date": "2021-04-01",
+   "value": -27.1
+  },
+  {
+   "date": "2021-07-01",
+   "value": -37.3
+  },
+  {
+   "date": "2021-10-01",
+   "value": -31.1
+  },
+  {
+   "date": "2022-01-01",
+   "value": -17.0
+  },
+  {
+   "date": "2022-04-01",
+   "value": -10.4
+  },
+  {
+   "date": "2022-07-01",
+   "value": 0.0
+  },
+  {
+   "date": "2022-10-01",
+   "value": 18.8
+  },
+  {
+   "date": "2023-01-01",
+   "value": 28.3
+  },
+  {
+   "date": "2023-04-01",
+   "value": 30.4
+  },
+  {
+   "date": "2023-07-01",
+   "value": 36.4
+  },
+  {
+   "date": "2023-10-01",
+   "value": 28.9
+  },
+  {
+   "date": "2024-01-01",
+   "value": 22.9
+  },
+  {
+   "date": "2024-04-01",
+   "value": 21.2
+  },
+  {
+   "date": "2024-07-01",
+   "value": 20.0
+  },
+  {
+   "date": "2024-10-01",
+   "value": 18.4
+  },
+  {
+   "date": "2025-01-01",
+   "value": 9.4
+  },
+  {
+   "date": "2025-04-01",
+   "value": 5.6
+  },
+  {
+   "date": "2025-07-01",
+   "value": 10.4
+  },
+  {
+   "date": "2025-10-01",
+   "value": 4.2
+  },
+  {
+   "date": "2026-01-01",
+   "value": 0.0
+  },
+  {
+   "date": "2026-04-01",
+   "value": 2.0
+  },
+  {
+   "date": "2026-07-01",
+   "value": 6.7
+  },
+  {
+   "date": "2026-10-01",
+   "value": 4.0
+  }
+ ],
+ "apr": [
+  {
+   "date": "2013-02-01",
+   "value": 13.02
+  },
+  {
+   "date": "2013-05-01",
+   "value": 12.76
+  },
+  {
+   "date": "2013-08-01",
+   "value": 13.11
+  },
+  {
+   "date": "2013-11-01",
+   "value": 12.89
+  },
+  {
+   "date": "2014-02-01",
+   "value": 13.14
+  },
+  {
+   "date": "2014-05-01",
+   "value": 12.74
+  },
+  {
+   "date": "2014-08-01",
+   "value": 13.18
+  },
+  {
+   "date": "2014-11-01",
+   "value": 13.68
+  },
+  {
+   "date": "2015-02-01",
+   "value": 13.53
+  },
+  {
+   "date": "2015-05-01",
+   "value": 13.49
+  },
+  {
+   "date": "2015-08-01",
+   "value": 13.93
+  },
+  {
+   "date": "2015-11-01",
+   "value": 13.7
+  },
+  {
+   "date": "2016-02-01",
+   "value": 13.51
+  },
+  {
+   "date": "2016-05-01",
+   "value": 13.35
+  },
+  {
+   "date": "2016-08-01",
+   "value": 13.76
+  },
+  {
+   "date": "2016-11-01",
+   "value": 13.61
+  },
+  {
+   "date": "2017-02-01",
+   "value": 13.86
+  },
+  {
+   "date": "2017-05-01",
+   "value": 14.0
+  },
+  {
+   "date": "2017-08-01",
+   "value": 14.89
+  },
+  {
+   "date": "2017-11-01",
+   "value": 14.99
+  },
+  {
+   "date": "2018-02-01",
+   "value": 15.32
+  },
+  {
+   "date": "2018-05-01",
+   "value": 15.54
+  },
+  {
+   "date": "2018-08-01",
+   "value": 16.46
+  },
+  {
+   "date": "2018-11-01",
+   "value": 16.86
+  },
+  {
+   "date": "2019-02-01",
+   "value": 16.91
+  },
+  {
+   "date": "2019-05-01",
+   "value": 17.14
+  },
+  {
+   "date": "2019-08-01",
+   "value": 16.97
+  },
+  {
+   "date": "2019-11-01",
+   "value": 16.88
+  },
+  {
+   "date": "2020-02-01",
+   "value": 16.61
+  },
+  {
+   "date": "2020-05-01",
+   "value": 15.78
+  },
+  {
+   "date": "2020-08-01",
+   "value": 16.43
+  },
+  {
+   "date": "2020-11-01",
+   "value": 16.28
+  },
+  {
+   "date": "2021-02-01",
+   "value": 15.91
+  },
+  {
+   "date": "2021-05-01",
+   "value": 16.3
+  },
+  {
+   "date": "2021-08-01",
+   "value": 17.13
+  },
+  {
+   "date": "2021-11-01",
+   "value": 16.44
+  },
+  {
+   "date": "2022-02-01",
+   "value": 16.17
+  },
+  {
+   "date": "2022-05-01",
+   "value": 16.65
+  },
+  {
+   "date": "2022-08-01",
+   "value": 18.43
+  },
+  {
+   "date": "2022-11-01",
+   "value": 20.4
+  },
+  {
+   "date": "2023-02-01",
+   "value": 20.92
+  },
+  {
+   "date": "2023-05-01",
+   "value": 22.16
+  },
+  {
+   "date": "2023-08-01",
+   "value": 22.77
+  },
+  {
+   "date": "2023-11-01",
+   "value": 22.75
+  },
+  {
+   "date": "2024-02-01",
+   "value": 22.63
+  },
+  {
+   "date": "2024-05-01",
+   "value": 22.78
+  },
+  {
+   "date": "2024-08-01",
+   "value": 23.37
+  },
+  {
+   "date": "2024-11-01",
+   "value": 22.8
+  },
+  {
+   "date": "2025-02-01",
+   "value": 21.91
+  },
+  {
+   "date": "2025-05-01",
+   "value": 22.25
+  },
+  {
+   "date": "2025-08-01",
+   "value": 22.83
+  },
+  {
+   "date": "2025-11-01",
+   "value": 22.3
+  },
+  {
+   "date": "2026-02-01",
+   "value": 21.52
+  },
+  {
+   "date": "2026-05-01",
+   "value": 22.15
+  },
+  {
+   "date": "2026-08-01",
+   "value": 22.36
+  }
+ ],
+ "apr_all": [
+  {
+   "date": "2013-02-01",
+   "value": 11.94
+  },
+  {
+   "date": "2013-05-01",
+   "value": 11.95
+  },
+  {
+   "date": "2013-08-01",
+   "value": 11.88
+  },
+  {
+   "date": "2013-11-01",
+   "value": 11.85
+  },
+  {
+   "date": "2014-02-01",
+   "value": 11.83
+  },
+  {
+   "date": "2014-05-01",
+   "value": 11.83
+  },
+  {
+   "date": "2014-08-01",
+   "value": 11.82
+  },
+  {
+   "date": "2014-11-01",
+   "value": 11.99
+  },
+  {
+   "date": "2015-02-01",
+   "value": 11.98
+  },
+  {
+   "date": "2015-05-01",
+   "value": 12.04
+  },
+  {
+   "date": "2015-08-01",
+   "value": 12.1
+  },
+  {
+   "date": "2015-11-01",
+   "value": 12.22
+  },
+  {
+   "date": "2016-02-01",
+   "value": 12.31
+  },
+  {
+   "date": "2016-05-01",
+   "value": 12.16
+  },
+  {
+   "date": "2016-08-01",
+   "value": 12.51
+  },
+  {
+   "date": "2016-11-01",
+   "value": 12.41
+  },
+  {
+   "date": "2017-02-01",
+   "value": 12.54
+  },
+  {
+   "date": "2017-05-01",
+   "value": 12.77
+  },
+  {
+   "date": "2017-08-01",
+   "value": 13.08
+  },
+  {
+   "date": "2017-11-01",
+   "value": 13.16
+  },
+  {
+   "date": "2018-02-01",
+   "value": 13.63
+  },
+  {
+   "date": "2018-05-01",
+   "value": 14.14
+  },
+  {
+   "date": "2018-08-01",
+   "value": 14.38
+  },
+  {
+   "date": "2018-11-01",
+   "value": 14.73
+  },
+  {
+   "date": "2019-02-01",
+   "value": 15.09
+  },
+  {
+   "date": "2019-05-01",
+   "value": 15.13
+  },
+  {
+   "date": "2019-08-01",
+   "value": 15.1
+  },
+  {
+   "date": "2019-11-01",
+   "value": 14.87
+  },
+  {
+   "date": "2020-02-01",
+   "value": 15.09
+  },
+  {
+   "date": "2020-05-01",
+   "value": 14.52
+  },
+  {
+   "date": "2020-08-01",
+   "value": 14.58
+  },
+  {
+   "date": "2020-11-01",
+   "value": 14.65
+  },
+  {
+   "date": "2021-02-01",
+   "value": 14.75
+  },
+  {
+   "date": "2021-05-01",
+   "value": 14.61
+  },
+  {
+   "date": "2021-08-01",
+   "value": 14.54
+  },
+  {
+   "date": "2021-11-01",
+   "value": 14.51
+  },
+  {
+   "date": "2022-02-01",
+   "value": 14.56
+  },
+  {
+   "date": "2022-05-01",
+   "value": 15.13
+  },
+  {
+   "date": "2022-08-01",
+   "value": 16.27
+  },
+  {
+   "date": "2022-11-01",
+   "value": 19.07
+  },
+  {
+   "date": "2023-02-01",
+   "value": 20.09
+  },
+  {
+   "date": "2023-05-01",
+   "value": 20.84
+  },
+  {
+   "date": "2023-08-01",
+   "value": 21.19
+  },
+  {
+   "date": "2023-11-01",
+   "value": 21.47
+  },
+  {
+   "date": "2024-02-01",
+   "value": 21.59
+  },
+  {
+   "date": "2024-05-01",
+   "value": 21.51
+  },
+  {
+   "date": "2024-08-01",
+   "value": 21.76
+  },
+  {
+   "date": "2024-11-01",
+   "value": 21.47
+  },
+  {
+   "date": "2025-02-01",
+   "value": 21.37
+  },
+  {
+   "date": "2025-05-01",
+   "value": 21.16
+  },
+  {
+   "date": "2025-08-01",
+   "value": 21.39
+  },
+  {
+   "date": "2025-11-01",
+   "value": 20.97
+  },
+  {
+   "date": "2026-02-01",
+   "value": 21.0
+  },
+  {
+   "date": "2026-05-01",
+   "value": 20.94
+  },
+  {
+   "date": "2026-08-01",
+   "value": 21.19
+  }
+ ],
+ "segments": {
+  "k": 5,
+  "bic": {
+   "2": 287379.685609,
+   "3": 281053.995373,
+   "4": 278684.153996,
+   "5": 277640.876191,
+   "6": 277572.632385
+  },
+  "classes": [
+   {
+    "name": "Settled prime",
+    "share": 0.418838,
+    "theta": {
+     "has_card": 0.769703,
+     "maxed": 0.000559,
+     "late30": 0.002369,
+     "applied_card": 0.251416,
+     "discouraged_any": 0.01072,
+     "prime": 0.97329,
+     "fragile": 0.07475,
+     "checked_recent": 0.890476
+    },
+    "approval": 0.972551
+   },
+   {
+    "name": "Settled",
+    "share": 0.23618,
+    "theta": {
+     "has_card": 0.647568,
+     "maxed": 0.000436,
+     "late30": 0.005604,
+     "applied_card": 0.114589,
+     "discouraged_any": 0.009955,
+     "prime": 0.604927,
+     "fragile": 0.074555,
+     "checked_recent": 0.049559
+    },
+    "approval": 0.935385
+   },
+   {
+    "name": "Active shoppers",
+    "share": 0.182532,
+    "theta": {
+     "has_card": 0.999594,
+     "maxed": 0.398556,
+     "late30": 0.047054,
+     "applied_card": 0.489008,
+     "discouraged_any": 0.114691,
+     "prime": 0.350222,
+     "fragile": 0.247239,
+     "checked_recent": 0.660705
+    },
+    "approval": 0.840077
+   },
+   {
+    "name": "Discouraged",
+    "share": 0.090792,
+    "theta": {
+     "has_card": 0.21495,
+     "maxed": 0.000364,
+     "late30": 0.168669,
+     "applied_card": 0.152007,
+     "discouraged_any": 0.449759,
+     "prime": 0.021234,
+     "fragile": 0.591334,
+     "checked_recent": 0.42439
+    },
+    "approval": 0.354978
+   },
+   {
+    "name": "Stretched",
+    "share": 0.071658,
+    "theta": {
+     "has_card": 0.999561,
+     "maxed": 0.833934,
+     "late30": 0.475039,
+     "applied_card": 0.441481,
+     "discouraged_any": 0.55149,
+     "prime": 0.009281,
+     "fragile": 0.64239,
+     "checked_recent": 0.710785
+    },
+    "approval": 0.516651
+   }
+  ]
+ },
+ "approval": {
+  "n_train": 8085,
+  "n_valid": 807,
+  "n_test": 1525,
+  "waves": {
+   "train": [
+    201310,
+    202210
+   ],
+   "valid": [
+    202302,
+    202310
+   ],
+   "test": [
+    202402,
+    202510
+   ]
+  },
+  "models": {
+   "spline_logit": {
+    "test": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.825007,
+     "auc": 0.867825,
+     "auc_ci": [
+      0.843805,
+      0.886835
+     ],
+     "brier": 0.099608,
+     "brier_ci": [
+      0.089965,
+      0.109615
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.021042,
+     "cal_intercept": 0.042534,
+     "cal_slope": 0.891192
+    },
+    "test_isotonic": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.822508,
+     "auc": 0.86351,
+     "auc_ci": [
+      0.839029,
+      0.883263
+     ],
+     "brier": 0.100441,
+     "brier_ci": [
+      0.091514,
+      0.109993
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.027269,
+     "cal_intercept": 0.066755,
+     "cal_slope": 0.810271
+    },
+    "valid": {
+     "n": 807,
+     "base": 0.826518,
+     "mean_p": 0.829181,
+     "auc": 0.861255,
+     "auc_ci": [
+      0.841816,
+      0.889232
+     ],
+     "brier": 0.103011,
+     "brier_ci": [
+      0.088574,
+      0.116181
+     ],
+     "brier_base": 0.143386,
+     "ece": 0.023671,
+     "cal_intercept": -0.028897,
+     "cal_slope": 0.893507
+    }
+   },
+   "gbm_monotone": {
+    "test": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.829508,
+     "auc": 0.858128,
+     "auc_ci": [
+      0.830693,
+      0.879603
+     ],
+     "brier": 0.101214,
+     "brier_ci": [
+      0.090938,
+      0.111519
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.031664,
+     "cal_intercept": -0.007908,
+     "cal_slope": 0.779152
+    },
+    "test_isotonic": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.818513,
+     "auc": 0.852133,
+     "auc_ci": [
+      0.823579,
+      0.873571
+     ],
+     "brier": 0.101996,
+     "brier_ci": [
+      0.092574,
+      0.111353
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.02053,
+     "cal_intercept": 0.115435,
+     "cal_slope": 0.782773
+    },
+    "valid": {
+     "n": 807,
+     "base": 0.826518,
+     "mean_p": 0.835043,
+     "auc": 0.860388,
+     "auc_ci": [
+      0.838033,
+      0.884021
+     ],
+     "brier": 0.098593,
+     "brier_ci": [
+      0.083224,
+      0.107263
+     ],
+     "brier_base": 0.143386,
+     "ece": 0.03277,
+     "cal_intercept": -0.099111,
+     "cal_slope": 0.85863
+    }
+   },
+   "app_logit": {
+    "test": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.833315,
+     "auc": 0.868098,
+     "auc_ci": [
+      0.84443,
+      0.888418
+     ],
+     "brier": 0.097807,
+     "brier_ci": [
+      0.087857,
+      0.107401
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.022043,
+     "cal_intercept": -0.049644,
+     "cal_slope": 0.895848
+    },
+    "test_isotonic": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.826735,
+     "auc": 0.86656,
+     "auc_ci": [
+      0.843276,
+      0.886354
+     ],
+     "brier": 0.097812,
+     "brier_ci": [
+      0.089008,
+      0.107214
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.021775,
+     "cal_intercept": 0.021901,
+     "cal_slope": 0.95425
+    },
+    "valid": {
+     "n": 807,
+     "base": 0.826518,
+     "mean_p": 0.834459,
+     "auc": 0.861234,
+     "auc_ci": [
+      0.843197,
+      0.889456
+     ],
+     "brier": 0.101612,
+     "brier_ci": [
+      0.086274,
+      0.114403
+     ],
+     "brier_base": 0.143386,
+     "ece": 0.026761,
+     "cal_intercept": -0.087747,
+     "cal_slope": 0.87887
+    }
+   },
+   "band_rate": {
+    "test": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.848203,
+     "auc": 0.843076,
+     "auc_ci": [
+      0.820289,
+      0.865368
+     ],
+     "brier": 0.104947,
+     "brier_ci": [
+      0.094745,
+      0.116551
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.020044,
+     "cal_intercept": -0.20442,
+     "cal_slope": 0.915327
+    },
+    "test_isotonic": {
+     "n": 1525,
+     "base": 0.828852,
+     "mean_p": 0.829619,
+     "auc": 0.84256,
+     "auc_ci": [
+      0.819016,
+      0.86458
+     ],
+     "brier": 0.104627,
+     "brier_ci": [
+      0.095132,
+      0.115145
+     ],
+     "brier_base": 0.141856,
+     "ece": 0.01366,
+     "cal_intercept": -0.007468,
+     "cal_slope": 0.98786
+    },
+    "valid": {
+     "n": 807,
+     "base": 0.826518,
+     "mean_p": 0.847162,
+     "auc": 0.839173,
+     "auc_ci": [
+      0.810774,
+      0.869623
+     ],
+     "brier": 0.105358,
+     "brier_ci": [
+      0.091559,
+      0.119117
+     ],
+     "brier_base": 0.143386,
+     "ece": 0.022475,
+     "cal_intercept": -0.21688,
+     "cal_slope": 0.906666
+    }
+   }
+  },
+  "reliability": {
+   "app_raw": [
+    {
+     "p": 0.309343,
+     "obs": 0.346405,
+     "n": 153
+    },
+    {
+     "p": 0.549429,
+     "obs": 0.572368,
+     "n": 152
+    },
+    {
+     "p": 0.750983,
+     "obs": 0.745098,
+     "n": 153
+    },
+    {
+     "p": 0.884674,
+     "obs": 0.805755,
+     "n": 139
+    },
+    {
+     "p": 0.938729,
+     "obs": 0.927273,
+     "n": 165
+    },
+    {
+     "p": 0.96111,
+     "obs": 0.973856,
+     "n": 153
+    },
+    {
+     "p": 0.975086,
+     "obs": 0.97351,
+     "n": 151
+    },
+    {
+     "p": 0.983457,
+     "obs": 0.973856,
+     "n": 153
+    },
+    {
+     "p": 0.986353,
+     "obs": 0.97351,
+     "n": 151
+    },
+    {
+     "p": 0.990362,
+     "obs": 0.987097,
+     "n": 155
+    }
+   ],
+   "app_iso": [
+    {
+     "p": 0.209844,
+     "obs": 0.211268,
+     "n": 71
+    },
+    {
+     "p": 0.521731,
+     "obs": 0.521127,
+     "n": 213
+    },
+    {
+     "p": 0.70051,
+     "obs": 0.663636,
+     "n": 110
+    },
+    {
+     "p": 0.738347,
+     "obs": 0.850877,
+     "n": 114
+    },
+    {
+     "p": 0.896817,
+     "obs": 0.87234,
+     "n": 235
+    },
+    {
+     "p": 0.952058,
+     "obs": 0.980583,
+     "n": 103
+    },
+    {
+     "p": 0.963303,
+     "obs": 0.960674,
+     "n": 178
+    },
+    {
+     "p": 0.970149,
+     "obs": 0.978723,
+     "n": 141
+    },
+    {
+     "p": 0.981481,
+     "obs": 0.969231,
+     "n": 130
+    },
+    {
+     "p": 0.995,
+     "obs": 0.986957,
+     "n": 230
+    }
+   ],
+   "gbm": [
+    {
+     "p": 0.229311,
+     "obs": 0.320261,
+     "n": 153
+    },
+    {
+     "p": 0.557567,
+     "obs": 0.625,
+     "n": 152
+    },
+    {
+     "p": 0.779956,
+     "obs": 0.72549,
+     "n": 153
+    },
+    {
+     "p": 0.888244,
+     "obs": 0.855263,
+     "n": 152
+    },
+    {
+     "p": 0.94554,
+     "obs": 0.934211,
+     "n": 152
+    },
+    {
+     "p": 0.962333,
+     "obs": 0.941176,
+     "n": 153
+    },
+    {
+     "p": 0.970624,
+     "obs": 0.953642,
+     "n": 151
+    },
+    {
+     "p": 0.978157,
+     "obs": 0.974026,
+     "n": 154
+    },
+    {
+     "p": 0.98873,
+     "obs": 0.966443,
+     "n": 149
+    },
+    {
+     "p": 0.995764,
+     "obs": 0.99359,
+     "n": 156
+    }
+   ]
+  },
+  "bands": [
+   {
+    "band": "low",
+    "lo": 0,
+    "hi": 0.75,
+    "valid_obs": 0.561069,
+    "valid_n": 262,
+    "test_obs": 0.581028,
+    "test_n": 506,
+    "test_ci": [
+     0.537585,
+     0.62325
+    ],
+    "test_share": 0.331803
+   },
+   {
+    "band": "medium",
+    "lo": 0.75,
+    "hi": 0.9,
+    "valid_obs": 0.872093,
+    "valid_n": 86,
+    "test_obs": 0.842105,
+    "test_n": 152,
+    "test_ci": [
+     0.775804,
+     0.891541
+    ],
+    "test_share": 0.099672
+   },
+   {
+    "band": "high",
+    "lo": 0.9,
+    "hi": 1.0,
+    "valid_obs": 0.969499,
+    "valid_n": 459,
+    "test_obs": 0.971165,
+    "test_n": 867,
+    "test_ci": [
+     0.957779,
+     0.980394
+    ],
+    "test_share": 0.568525
+   }
+  ],
+  "app_model": {
+   "names": [
+    "const",
+    "band_<620",
+    "band_620-679",
+    "band_680-719",
+    "band_720-760",
+    "band_dk",
+    "N1_1_f",
+    "N3_f",
+    "N15_f",
+    "able2000",
+    "log_balance",
+    "n_other_apps"
+   ],
+   "coef": [
+    2.575484,
+    -3.54398,
+    -2.605086,
+    -1.531295,
+    -0.725513,
+    -2.199216,
+    1.757855,
+    -0.389528,
+    -0.48688,
+    0.577759,
+    -0.075146,
+    -0.184709
+   ],
+   "se": [
+    0.168865,
+    0.160524,
+    0.157032,
+    0.168984,
+    0.182102,
+    0.160013,
+    0.195468,
+    0.0925,
+    0.107897,
+    0.104935,
+    0.02216,
+    0.04182
+   ],
+   "iso_x": [
+    0.157815,
+    0.162453,
+    0.179522,
+    0.300909,
+    0.302992,
+    0.43649,
+    0.440169,
+    0.629676,
+    0.631592,
+    0.636496,
+    0.640478,
+    0.741412,
+    0.743209,
+    0.763839,
+    0.766237,
+    0.87892,
+    0.879445,
+    0.935156,
+    0.935928,
+    0.951132,
+    0.951331,
+    0.959036,
+    0.959628,
+    0.978064,
+    0.978067,
+    0.984089,
+    0.984106,
+    0.986225,
+    0.986284,
+    0.992689
+   ],
+   "iso_y": [
+    0.01,
+    0.01,
+    0.216216,
+    0.216216,
+    0.416667,
+    0.416667,
+    0.6,
+    0.6,
+    0.666667,
+    0.666667,
+    0.697674,
+    0.697674,
+    0.714286,
+    0.714286,
+    0.736842,
+    0.736842,
+    0.872093,
+    0.872093,
+    0.941176,
+    0.941176,
+    0.951807,
+    0.951807,
+    0.963303,
+    0.963303,
+    0.970149,
+    0.970149,
+    0.981481,
+    0.981481,
+    0.995,
+    0.995
+   ]
+  },
+  "group_calibration": [
+   {
+    "group": "score band",
+    "level": "720-760",
+    "n": 265,
+    "pred": 0.938124,
+    "obs": 0.935849,
+    "ci": [
+     0.899677,
+     0.959565
+    ]
+   },
+   {
+    "group": "score band",
+    "level": ">760",
+    "n": 642,
+    "pred": 0.975864,
+    "obs": 0.97352,
+    "ci": [
+     0.958004,
+     0.983403
+    ]
+   },
+   {
+    "group": "score band",
+    "level": "<620",
+    "n": 207,
+    "pred": 0.39209,
+    "obs": 0.42029,
+    "ci": [
+     0.355098,
+     0.488386
+    ]
+   },
+   {
+    "group": "score band",
+    "level": "680-719",
+    "n": 172,
+    "pred": 0.827508,
+    "obs": 0.837209,
+    "ci": [
+     0.774781,
+     0.884904
+    ]
+   },
+   {
+    "group": "score band",
+    "level": "620-679",
+    "n": 202,
+    "pred": 0.668864,
+    "obs": 0.648515,
+    "ci": [
+     0.580461,
+     0.711025
+    ]
+   },
+   {
+    "group": "score band",
+    "level": "don't know",
+    "n": 37,
+    "pred": 0.731316,
+    "obs": 0.783784,
+    "ci": [
+     0.628045,
+     0.886136
+    ]
+   },
+   {
+    "group": "fragile (<50% able to raise $2,000)",
+    "level": "fragile",
+    "n": 474,
+    "pred": 0.641554,
+    "obs": 0.649789,
+    "ci": [
+     0.605795,
+     0.691374
+    ]
+   },
+   {
+    "group": "fragile (<50% able to raise $2,000)",
+    "level": "not fragile",
+    "n": 1051,
+    "pred": 0.910251,
+    "obs": 0.90961,
+    "ci": [
+     0.89075,
+     0.925486
+    ]
+   },
+   {
+    "group": "homeowner (has mortgage)",
+    "level": "mortgage",
+    "n": 726,
+    "pred": 0.881223,
+    "obs": 0.871901,
+    "ci": [
+     0.845618,
+     0.894269
+    ]
+   },
+   {
+    "group": "homeowner (has mortgage)",
+    "level": "no mortgage",
+    "n": 799,
+    "pred": 0.777225,
+    "obs": 0.789737,
+    "ci": [
+     0.760129,
+     0.816573
+    ]
+   }
+  ]
+ },
+ "selection": {
+  "two_step": {
+   "selection_coef_need2000": 0.138958,
+   "selection_z_need2000": 5.34775,
+   "imr_coef": 2.460756,
+   "imr_z": 3.791743,
+   "naive": {
+    "const": 1.239997,
+    "620-679": -1.309878,
+    "680-719": -0.740352,
+    "720-760": -0.328141,
+    "<620": -1.865085,
+    "don't know": -1.020278,
+    "N1_1_f": 0.939607,
+    "N3_f": -0.194103,
+    "N15_f": -0.258435,
+    "able2000": 0.327601,
+    "log_balance": -0.041599,
+    "checked_recent": 0.023221,
+    "N1_2_f": -0.009331
+   },
+   "corrected": {
+    "const": -3.136525,
+    "620-679": -0.686811,
+    "680-719": -0.269146,
+    "720-760": -0.095898,
+    "<620": -1.261792,
+    "don't know": -1.038332,
+    "N1_1_f": 1.344949,
+    "N3_f": 0.393567,
+    "N15_f": -0.262045,
+    "able2000": 0.504805,
+    "log_balance": -0.013705,
+    "checked_recent": 0.681746,
+    "N1_2_f": -0.010297
+   }
+  },
+  "mle": {
+   "rho": 0.863235,
+   "nll": 23603.183666,
+   "converged": true,
+   "beta": {
+    "const": -0.819591,
+    "620-679": -0.504769,
+    "680-719": -0.213073,
+    "720-760": -0.077876,
+    "<620": -0.894641,
+    "don't know": -0.576125,
+    "N1_1_f": 0.685316,
+    "N3_f": 0.109139,
+    "N15_f": -0.174064,
+    "able2000": 0.278724,
+    "log_balance": -0.012128,
+    "checked_recent": 0.273239,
+    "N1_2_f": -0.006551
+   },
+   "profile": [
+    {
+     "rho": -0.6,
+     "nll_at_fit_params": 36059.014171
+    },
+    {
+     "rho": -0.3,
+     "nll_at_fit_params": 30797.577433
+    },
+    {
+     "rho": 0.0,
+     "nll_at_fit_params": 27865.990956
+    },
+    {
+     "rho": 0.3,
+     "nll_at_fit_params": 25848.693765
+    },
+    {
+     "rho": 0.6,
+     "nll_at_fit_params": 24353.192247
+    },
+    {
+     "rho": 0.9,
+     "nll_at_fit_params": 23647.391156
+    }
+   ]
+  }
+ },
+ "discouraged": {
+  "n_discouraged": 1280,
+  "share_of_respondents": 0.032876,
+  "naive": {
+   "mean": 0.54317,
+   "share_over_50": 0.514062,
+   "share_over_80": 0.175
+  },
+  "corrected": {
+   "mean": 0.03215,
+   "share_over_50": 0.0,
+   "share_over_80": 0.0
+  },
+  "mle": {
+   "mean": 0.225221,
+   "share_over_50": 0.065625,
+   "share_over_80": 0.0
+  },
+  "applicants_observed": 0.848521,
+  "by_band": [
+   {
+    "score_band": "620-679",
+    "n": 294,
+    "p": 0.283132,
+    "p_naive": 0.622891
+   },
+   {
+    "score_band": "680-719",
+    "n": 144,
+    "p": 0.413819,
+    "p_naive": 0.838237
+   },
+   {
+    "score_band": "720-760",
+    "n": 59,
+    "p": 0.459863,
+    "p_naive": 0.917168
+   },
+   {
+    "score_band": "<620",
+    "n": 627,
+    "p": 0.134666,
+    "p_naive": 0.356563
+   },
+   {
+    "score_band": ">760",
+    "n": 28,
+    "p": 0.510135,
+    "p_naive": 0.962597
+   },
+   {
+    "score_band": "don't know",
+    "n": 128,
+    "p": 0.153132,
+    "p_naive": 0.678049
+   }
+  ]
+ },
+ "beliefs": {
+  "n_pairs": 3774,
+  "mean_belief": 0.75955,
+  "mean_obs": 0.854001,
+  "mean_model": 0.851143,
+  "brier_belief": 0.134588,
+  "brier_model": 0.087941,
+  "auc_belief": 0.824641,
+  "auc_model": 0.85634,
+  "table": [
+   {
+    "bbin": "[0.0, 0.5)",
+    "n": 670,
+    "belief": 0.135821,
+    "obs": 0.556716,
+    "model": 0.652127
+   },
+   {
+    "bbin": "[0.5, 0.75)",
+    "n": 452,
+    "belief": 0.545221,
+    "obs": 0.705752,
+    "model": 0.741244
+   },
+   {
+    "bbin": "[0.75, 0.9)",
+    "n": 398,
+    "belief": 0.788568,
+    "obs": 0.884422,
+    "model": 0.843913
+   },
+   {
+    "bbin": "[0.9, 0.99)",
+    "n": 475,
+    "belief": 0.920947,
+    "obs": 0.96,
+    "model": 0.913641
+   },
+   {
+    "bbin": "[0.99, 1.01)",
+    "n": 1779,
+    "belief": 0.999325,
+    "obs": 0.968522,
+    "model": 0.938948
+   }
+  ],
+  "gap_vs_discouraged": [
+   {
+    "gq": 0,
+    "gap": -0.5276,
+    "discouraged": 0.113991,
+    "n": 3395
+   },
+   {
+    "gq": 1,
+    "gap": -0.100076,
+    "discouraged": 0.048026,
+    "n": 3394
+   },
+   {
+    "gq": 2,
+    "gap": 0.00971,
+    "discouraged": 0.005303,
+    "n": 3394
+   },
+   {
+    "gq": 3,
+    "gap": 0.036963,
+    "discouraged": 0.00383,
+    "n": 3394
+   },
+   {
+    "gq": 4,
+    "gap": 0.149245,
+    "discouraged": 0.032401,
+    "n": 3395
+   }
+  ]
+ },
+ "seconds": 354.691859
+}

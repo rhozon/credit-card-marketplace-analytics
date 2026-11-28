@@ -1,0 +1,71 @@
+# Databricks Asset Bundle: the four jobs of the pipeline. Validated in CI (structure and paths);
+# deploying needs a workspace and `databricks bundle deploy -t dev`.
+bundle:
+  name: card-marketplace-analytics
+
+variables:
+  volume:
+    description: Unity Catalog volume with the raw files
+    default: /Volumes/main/card_marketplace/raw
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+resources:
+  jobs:
+    ingest_experiment:
+      name: card-mkt-ingest-experiment
+      tasks:
+        - task_key: bronze_silver_gold
+          spark_python_task:
+            python_file: spark/experiment_spark.py
+            parameters: ["${var.volume}/criteo-uplift-v2.1.csv.gz", "${var.volume}/lake"]
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies: ["numpy", "pandas"]
+
+    funnel_metrics:
+      name: card-mkt-funnel-metrics
+      tasks:
+        - task_key: metrics_sql
+          notebook_task:
+            notebook_path: databricks/01_funnel_metrics.py
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+
+    experiment_readout:
+      name: card-mkt-experiment-readout
+      tasks:
+        - task_key: readout
+          notebook_task:
+            notebook_path: databricks/02_experiment_readout.py
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies: ["scipy", "statsmodels", "scikit-learn"]
+
+    approval_model:
+      name: card-mkt-approval-model
+      schedule:
+        quartz_cron_expression: "0 0 6 1 3,7,11 ?"     # after each survey wave is published
+        timezone_id: America/New_York
+      tasks:
+        - task_key: train
+          notebook_task:
+            notebook_path: databricks/03_approval_model.py
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies: ["statsmodels", "scikit-learn", "mlflow"]
