@@ -1,0 +1,263 @@
+---
+title: ""
+pagetitle: "Marketplace de Cartões: Chance de Aprovação, Recomendação e Experimentos — Estudo de Caso"
+description: "Chance de aprovação que diz a verdade, recomendação de cartões ponderada pela chance de aprovação e experimentos lidos com as checagens que pegam testes quebrados: a pesquisa de acesso a crédito do Fed de Nova York, um experimento de publicidade com 13,98 milhões de usuários e um teste de e-mail."
+toc: false
+---
+
+::: {.rh-section}
+<div class="rh-kicker">Estudo de Caso 17 · No ar, 28 de novembro de 2026</div>
+# Marketplace de Cartões: Chance de Aprovação, Recomendação e Experimentos
+
+<p style="font-family:'IBM Plex Mono',monospace; font-size:.8rem; letter-spacing:.02em;">
+Métricas de funil em SQL · Classes latentes · Calibração · Probit com seleção amostral · Ranking por valor esperado · SRM · CUPED · Método delta · mSPRT · Holm · X- e DR-learners · Qini · PySpark · Delta · MLflow · Bundle do Databricks · Python · JavaScript · 20 testes
+</p>
+:::
+
+::: {.rh-section}
+## A pergunta de negócio
+
+Um marketplace de cartões mostra ao consumidor ofertas de vários emissores. O consumidor quer saber
+qual cartão vale a pena para ele e se vai ser aprovado; um pedido negado custa uma consulta ao
+bureau e a confiança dele no site. O produto precisa de três coisas: uma chance de aprovação que
+diga a verdade (calibrada), uma recomendação que pese o valor do cartão contra a chance de
+consegui-lo, e uma forma confiável de saber se cada mudança no produto funcionou. Este caso
+responde às três com dados públicos.
+:::
+
+::: {.rh-section}
+## Os dados
+
+* **Fed de Nova York, SCE Credit Access Survey** (microdados, outubro de 2013 a outubro de 2025):
+  39.025 entrevistas com 17.904 pessoas, três ondas por ano. Se a pessoa pediu cartão nos últimos 12
+  meses, se foi aprovada, aprovada em parte ou negada, se deixou de pedir por esperar uma negativa,
+  a faixa de score que ela declara, saldo no cartão, atrasos, e a chance que ela mesma se dá de ser
+  aprovada. O arquivo não tem renda, idade nem escolaridade, então os modelos não usam nenhuma.
+* **Criteo Uplift v2.1** (Diemert et al., 2021): um experimento de publicidade com 13.979.592
+  usuários, 85% expostos, com visitas, conversões e 12 variáveis anteriores ao tratamento. A licença
+  (CC BY-NC-SA 4.0) só permite agregados, que é tudo o que esta página mostra.
+* **Teste de e-mail Hillstrom** (2008): 64 mil clientes receberam um e-mail masculino, um feminino
+  ou nenhum.
+* **Base de reclamações da CFPB** (API, 366.831 reclamações sobre cartão) para a métrica de
+  proteção, e **FRED** para a parcela de bancos apertando o crédito de cartão e o juro médio.
+:::
+
+::: {.rh-section}
+## Experimente
+
+Escolha um perfil e veja a chance de aprovação e os cartões ordenados por valor esperado;
+dimensione um experimento; leia um teste real de 13,98 milhões de usuários com suas checagens;
+acompanhe o funil desde 2013.
+
+```{=html}
+<link rel="stylesheet" href="../../assets/case17/sim.css?v=1">
+<div id="ccm-app" data-src="../../assets/case17/data.json?v=1"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../../assets/case17/sim.js?v=1"></script>
+```
+
+A chance, o valor dos cartões, o tamanho de amostra e a estatística do mSPRT desta página são
+calculados por uma tradução do Python, conferida contra ele em 46 casos a cada push.
+:::
+
+::: {.rh-section}
+## Método, e por que este
+
+**Uma métrica norte, definida uma vez.** Pedidos de cartão aprovados por pessoa com necessidade de
+crédito (pediu algum crédito, ou não pediu por esperar negativa). As entradas são a taxa de
+pedido, a taxa de aprovação e a taxa de desistência; negativas por 100 pedidos e reclamações por
+pedido negado são métricas de proteção. As definições ficam num arquivo SQL versionado que roda no
+DuckDB aqui e como Databricks SQL no bundle; um teste confere o SQL contra o código em pandas. Os
+segmentos de comportamento vêm de um modelo de classes latentes (mistura de variáveis de Bernoulli
+ajustada por EM, cinco classes pelo BIC), nomeados por uma regra escrita.
+
+**Chance que se sustenta um ano depois.** Três modelos preveem a aprovação entre quem pediu: um
+logit com splines, um gradient boosting obrigado a subir com a faixa de score, e um logit pequeno
+com as sete perguntas que o visitante consegue responder, que é o que a página usa. Eles são
+treinados até outubro de 2022, calibrados em 2023 e testados em 2024 e 2025, um período que nunca
+viram. Calibração é o critério principal (Niculescu-Mizil e Caruana, 2005; Guo et al., 2017): curva
+de confiabilidade, Brier, erro esperado de calibração, intercepto e inclinação de calibração; um
+mapa isotônico ajustado em 2023 é conferido no teste. A página mostra a chance com a taxa de
+aprovação observada da sua faixa (baixa abaixo de 75%, média até 90%, alta acima).
+
+**Quem não pede.** Só se vê a aprovação de quem pediu, e essas pessoas não são uma amostra
+aleatória (Heckman, 1979). Um probit com seleção amostral (Van de Ven e Van Praag, 1981), ajustado
+por máxima verossimilhança, modela juntos o pedido e a aprovação; a chance de precisar de
+US$ 2.000 no mês seguinte entra só na equação do pedido. Ele dá a chance de aprovação dos 3,3% que
+não pediram por esperar uma negativa (Jappelli, 1990). A versão em duas etapas, mais rápida, deu
+coeficiente de Mills de 2,5, fora do intervalo que uma correlação pode ter; por isso aparece no
+relatório e não é usada.
+
+**Crença contra resultado.** A pesquisa pergunta a chance que a pessoa acha que tem de ser
+aprovada. O painel acompanha as pessoas, então a chance declarada pode ser comparada com o
+resultado que a mesma pessoa relata numa onda seguinte: 3.774 pares.
+
+**O valor de um cartão, ponderado pela chance.** Valor no primeiro ano = recompensa sobre o gasto
+mensal, menos a anuidade, menos os juros sobre o saldo rotativo (num ponto da faixa de juros do
+cartão definido pela faixa de score), com os meses iniciais a 0%. Valor esperado = chance x valor
+menos (1 menos chance) x o custo de uma negativa. Não pedir vale zero, então um cartão só aparece
+se superar isso. Tarifas e juros são onde está o custo do cartão para a maioria dos consumidores
+(Agarwal et al., 2015).
+
+**Ler um experimento: checagens primeiro.** Divisão observada contra a planejada (Fabijan et al.,
+2019); um A/A dentro do controle; diferenças padronizadas das 12 variáveis anteriores ao
+tratamento, e um classificador que tenta prever o braço por elas, contra o mesmo classificador com
+rótulos embaralhados. Depois o efeito com intervalo de 95%, métricas de razão pelo método delta,
+ajuste por regressão nas variáveis anteriores (CUPED; Deng et al., 2013; Lin, 2013), Holm entre
+métricas, e o tamanho de amostra que cada efeito mínimo pede (Kohavi, Tang e Xu, 2020). A espiada é
+simulada em usuários reais do controle (A/A, 300 repetições, de 1 a 100 olhadas): o teste fixo
+parado no primeiro p < 0,05 contra o mSPRT sempre válido (Johari et al., 2022) e sua sequência de
+confiança (Howard et al., 2021). O efeito por usuário vem de X- e DR-learners (Künzel et al., 2019;
+Kennedy, 2023) treinados em 400 mil usuários e julgados em outros 200 mil pela curva Qini e pelo
+efeito dentro dos 10%, 25% e 50% do topo. O plano de análise está no repositório.
+
+**Pipeline.** O experimento roda como job PySpark (bronze, prata, ouro); a tabela ouro guarda as
+somas por braço, o bastante para toda a leitura. A mesma camada ouro é escrita pelo DuckDB e pelo
+pacote deltalake como tabelas Delta, e um teste confere que os dois caminhos batem. O MLflow
+registra o modelo de aprovação e sua calibração. Um Databricks Asset Bundle define quatro jobs
+(ingestão, métricas, leitura, retreino depois de cada onda da pesquisa); o CI valida a estrutura.
+Uma página de leitura para o gerente de produto é escrita por regras fixas a partir dos resultados.
+:::
+
+::: {.rh-section}
+## Resultado
+
+**O funil.** Metade dos entrevistados precisa de crédito num ano e cerca de um quarto pede cartão. A
+aprovação entre quem pediu caiu de 83,6% em 2019 para 78,1% em 2025, e as negativas por 100 pedidos
+subiram de 19,6 em 2023 para 21,9 em 2025. A métrica norte caiu de 0,43 em 2019 para 0,35 em 2021 e
+estava em 0,40 em 2025. Por faixa de score a distância é grande: quem está abaixo de 620 é aprovado
+em 38% dos pedidos e quem está acima de 760, em 98%; 19% das pessoas abaixo de 620 deixaram de
+pedir por esperar negativa, contra 0,2% acima de 760. Cinco segmentos: estáveis com score alto
+(42%), estáveis (24%), em busca de crédito (18%, aprovados em 84%), desistentes (9%, aprovados em
+35%) e no limite (7%, a maioria com cartão estourado ou atraso, aprovados em 52%).
+
+**A chance se sustenta fora do tempo.** Em 1.525 pedidos de 2024 e 2025, o logit pequeno da página
+tem AUC de 0,868 (0,844 a 0,888) e Brier de 0,098, contra 0,142 da taxa média. A inclinação de
+calibração é 0,90 e o erro esperado de calibração, 2,2 pontos; o mapa isotônico leva a inclinação a
+0,95 sem mudar o Brier. O logit com splines empata (AUC 0,868, Brier 0,100) e o gradient boosting
+monotônico fica um pouco atrás (0,858, 0,101): com sete respostas de pesquisa, um modelo mais rico
+não tem o que acrescentar. Usar só a taxa de aprovação da faixa de score dá 0,843 e 0,105. No teste,
+os pedidos mostrados como "alta" (57% deles) foram aprovados em 97,1% das vezes (95,8% a 98,0%),
+"média" em 84,2% e "baixa" em 58,1%. Previsto e observado ficam a menos de 3 pontos em toda faixa de
+score com mais de 100 pedidos no teste (os 37 que não sabiam o score: 73% previsto, 78% observado) e
+entre as pessoas financeiramente frágeis (64,2% contra 65,0%).
+
+**Os desistentes seriam, na maioria, negados.** Aplicar a eles o modelo de quem pediu diz que 54%
+seriam aprovados. Corrigindo a seleção, 23%: a correlação entre pedir e ser aprovado é 0,86, ou
+seja, quem pede é quem tende a ser aprovado. Só 6,6% dos desistentes têm chance acima de 50%. O
+crescimento de mostrar a chance antes do pedido é menor do que o modelo ingênuo promete, e fica
+sobretudo nas faixas de 620 a 760 (28% a 46%). A correlação é identificada por uma variável de
+exclusão e pela forma do probit, então este número tem a maior margem da página.
+
+**As pessoas erram a própria chance, e esse é o argumento para mostrá-la.** Quem disse ter chance
+abaixo de 50% (em média 14%) foi aprovado em 56% das vezes quando pediu depois; o modelo dizia 65%.
+O Brier do modelo nesses 3.774 pares é 0,088; o das próprias pessoas, 0,135. Entre todos que
+declaram uma chance, o quinto mais pessimista em relação ao modelo (53 pontos abaixo dele) deixou de
+pedir por medo da negativa em 11,4% dos casos, contra 0,5% no quinto do meio.
+
+**Recomendação.** A pesquisa não diz qual cartão foi pedido, então a chance é a mesma para todos os
+cartões de um perfil: ela não reordena os cartões, ela decide se vale recomendar algum. Em 3.000
+perfis tirados das respostas, ordenar por valor ignorando a chance deixa US$ 58 por ano por pessoa
+na mesa, tudo por recomendar um cartão quando não pedir seria melhor (37% dos perfis); escolher o
+cartão de maior recompensa deixa US$ 352, e o de menor juro, US$ 553.
+
+**O experimento: a divisão passa, o balanço não.** 85,0000% dos usuários ficaram no tratamento
+(p = 0,999), e a diferença do A/A no controle é 0,06 ponto (p = 0,04; uma divisão em vinte cai aí
+por acaso, e a simulação de espiada com uma olhada dá 5,7%, como deve). Mas sete das 12 variáveis
+diferem em mais de 0,02 desvio padrão (até 0,049), e um classificador prevê o braço com AUC de 0,508
+em usuários separados, acima de 0,502, o máximo que alcança com rótulos embaralhados. A publicidade
+sobe as visitas de 3,82% para 4,85%, 1,03 ponto (1,01 a 1,06); ajustado pelas variáveis, 0,70 ponto
+(0,67 a 0,72). O ajuste corta a variância em 25%, mas aqui também corrige um desbalanceamento, então
+os dois números divergem muito além dos seus erros. A direção é segura; o tamanho não, até alguém
+conferir o registro de atribuição. A leitura diz exatamente isso. A conversão sobe 0,12 ponto (59%
+relativo), e as conversões por visita de 5,07% para 6,36% (método delta); todas passam por Holm.
+
+**Espiada.** Olhar um teste A/A 10 vezes e parar no primeiro p < 0,05 declara um vencedor em 20% dos
+testes; 100 vezes, em 40%. O mSPRT fica em 1,7% ou menos com qualquer número de olhadas. O preço: no
+efeito real, o teste fixo cruzaria primeiro com 15 mil usuários e o mSPRT com 50 mil.
+
+**Quem responde.** Tratar os 10% de usuários do topo pelo X-learner rende 67 visitas a mais por mil
+tratados, contra 13 tratando ao acaso; o DR-learner dá 62. Metade do ganho de tratar todo mundo vem
+de cerca de um décimo dos usuários. Os dois foram treinados nos dados desbalanceados, então a ordem
+merece mais confiança que o tamanho.
+
+**Hillstrom.** Os braços estão balanceados (p = 0,90). O e-mail masculino sobe as visitas em 7,6
+pontos e o feminino em 4,5; a conversão em 0,68 e 0,31 ponto; o gasto em US$ 0,77 e US$ 0,42 por
+cliente. Os seis passam por Holm. O ajuste pelo período anterior corta a variância em 3% nas visitas
+e quase nada no gasto, e o gasto já vem limitado a US$ 499 na fonte (12 dos 578 compradores estão no
+limite), então winsorizar no percentil 99 não muda nada. O CUPED vale o quanto as covariáveis
+preveem, e aqui elas preveem pouco.
+:::
+
+::: {.rh-section}
+## Limites
+
+A pesquisa traz faixa de score e resultado declarados pela pessoa, não dados de bureau, e não diz
+qual cartão ou emissor foi pedido, então a chance é a de um pedido genérico de cartão, não de um
+cartão específico. Os termos dos cartões na calculadora são exemplos, não produtos reais: as
+planilhas Terms of Credit Card Plans da CFPB, a fonte planejada de termos reais, recusaram o
+download automatizado no dia em que o caso foi construído, então nenhum catálogo real é ordenado
+aqui. A checagem de equidade compara a calibração pelos grupos que os dados têm (faixa de score,
+fragilidade financeira, casa própria), no espírito de Fuster et al. (2022); renda, idade e atributos
+protegidos não estão no arquivo, e nada aqui afirma conformidade com regra de crédito. O modelo de
+seleção depende de uma variável de exclusão. A recomendação nunca foi testada online; os números de
+arrependimento comparam regras sob o mesmo modelo e os mesmos termos. O experimento da Criteo falha
+na checagem de balanço; o efeito ajustado é a melhor estimativa, não uma certeza.
+:::
+
+::: {.rh-section}
+## Aplicado ao seu negócio
+
+Para um marketplace, uma financeira ou um emissor de cartão, as mesmas peças rodam nos seus dados:
+chance de aprovação calibrada nas suas decisões e mostrada em faixas que cumprem o que prometem,
+recomendações que sabem quando não recomendar, e uma leitura de experimento que confere o teste
+antes de anunciar o ganho. Começa pelo <a href="../oquant.html#packages">Diagnóstico de Dados e IA</a>
+e roda no seu ambiente.
+:::
+
+::: {.rh-section}
+## Código
+
+```{=html}
+<p>
+<a class="rh-btn rh-btn-primary" href="../../assets/credit-card-marketplace-paper.pdf">Ler o artigo (PDF, em inglês)</a>
+<a class="rh-btn" href="https://github.com/rhozon/credit-card-marketplace-analytics">github.com/rhozon/credit-card-marketplace-analytics</a>
+</p>
+```
+
+Com Python 3.11 ou mais novo:
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+python -m ccm.cli all                 # dados em ~/data/card-marketplace
+python -m ccm.report                  # a leitura do experimento
+node tests/check_js.js                # os cálculos da página = Python
+```
+
+A suíte tem **20 testes** (o de PySpark roda no CI, com Java), e o CI também roda as 46 checagens
+do JavaScript contra o Python a cada push.
+:::
+
+::: {.rh-section}
+## Referências
+
+Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+
+- Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
+- Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)
+- Diemert, E., Betlei, A., Renaudin, C., Amini, M. R., Gregoir, T. and Rahier, T. (2021). A Large Scale Benchmark for Individual Treatment Effect Prediction and Uplift Modeling. *arXiv*. [doi:10.48550/arXiv.2111.10106](https://doi.org/10.48550/arXiv.2111.10106)
+- Fabijan, A., Gupchup, J., Gupta, S., Omhover, J., Qin, W., Vermeer, L. et al. (2019). Diagnosing Sample Ratio Mismatch in Online Controlled Experiments. *Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining*, 2156-2164. [doi:10.1145/3292500.3330722](https://doi.org/10.1145/3292500.3330722)
+- Fuster, A., Goldsmith-Pinkham, P., Ramadorai, T. and Walther, A. (2022). Predictably Unequal? The Effects of Machine Learning on Credit Markets. *The Journal of Finance*, 77(1), 5-47. [doi:10.1111/jofi.13090](https://doi.org/10.1111/jofi.13090)
+- Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *arXiv*. [doi:10.48550/arXiv.1706.04599](https://doi.org/10.48550/arXiv.1706.04599)
+- Heckman, J. J. (1979). Sample Selection Bias as a Specification Error. *Econometrica*, 47(1), 153. [doi:10.2307/1912352](https://doi.org/10.2307/1912352)
+- Howard, S. R., Ramdas, A., McAuliffe, J. and Sekhon, J. (2021). Time-uniform, nonparametric, nonasymptotic confidence sequences. *The Annals of Statistics*, 49(2), 1055-1080. [doi:10.1214/20-AOS1991](https://doi.org/10.1214/20-AOS1991)
+- Jappelli, T. (1990). Who is Credit Constrained in the U. S. Economy?. *The Quarterly Journal of Economics*, 105(1), 219. [doi:10.2307/2937826](https://doi.org/10.2307/2937826)
+- Johari, R., Koomen, P., Pekelis, L. and Walsh, D. (2022). Always Valid Inference: Continuous Monitoring of A/B Tests. *Operations Research*, 70(3), 1806-1821. [doi:10.1287/opre.2021.2135](https://doi.org/10.1287/opre.2021.2135)
+- Kennedy, E. H. (2023). Towards optimal doubly robust estimation of heterogeneous causal effects. *Electronic Journal of Statistics*, 17(2), 3008-3049. [doi:10.1214/23-EJS2157](https://doi.org/10.1214/23-EJS2157)
+- Kohavi, R., Tang, D. and Xu, Y. (2020). *Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing*. Cambridge University Press. [doi:10.1017/9781108653985](https://doi.org/10.1017/9781108653985)
+- Künzel, S. R., Sekhon, J. S., Bickel, P. J. and Yu, B. (2019). Metalearners for estimating heterogeneous treatment effects using machine learning. *Proceedings of the National Academy of Sciences*, 116(10), 4156-4165. [doi:10.1073/pnas.1804597116](https://doi.org/10.1073/pnas.1804597116)
+- Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman’s critique. *The Annals of Applied Statistics*, 7(1), 295-318. [doi:10.1214/12-AOAS583](https://doi.org/10.1214/12-AOAS583)
+- Niculescu-Mizil, A. and Caruana, R. (2005). Predicting good probabilities with supervised learning. *Proceedings of the 22nd international conference on Machine learning - ICML '05*, 625-632. [doi:10.1145/1102351.1102430](https://doi.org/10.1145/1102351.1102430)
+- Van de Ven, W. P. M. M. and Van Praag, B. M. S. (1981). The demand for deductibles in private health insurance. *Journal of Econometrics*, 17(2), 229-252. [doi:10.1016/0304-4076(81)90028-2](https://doi.org/10.1016/0304-4076(81)90028-2)
+:::

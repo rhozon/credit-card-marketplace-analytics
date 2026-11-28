@@ -5,3 +5,4 @@ __pycache__/
 results/profiles.parquet
 mlruns/
 spark-warehouse/
+docs/.quarto/
