@@ -37,6 +37,8 @@ know whether each change to the product worked. This case answers the three with
   85% exposed, with visits and conversions and 12 pre-treatment features. Its licence
   (CC BY-NC-SA 4.0) allows aggregates only, which is all this page shows.
 * **Hillstrom e-mail test** (2008): 64,000 customers sent a men's e-mail, a women's e-mail or none.
+* **CFPB Terms of Credit Card Plans survey** (July to December 2025): 663 plans as their issuers
+  reported them, of which the 307 offered nationally to anyone are ranked by the calculator.
 * **CFPB complaint database** (API, 366,831 credit card complaints) for the guardrail metric, and
   **FRED** for the share of banks tightening card standards and the average card interest rate.
 :::
@@ -44,18 +46,18 @@ know whether each change to the product worked. This case answers the three with
 ::: {.rh-section}
 ## Try it
 
-Pick a profile and see the approval odds and the cards ranked by expected value; size an
+Pick a profile and see the approval odds and 307 real card plans ranked by expected value; size an
 experiment; read a real 13.98 million-user test with its checks; follow the funnel since 2013.
 
 ```{=html}
-<link rel="stylesheet" href="../assets/case17/sim.css?v=1">
-<div id="ccm-app" data-src="../assets/case17/data.json?v=1"></div>
+<link rel="stylesheet" href="../assets/case17/sim.css?v=2">
+<div id="ccm-app" data-src="../assets/case17/data.json?v=2"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../assets/case17/sim.js?v=1"></script>
+<script src="../assets/case17/sim.js?v=2"></script>
 ```
 
 The odds, card values, sample sizes and mSPRT statistic on this page are computed by a port of the
-Python, checked against it in 46 cases on every push.
+Python, checked against it in 494 cases on every push.
 :::
 
 ::: {.rh-section}
@@ -153,11 +155,21 @@ said 65%. The model's Brier score on these 3,774 pairs is 0.088, the people's ow
 everyone who states a chance, the fifth most pessimistic against the model (53 points below it)
 did not apply for fear of a denial 11.4% of the time, against 0.5% in the middle fifth.
 
-**Recommendation.** The survey does not say which card was requested, so the odds are the same
-for every card in a profile: they do not reorder cards, they decide whether to recommend applying
-at all. On 3,000 profiles drawn from respondents, ranking by value but ignoring the odds leaves
-US$ 58 a year per person on the table, all of it from recommending a card when not applying is
-better (37% of profiles); picking the highest rewards card leaves US$ 352, and the lowest APR US$ 553.
+**Recommendation, on real plans.** The calculator ranks the 307 consumer plans from 45 issuers
+that are offered nationally to anyone (no membership or affiliation needed) in the CFPB's Terms of
+Credit Card Plans survey for July to December 2025, with the APR of the profile's credit tier, the
+annual fee, the introductory purchase rate and the balance transfer offer. The median APR is 25.5%
+for scores of 720 or more and 29.7% for 619 or less. The survey says which kinds of rewards a card
+pays but not how much, so every rewards card earns the same assumed rate (1% of spend, editable in
+the app). The survey does not say which card was requested, so the odds are the same for every card
+in a profile: they do not reorder cards, they decide whether applying is worth it at all. On 3,000
+profiles drawn from respondents, almost everyone has a plan worth applying for in the first year
+(0.7% are better off not applying, with a US$ 25 cost of a denial), because no-fee plans with 12 to
+15 months at 0% (or close to it) remove most of the first year's interest; the best plan for every profile is one of six.
+Picking the lowest APR leaves US$ 122 a year per person on the table (US$ 393 at the 90th
+percentile), and the no-fee rewards plan with the lowest APR leaves the same, because here it is the
+same plan. Almost all of that loss falls on the 63% of profiles who carry a balance (US$ 193 each):
+they pay the regular rate where a 0% introductory period was on offer.
 
 **The experiment: the sample ratio passes, the balance does not.** 85.0000% of users were in
 treatment (p = 0.999), and the A/A difference in control is 0.06 points (p = 0.04, one split in
@@ -192,9 +204,11 @@ winsorising at the 99th percentile changes nothing. CUPED is worth what the cova
 
 The survey reports self-assessed score bands and outcomes, not bureau data, and it does not say
 which card or issuer was requested, so the odds are those of a generic card application, not of a
-given card. The card terms in the calculator are examples, not real products: the CFPB Terms of
-Credit Card Plans files, the planned source of real terms, refused automated download on the day
-this was built, so no real catalogue is ranked here. The fairness check compares calibration by the
+given card. The card terms are what issuers reported to the CFPB for July to December 2025 and
+may have changed since; plans that need a membership or affiliation are left out, and the latest
+semester is the only one ranked. The survey has no reward rates, so one assumed rate stands in for
+all of them. Value counts the first year only, which favours long 0% introductory periods, and not
+applying is worth zero, so interest on a balance kept on another card is not counted. The fairness check compares calibration by the
 groups the data has (score band, financial fragility, home ownership), in the spirit of Fuster et
 al. (2022); income, age and protected attributes are not in the file, and nothing here claims compliance with any lending rule. The
 selection model rests on one exclusion variable. The recommendation was never tested online; its
@@ -239,7 +253,7 @@ of the JavaScript against the Python on every push.
 ::: {.rh-section}
 ## References
 
-Data: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), used under its terms; FRBNY disclaims responsibility for this analysis and interpretation. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+Data: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), used under its terms; FRBNY disclaims responsibility for this analysis and interpretation. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, July 1 to December 31, 2025. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
 
 - Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)

@@ -1,311 +1,7522 @@
 {
  "cards": [
   {
-   "id": "flat_cashback",
-   "name_en": "No-fee flat cash back",
-   "name_pt": "Cashback fixo sem anuidade",
-   "reward_rate": 0.015,
-   "annual_fee": 0,
-   "apr_min": 0.2,
-   "apr_max": 0.29,
+   "id": "c13",
+   "issuer": "American Express National Bank",
+   "name": "Marriott Bonvoy Bevy\u2122 American Express\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2724
+   },
+   "annual_fee": 250.0,
+   "intro_apr": null,
    "intro_months": 0,
-   "bt_fee": 0.0
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
   },
   {
-   "id": "premium_rewards",
-   "name_en": "Premium rewards",
-   "name_pt": "Recompensas premium",
-   "reward_rate": 0.025,
-   "annual_fee": 95,
-   "apr_min": 0.21,
-   "apr_max": 0.28,
+   "id": "c15",
+   "issuer": "American Express National Bank",
+   "name": "Marriott Bonvoy Brilliant\u00ae American Express\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2724
+   },
+   "annual_fee": 650.0,
+   "intro_apr": null,
    "intro_months": 0,
-   "bt_fee": 0.0
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
   },
   {
-   "id": "balance_transfer",
-   "name_en": "0% intro balance transfer",
-   "name_pt": "Transfer\u00c3\u00aancia de saldo com 0% inicial",
-   "reward_rate": 0.0,
-   "annual_fee": 0,
-   "apr_min": 0.18,
-   "apr_max": 0.28,
+   "id": "c16",
+   "issuer": "American Express National Bank",
+   "name": "Hilton Honors American Express Aspire Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2699
+   },
+   "annual_fee": 550.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c17",
+   "issuer": "American Express National Bank",
+   "name": "Hilton Honors American Express Surpass\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2674
+   },
+   "annual_fee": 150.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c18",
+   "issuer": "American Express National Bank",
+   "name": "Hilton Honors American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2724
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c19",
+   "issuer": "American Express National Bank",
+   "name": "Delta SkyMiles\u00ae Reserve American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 650.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c20",
+   "issuer": "American Express National Bank",
+   "name": "Delta SkyMiles\u00ae Platinum American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2649
+   },
+   "annual_fee": 350.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c21",
+   "issuer": "American Express National Bank",
+   "name": "Delta SkyMiles\u00ae Gold American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2674
+   },
+   "annual_fee": 150.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c22",
+   "issuer": "American Express National Bank",
+   "name": "Delta SkyMiles\u00ae Blue American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2724
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c23",
+   "issuer": "American Express National Bank",
+   "name": "Blue Cash Preferred\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2674
+   },
+   "annual_fee": 95.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c24",
+   "issuer": "American Express National Bank",
+   "name": "Blue Cash Everyday\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2699
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
    "intro_months": 15,
-   "bt_fee": 0.03
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
   },
   {
-   "id": "low_rate",
-   "name_en": "Low-rate card (credit union style)",
-   "name_pt": "Cart\u00c3\u00a3o de juro baixo (estilo cooperativa)",
-   "reward_rate": 0.0,
-   "annual_fee": 0,
-   "apr_min": 0.12,
-   "apr_max": 0.18,
+   "id": "c25",
+   "issuer": "American Express National Bank",
+   "name": "Centurion\u00ae Card from American Express",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.1999
+   },
+   "annual_fee": 5000.0,
+   "intro_apr": null,
    "intro_months": 0,
-   "bt_fee": 0.0
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
   },
   {
-   "id": "secured_starter",
-   "name_en": "Secured starter card",
-   "name_pt": "Cart\u00c3\u00a3o inicial com garantia",
-   "reward_rate": 0.01,
-   "annual_fee": 0,
-   "apr_min": 0.26,
-   "apr_max": 0.3,
+   "id": "c29",
+   "issuer": "American Express National Bank",
+   "name": "The Platinum Card\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 895.0,
+   "intro_apr": null,
    "intro_months": 0,
-   "bt_fee": 0.0
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c30",
+   "issuer": "American Express National Bank",
+   "name": "American Express\u00ae Gold Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2724
+   },
+   "annual_fee": 325.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c31",
+   "issuer": "American Express National Bank",
+   "name": "American Express\u00ae Green Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2674
+   },
+   "annual_fee": 150.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c35",
+   "issuer": "Arkansas Federal Credit Union",
+   "name": "Platinum Classic",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.18,
+    "good": 0.1604,
+    "great": 0.1099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c42",
+   "issuer": "Bank Of America, National Association",
+   "name": "BankAmericard - Secured",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2499,
+    "good": 0.2499,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c43",
+   "issuer": "Bank Of America, National Association",
+   "name": "NEA Rate Smart Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2324,
+    "great": 0.1924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 18,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c44",
+   "issuer": "Bank Of America, National Association",
+   "name": "CTA Rate Smart Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.1774
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 18,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c45",
+   "issuer": "Bank Of America, National Association",
+   "name": "MTA Rate Smart Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 18,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c46",
+   "issuer": "Bank Of America, National Association",
+   "name": "Celebrity Cruises Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2674,
+    "great": 0.2024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c47",
+   "issuer": "Bank Of America, National Association",
+   "name": "Norwegian Cruise Line World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2699,
+    "great": 0.2124
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c48",
+   "issuer": "Bank Of America, National Association",
+   "name": "Royal Caribbean Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2699,
+    "great": 0.2149
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c49",
+   "issuer": "Bank Of America, National Association",
+   "name": "Allways Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.2324
+   },
+   "annual_fee": 59.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c50",
+   "issuer": "Bank Of America, National Association",
+   "name": "Free Spirit Travel World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2424
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c51",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Customized Cash Rewards - Secured",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2799,
+    "good": 0.2799,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c52",
+   "issuer": "Bank Of America, National Association",
+   "name": "Free Spirit Travel More World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2349
+   },
+   "annual_fee": 79.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c53",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Travel Rewards - Secured",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2799,
+    "good": 0.2799,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c54",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Unlimited Cash Rewards - Secured",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2799,
+    "good": 0.2799,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c55",
+   "issuer": "Bank Of America, National Association",
+   "name": "Sandals Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2674,
+    "great": 0.2124
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 7,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c56",
+   "issuer": "Bank Of America, National Association",
+   "name": "Air France KLM World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.2224
+   },
+   "annual_fee": 89.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c57",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Customized Cash Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2624,
+    "great": 0.2199
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c58",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Premium Rewards Elite",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2499,
+    "great": 0.2024
+   },
+   "annual_fee": 550.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c59",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Premium Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2624,
+    "great": 0.2174
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c60",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Travel Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2574,
+    "great": 0.2174
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c61",
+   "issuer": "Bank Of America, National Association",
+   "name": "Bank of America Unlimited Cash Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2674,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c62",
+   "issuer": "Bank Of America, National Association",
+   "name": "BankAmericard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2424,
+    "great": 0.2074
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 18,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c63",
+   "issuer": "Bank Of America, National Association",
+   "name": "Atmos Rewards Ascent Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.2224
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c64",
+   "issuer": "Bank Of America, National Association",
+   "name": "Atmos Rewards Summit Visa Infinite",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2499,
+    "great": 0.2149
+   },
+   "annual_fee": 395.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c65",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Barnes & Noble Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c66",
+   "issuer": "Barclays Bank Delaware",
+   "name": "UPromise World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2574,
+    "great": 0.1874
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c67",
+   "issuer": "Barclays Bank Delaware",
+   "name": "AARP Essential Rewards Mastercard from Barclays",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c68",
+   "issuer": "Barclays Bank Delaware",
+   "name": "AARP Travel Rewards Mastercard from Barclays",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c69",
+   "issuer": "Barclays Bank Delaware",
+   "name": "AAdvantage Aviator Red World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": 0.2524
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c70",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Mastercard Titanium Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.1974
+   },
+   "annual_fee": 299.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c71",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Mastercard Gold Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2549
+   },
+   "annual_fee": 1199.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c72",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Mastercard Black Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2549
+   },
+   "annual_fee": 699.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c73",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Frontier Airlines World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": 0.2524
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c74",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Hawaiian World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2024
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c75",
+   "issuer": "Barclays Bank Delaware",
+   "name": "JetBlue Travel Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3499,
+    "good": 0.3499,
+    "great": 0.3499
+   },
+   "annual_fee": 59.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c76",
+   "issuer": "Barclays Bank Delaware",
+   "name": "JetBlue Premier Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": 0.2499
+   },
+   "annual_fee": 499.99,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c77",
+   "issuer": "Barclays Bank Delaware",
+   "name": "JetBlue Plus Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": 0.2524
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c78",
+   "issuer": "Barclays Bank Delaware",
+   "name": "JetBlue Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2574
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c79",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Emirates Skywards Premium World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2574
+   },
+   "annual_fee": 499.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c80",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Emirates Skywards Rewards World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2574
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c81",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Miles & More World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": 0.2499
+   },
+   "annual_fee": 89.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c82",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Priceline VIP Rewards Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c83",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Holland America Line Rewards Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c84",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Princess Cruises Rewards Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c85",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Carnival World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c86",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Wyndham Rewards Earner\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2524,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c87",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Wyndham Rewards Earner\u00ae Access Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3387,
+    "good": 0.3387,
+    "great": 0.3387
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c88",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Wyndham Rewards Earner\u00ae Plus Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": 0.2499
+   },
+   "annual_fee": 75.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c89",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Wyndham Rewards Earner\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2524,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c90",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Bluegreen Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2924,
+    "great": 0.2399
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c91",
+   "issuer": "Barclays Bank Delaware",
+   "name": "RCI\u00ae Elite Rewards\u00ae Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2574
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c92",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Breeze Easy Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2499
+   },
+   "annual_fee": 89.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c93",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Mastercard - Platinum",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.1999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.2524,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 10.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c94",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Capital Vacations World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2524,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c95",
+   "issuer": "Barclays Bank Delaware",
+   "name": "GM Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3274,
+    "great": 0.2299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.2662,
+   "intro_months": 9,
+   "bt_apr": 0.2662,
+   "bt_months": 9,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": []
+  },
+  {
+   "id": "c96",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Old Navy Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c97",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Gap Good Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c98",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Banana Republic Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c99",
+   "issuer": "Barclays Bank Delaware",
+   "name": "Athleta Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c113",
+   "issuer": "Capital One, National Association",
+   "name": "Kohl's Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3024,
+    "great": 0.3024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c114",
+   "issuer": "Capital One, National Association",
+   "name": "NHL\u00ae Discover It\u00ae Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2699,
+    "great": 0.2474
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c115",
+   "issuer": "Capital One, National Association",
+   "name": "Discover it\u00ae Chrome Gas & Restaurant Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2674,
+    "great": 0.2474
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c116",
+   "issuer": "Capital One, National Association",
+   "name": "Discover It\u00ae Miles",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2699,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c119",
+   "issuer": "Capital One, National Association",
+   "name": "Discover it\u00ae Cash Back Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2674,
+    "great": 0.2474
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c121",
+   "issuer": "Capital One, National Association",
+   "name": "Venture X Rewards (NPSL)",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 395.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c123",
+   "issuer": "Capital One, National Association",
+   "name": "Discover it\u00ae Chrome Gas & Restaurant Credit Card by Capital One",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c124",
+   "issuer": "Capital One, National Association",
+   "name": "Discover It\u00ae Miles by Capital One",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c125",
+   "issuer": "Capital One, National Association",
+   "name": "Discover it\u00ae Cash Back Credit Card by Capital One",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2699
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c127",
+   "issuer": "Capital One, National Association",
+   "name": "Cabela's CLUB Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3099,
+    "great": 0.1999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c128",
+   "issuer": "Capital One, National Association",
+   "name": "Bass Pro Shop's CLUB Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3099,
+    "great": 0.1999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c129",
+   "issuer": "Capital One, National Association",
+   "name": "Platinum Secured",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": 0.2974,
+    "poor": 0.2974,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c130",
+   "issuer": "Capital One, National Association",
+   "name": "Quicksilver Secured Rewards",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": 0.2974,
+    "poor": 0.2974,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c131",
+   "issuer": "Capital One, National Association",
+   "name": "VentureOne Rewards for Good Credit",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2949,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c132",
+   "issuer": "Capital One, National Association",
+   "name": "VentureOne Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c133",
+   "issuer": "Capital One, National Association",
+   "name": "Venture X Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 395.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c134",
+   "issuer": "Capital One, National Association",
+   "name": "Venture Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c135",
+   "issuer": "Capital One, National Association",
+   "name": "Savor Rewards (targeted offering for existing customers - PMC)",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2924,
+    "good": 0.2924,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 9,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c136",
+   "issuer": "Capital One, National Association",
+   "name": "Savor Rewards for Students",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2899,
+    "poor": 0.2899,
+    "good": 0.2524,
+    "great": 0.1924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c137",
+   "issuer": "Capital One, National Association",
+   "name": "SavorOne Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2949,
+    "poor": 0.2949,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 39.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c138",
+   "issuer": "Capital One, National Association",
+   "name": "Savor Rewards for Good Credit",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c139",
+   "issuer": "Capital One, National Association",
+   "name": "Savor Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c140",
+   "issuer": "Capital One, National Association",
+   "name": "Quicksilver Rewards (non-ranged APR offering)",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2799,
+    "good": 0.2799,
+    "great": 0.2799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 9,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c141",
+   "issuer": "Capital One, National Association",
+   "name": "Quicksilver Rewards for Students",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2899,
+    "poor": 0.2899,
+    "good": 0.2524,
+    "great": 0.2499
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c142",
+   "issuer": "Capital One, National Association",
+   "name": "Quicksilver Rewards (targeted offering for existing customers - PMC)",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2924,
+    "good": 0.2924,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 9,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c143",
+   "issuer": "Capital One, National Association",
+   "name": "QuicksilverOne Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2974,
+    "poor": 0.2974,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 39.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c144",
+   "issuer": "Capital One, National Association",
+   "name": "Quicksilver Rewards for Good Credit",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c145",
+   "issuer": "Capital One, National Association",
+   "name": "Quicksilver Rewards (ranged APR offering)",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c146",
+   "issuer": "Capital One, National Association",
+   "name": "Platinum Mastercard (targeted offering via pre-screen direct mail)",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2949,
+    "poor": 0.2949,
+    "good": 0.2949,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 9,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c147",
+   "issuer": "Capital One, National Association",
+   "name": "Platinum Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2974,
+    "poor": 0.2974,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c148",
+   "issuer": "Capital One, National Association",
+   "name": "The Key Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2924,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c149",
+   "issuer": "Capital One, National Association",
+   "name": "West Elm Key Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2924,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c150",
+   "issuer": "Capital One, National Association",
+   "name": "Pottery Barn Key Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2924,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c151",
+   "issuer": "Capital One, National Association",
+   "name": "Williams Sonoma Key Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2924,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c172",
+   "issuer": "Citibank, N.A.",
+   "name": "Just Tires Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3349,
+    "good": 0.3349,
+    "great": 0.3349
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c173",
+   "issuer": "Citibank, N.A.",
+   "name": "Dillards MasterCard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3249,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c174",
+   "issuer": "Citibank, N.A.",
+   "name": "Dillards Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c175",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Strata Elite",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2049
+   },
+   "annual_fee": 595.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c176",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi AAdvantage Globe Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2949,
+    "great": 0.1949
+   },
+   "annual_fee": 350.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c177",
+   "issuer": "Citibank, N.A.",
+   "name": "TSC Visa Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3249,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c178",
+   "issuer": "Citibank, N.A.",
+   "name": "Bloomingdales American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3274,
+    "good": 0.3274,
+    "great": 0.3274
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3274,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c179",
+   "issuer": "Citibank, N.A.",
+   "name": "Bloomingdale's Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3274,
+    "good": 0.3274,
+    "great": 0.3274
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c180",
+   "issuer": "Citibank, N.A.",
+   "name": "Macy's American Express",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3274,
+    "good": 0.3274,
+    "great": 0.3274
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3274,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c181",
+   "issuer": "Citibank, N.A.",
+   "name": "Macy's Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3274,
+    "good": 0.3274,
+    "great": 0.3274
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c182",
+   "issuer": "Citibank, N.A.",
+   "name": "Wayfair Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3349,
+    "good": 0.3349,
+    "great": 0.3349
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3349,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c183",
+   "issuer": "Citibank, N.A.",
+   "name": "Wayfair Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3349,
+    "good": 0.3349,
+    "great": 0.3349
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c184",
+   "issuer": "Citibank, N.A.",
+   "name": "Volkswagon Service Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c185",
+   "issuer": "Citibank, N.A.",
+   "name": "TSC Store Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c186",
+   "issuer": "Citibank, N.A.",
+   "name": "Ross Simons Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": 0.2999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c187",
+   "issuer": "Citibank, N.A.",
+   "name": "My Best Buy Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3074,
+    "good": 0.3074,
+    "great": 0.3074
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c188",
+   "issuer": "Citibank, N.A.",
+   "name": "The Home Depot Consumer Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": 0.2999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c189",
+   "issuer": "Citibank, N.A.",
+   "name": "My Best Buy Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3074,
+    "good": 0.3074,
+    "great": 0.3074
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3074,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c190",
+   "issuer": "Citibank, N.A.",
+   "name": "The Goodyear Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3349,
+    "good": 0.3349,
+    "great": 0.3349
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c191",
+   "issuer": "Citibank, N.A.",
+   "name": "Meijer Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3324,
+    "good": 0.3324,
+    "great": 0.3324
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.3324,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c192",
+   "issuer": "Citibank, N.A.",
+   "name": "Meijer Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3324,
+    "good": 0.3324,
+    "great": 0.3324
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c193",
+   "issuer": "Citibank, N.A.",
+   "name": "LL Bean Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3049,
+    "good": 0.2549,
+    "great": 0.1949
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c194",
+   "issuer": "Citibank, N.A.",
+   "name": "Jewelers Reserve Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c195",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Strata Premier",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.1949
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c196",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Double Cash Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.1749
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 9,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c197",
+   "issuer": "Citibank, N.A.",
+   "name": "Home Furnishings",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c198",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Custom Cash",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.1749
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 9,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c199",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Simplicity Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.1749
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 11,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c200",
+   "issuer": "Citibank, N.A.",
+   "name": "Electronics & Appliances Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c201",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Secured MasterCard",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": 0.2599,
+    "poor": 0.2599,
+    "good": 0.2599,
+    "great": 0.2599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.2599,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c202",
+   "issuer": "Citibank, N.A.",
+   "name": "Drive Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c203",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Diamond Preferred",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2724,
+    "great": 0.1649
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 11,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c204",
+   "issuer": "Citibank, N.A.",
+   "name": "BrandSource Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3424,
+    "good": 0.3424,
+    "great": 0.3424
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c205",
+   "issuer": "Citibank, N.A.",
+   "name": "Shell Fuel Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c206",
+   "issuer": "Citibank, N.A.",
+   "name": "Shell Fuel Rewards Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3249,
+    "good": 0.3249,
+    "great": 0.3249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c207",
+   "issuer": "Citibank, N.A.",
+   "name": "Exxon Mobile Smart Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3324,
+    "good": 0.3324,
+    "great": 0.3324
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c209",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi AAdvantage Platinum Select",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2949,
+    "great": 0.1949
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c210",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi AAdvantage Executive World Elite MasterCard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2949,
+    "great": 0.1949
+   },
+   "annual_fee": 595.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c211",
+   "issuer": "Citibank, N.A.",
+   "name": "AAdvantage MileUp Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2949,
+    "great": 0.1949
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c212",
+   "issuer": "Citibank, N.A.",
+   "name": "Citi Strata",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.1849
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 8,
+   "bt_apr": 0.0,
+   "bt_months": 8,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c213",
+   "issuer": "Citibank, N.A.",
+   "name": "AT&T Points Plus Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.1949
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c214",
+   "issuer": "Citizens Bank, National Association",
+   "name": "Citizens Amp",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2824,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2824
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c215",
+   "issuer": "Citizens Bank, National Association",
+   "name": "Citizens Spring",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2124,
+    "great": 0.1624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.05,
+   "bt_fee_min": 10.0,
+   "rewards": []
+  },
+  {
+   "id": "c216",
+   "issuer": "Citizens Bank, National Association",
+   "name": "Citizens Summit",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2524,
+    "great": 0.1824
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 10.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c217",
+   "issuer": "Citizens Bank, National Association",
+   "name": "Citizens Summit Reserve",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2724,
+    "great": 0.2024
+   },
+   "annual_fee": 295.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c218",
+   "issuer": "Citizens Bank, National Association",
+   "name": "Citizens Summit Reserve Private Bank",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2724,
+    "poor": null,
+    "good": 0.2724,
+    "great": 0.2024
+   },
+   "annual_fee": 295.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c225",
+   "issuer": "Comenity Bank",
+   "name": "Talbots World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3599,
+    "great": 0.3599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c226",
+   "issuer": "Comenity Bank",
+   "name": "Victoria's Secret Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3599,
+    "great": 0.3599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c228",
+   "issuer": "Comenity Bank",
+   "name": "Sportsman's Guide Buyer's Club Rewards Visae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3599,
+    "great": 0.3599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c229",
+   "issuer": "Comenity Bank",
+   "name": "Ann Taylor Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3599,
+    "great": 0.3599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c231",
+   "issuer": "Comenity Bank",
+   "name": "LOFT Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3599,
+    "great": 0.3599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c235",
+   "issuer": "Comenity Capital Bank",
+   "name": "Ross Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3124,
+    "great": 0.3124
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c236",
+   "issuer": "Comenity Capital Bank",
+   "name": "Saks World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3224,
+    "great": 0.3224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c244",
+   "issuer": "Comenity Capital Bank",
+   "name": "IKEA Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2199,
+    "great": 0.2199
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c259",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Omni Rewards American Express",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.3024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c260",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Best Friends Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2924
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c261",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Vegas Golden Knights Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 75.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c262",
+   "issuer": "Credit One Bank, National Association",
+   "name": "NASCAR American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 39.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c263",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Secured Card",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c264",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Platinum Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 39.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c265",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Platinum Rewards Visa with No Annual Fee",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c266",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Wander American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel"
+   ]
+  },
+  {
+   "id": "c267",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Platinum Visa for Rebuilding Credit",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 75.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c268",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Premier American Express Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 39.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c269",
+   "issuer": "Credit One Bank, National Association",
+   "name": "Platinum X5 Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2999,
+    "good": 0.2999,
+    "great": null
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c270",
+   "issuer": "Credit Union For All, The",
+   "name": "Classic Visa Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": 0.1999,
+    "poor": 0.1999,
+    "good": 0.1599,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0299,
+   "bt_months": 12,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c271",
+   "issuer": "Credit Union For All, The",
+   "name": "Platinum Visa Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1099,
+    "great": 0.0999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0299,
+   "bt_months": 12,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c280",
+   "issuer": "Delta Community Credit Union",
+   "name": "Visa Platinum Rewards",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": 0.1725,
+    "poor": 0.1725,
+    "good": 0.1525,
+    "great": 0.1325
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c283",
+   "issuer": "Eastrise Federal Credit Union",
+   "name": "Visa Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": 0.18,
+    "poor": 0.18,
+    "good": 0.1725,
+    "great": 0.135
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0199,
+   "bt_months": 12,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c290",
+   "issuer": "Evolve Bank & Trust",
+   "name": "Mastercard Consumer Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2949,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c291",
+   "issuer": "Farm Bureau Bank Fsb",
+   "name": "Farm Bureau Member Rewards Mastercard - Platinum",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.1799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 9,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c301",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Scheels\u00ae Secured Visa\u00ae Card",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2699,
+    "good": 0.2699,
+    "great": 0.2699
+   },
+   "annual_fee": 35.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c302",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Secured Visa \u00ae Card",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2899,
+    "good": 0.2899,
+    "great": 0.2899
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c303",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Secured Mastercard\u00ae",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.2899,
+    "good": 0.2899,
+    "great": 0.2899
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c305",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Speedy Rewards Secured \u00ae Mastercard\u00ae",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": null,
+    "poor": 0.3099,
+    "good": 0.3099,
+    "great": 0.3099
+   },
+   "annual_fee": 30.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c307",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Universal Rewards Plus Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2899,
+    "great": 0.2374
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c308",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Universal Rewards Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2899,
+    "good": 0.2899,
+    "great": 0.2349
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c309",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Scheels\u00ae Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2674,
+    "good": 0.2674,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c310",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Runnings Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2674,
+    "good": 0.2674,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c311",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Northern Tool Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2699,
+    "good": 0.2699,
+    "great": 0.2699
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c312",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Ram DrivePlus SM Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": 0.2574
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c313",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Mopar\u00ae DrivePlusSM Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2574
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c314",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Jeep\u00ae Rewards Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c315",
+   "issuer": "First National Bank Of Omaha",
+   "name": "FIAT DrivePlus SM Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2999,
+    "great": 0.2549
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c316",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Dodge DrivePlus SM Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2974,
+    "great": 0.2549
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c317",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Chrysler DrivePlusSM Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2549,
+    "good": 0.2987,
+    "great": 0.2549
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c318",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Coastal Rewards Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2674,
+    "good": 0.2674,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c319",
+   "issuer": "First National Bank Of Omaha",
+   "name": "C-A-L Ranch Rewards Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2674,
+    "good": 0.2674,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c321",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Maximum Rewards Visa Signature\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2899,
+    "good": 0.2899,
+    "great": 0.2399
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 6,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c322",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Platinum Edition Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2899,
+    "good": 0.2899,
+    "great": 0.1899
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 6,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c323",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Maximum Rewards World Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2874,
+    "great": 0.2399
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 6,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c324",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Platinum Edition Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2874,
+    "great": 0.1899
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.0,
+   "bt_months": 6,
+   "bt_fee": 0.05,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c331",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Yale Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2424,
+    "good": 0.2424,
+    "great": 0.2424
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c332",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Wawa Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3099,
+    "good": 0.3099,
+    "great": 0.3099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c335",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Speedy Rewards \u00ae Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3099,
+    "good": 0.3099,
+    "great": 0.3099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c336",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Sheetz Visa \u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3099,
+    "good": 0.3099,
+    "great": 0.3099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c348",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Gulf Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3099,
+    "good": 0.3099,
+    "great": 0.3099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c349",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Ducks Unlimited Rewards Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2849,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c350",
+   "issuer": "First National Bank Of Omaha",
+   "name": "bp rewards Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3299,
+    "good": 0.3299,
+    "great": 0.3299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c351",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Atwoods Rewards Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2699,
+    "good": 0.2699,
+    "great": 0.2699
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c353",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Amtrak Guest Rewards\u00ae Preferred Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2724,
+    "good": 0.2724,
+    "great": 0.2724
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c354",
+   "issuer": "First National Bank Of Omaha",
+   "name": "Amtrak Guest Rewards\u00ae Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2724,
+    "good": 0.2724,
+    "great": 0.2724
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c366",
+   "issuer": "Goldman Sachs Bank Usa",
+   "name": "Apple Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2624,
+    "great": 0.2024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c371",
+   "issuer": "Greenwood Credit Union",
+   "name": "Premier Visa Credit Card & Premier Visa Secured Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": 0.21,
+    "poor": 0.21,
+    "good": 0.1724,
+    "great": 0.1249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c385",
+   "issuer": "Idaho Central Credit Union",
+   "name": "Visa Platinum",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.1624,
+    "good": 0.1324,
+    "great": 0.1124
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c392",
+   "issuer": "Joplin Metro Credit Union",
+   "name": "JOPLIN METRO CREDIT UNION SECURED VISA",
+   "top25": false,
+   "secured": true,
+   "apr": {
+    "none": 0.159,
+    "poor": 0.159,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c393",
+   "issuer": "Joplin Metro Credit Union",
+   "name": "JOPLIN METRO CREDIT UNION CLASSIC VISA",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.129,
+    "good": 0.129,
+    "great": 0.129
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c394",
+   "issuer": "Joplin Metro Credit Union",
+   "name": "JOPLIN METRO CREDIT UNION PREFERRED CLASSIC VISA",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.115,
+    "good": 0.115,
+    "great": 0.115
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c395",
+   "issuer": "Joplin Metro Credit Union",
+   "name": "JOPLIN METRO CREDIT UNION PLATINUM VISA",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.109,
+    "good": 0.109,
+    "great": 0.109
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c398",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "DoorDash Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2774,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c400",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Disney Premier Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2649,
+    "great": 0.2249
+   },
+   "annual_fee": 49.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.2649,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c401",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Disney\u00ae Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2649,
+    "great": 0.2249
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.2549,
+   "bt_months": 12,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c402",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Amazon Rewards Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2749,
+    "good": 0.2749,
+    "great": 0.2449
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c404",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "British Airways Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2774
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c405",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "United Club Infinite Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2724
+   },
+   "annual_fee": 695.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c406",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "World of Hyatt Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c407",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "United Quest Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2524
+   },
+   "annual_fee": 350.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c408",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "United Explorer Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2524
+   },
+   "annual_fee": 150.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c409",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Iberia Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2674,
+    "great": 0.2774
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c410",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "United Gateway Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c411",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "IHG Premier",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c412",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "IHG Traveler",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c413",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Southwest\u00ae Rapid Rewards\u00ae Priority Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 229.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c414",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Southwest\u00ae Rapid Rewards\u00ae Premier Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2474
+   },
+   "annual_fee": 149.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c415",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Southwest\u00ae Rapid Rewards\u00ae Plus Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2474
+   },
+   "annual_fee": 69.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c417",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Aer Lingus Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c418",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Marriott Bonvoy Bountiful Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 250.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c419",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Marriott Bonvoy Boundless Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c420",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Marriott Bonvoy Bold Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c421",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Sapphire Preferred",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2649
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel"
+   ]
+  },
+  {
+   "id": "c422",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Sapphire Reserve",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2799
+   },
+   "annual_fee": 795.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel"
+   ]
+  },
+  {
+   "id": "c423",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Freedom Rise",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2524,
+    "poor": null,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c424",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Freedom Flex",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2474
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel"
+   ]
+  },
+  {
+   "id": "c425",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Freedom Unlimited",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel"
+   ]
+  },
+  {
+   "id": "c426",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Slate Edge",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2524
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 18,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": []
+  },
+  {
+   "id": "c427",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Chase Aeroplan Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2774
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c428",
+   "issuer": "Jpmorgan Chase Bank, National Association",
+   "name": "Instacart Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2774,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c450",
+   "issuer": "Meridian Trust Federal Credit Union",
+   "name": "VISA REWARDS",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.12,
+    "great": 0.12
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c453",
+   "issuer": "Merrick Bank",
+   "name": "Ollo Select Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.2949,
+    "good": 0.2949,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c454",
+   "issuer": "Merrick Bank",
+   "name": "Ollo Platinum Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2899,
+    "poor": 0.2974,
+    "good": 0.2899,
+    "great": 0.2299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 9,
+   "bt_apr": 0.0,
+   "bt_months": 9,
+   "bt_fee": 0.04,
+   "bt_fee_min": 5.0,
+   "rewards": []
+  },
+  {
+   "id": "c455",
+   "issuer": "Merrick Bank",
+   "name": "Ollo Everyday Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2974,
+    "poor": 0.2974,
+    "good": 0.2974,
+    "great": 0.2474
+   },
+   "annual_fee": 39.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.04,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c456",
+   "issuer": "Merrick Bank",
+   "name": "Secured Card",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": 0.2245,
+    "poor": null,
+    "good": 0.2245,
+    "great": 0.2245
+   },
+   "annual_fee": 36.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c457",
+   "issuer": "Merrick Bank",
+   "name": "Unsecured DYL",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3395,
+    "good": 0.3395,
+    "great": 0.347
+   },
+   "annual_fee": 48.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c458",
+   "issuer": "Merrick Bank",
+   "name": "Unsecured",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3445,
+    "good": 0.3445,
+    "great": 0.347
+   },
+   "annual_fee": 48.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c467",
+   "issuer": "Midfirst Bank",
+   "name": "Consumer Platinum (Non-Rewards) Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1824,
+    "great": 0.1374
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 10.0,
+   "rewards": []
+  },
+  {
+   "id": "c486",
+   "issuer": "Omaha Police Federal Credit Union",
+   "name": "OPFCU VISA",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": 0.1299,
+    "poor": 0.1299,
+    "good": 0.1299,
+    "great": 0.1299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c498",
+   "issuer": "Pennsylvania State Employees Cu",
+   "name": "Classic Visa",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.129,
+    "great": 0.129
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": 0.029,
+   "bt_months": 6,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c499",
+   "issuer": "Pentagon Federal Credit Union",
+   "name": "PenFed Pathfinder\u00ae Rewards Visa Signature\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1799,
+    "great": 0.1799
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c500",
+   "issuer": "Pentagon Federal Credit Union",
+   "name": "PenFed Power Cash Rewards Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1799,
+    "great": 0.1799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c501",
+   "issuer": "Pentagon Federal Credit Union",
+   "name": "PenFed Power Cash Rewards Visa Signature\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1799,
+    "great": 0.1799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c502",
+   "issuer": "Pentagon Federal Credit Union",
+   "name": "PenFed Platinum Rewards Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1799,
+    "great": 0.1799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c503",
+   "issuer": "Pentagon Federal Credit Union",
+   "name": "PenFed Platinum Rewards Visa Signature\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1799,
+    "great": 0.1799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c504",
+   "issuer": "Pentagon Federal Credit Union",
+   "name": "PenFed Gold Visa\u00ae Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1799,
+    "great": 0.1799
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c505",
+   "issuer": "Pnc Bank, National Association",
+   "name": "PNC Cash Rewards",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2899,
+    "great": 0.2674
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c506",
+   "issuer": "Pnc Bank, National Association",
+   "name": "PNC Cash Unlimited",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2899,
+    "great": 0.2324
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c507",
+   "issuer": "Pnc Bank, National Association",
+   "name": "PNC Secured Credit Card",
+   "top25": true,
+   "secured": true,
+   "apr": {
+    "none": 0.2599,
+    "poor": 0.2599,
+    "good": 0.2599,
+    "great": 0.2599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c508",
+   "issuer": "Pnc Bank, National Association",
+   "name": "PNC Spendwise Credit Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": 0.2799,
+    "poor": null,
+    "good": 0.2799,
+    "great": 0.2624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 18,
+   "bt_apr": 0.0,
+   "bt_months": 18,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": []
+  },
+  {
+   "id": "c517",
+   "issuer": "Publix Employees Federal Credit Union",
+   "name": "Visa Secured",
+   "top25": false,
+   "secured": true,
+   "apr": {
+    "none": 0.099,
+    "poor": 0.099,
+    "good": null,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c518",
+   "issuer": "Publix Employees Federal Credit Union",
+   "name": "Visa Platinum",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.099,
+    "great": 0.099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c528",
+   "issuer": "Sabine State Bank And Trust Company",
+   "name": "MasterCard",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.168,
+    "great": 0.168
+   },
+   "annual_fee": 12.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c530",
+   "issuer": "Sandia Area Federal Credit Union",
+   "name": "Consumer Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.1799,
+    "good": 0.1199,
+    "great": 0.0849
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0299,
+   "intro_months": 12,
+   "bt_apr": 0.0399,
+   "bt_months": 12,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c537",
+   "issuer": "Service Federal Credit Union",
+   "name": "Visa Signature Everyday Elite",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.18,
+    "great": 0.1783
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c541",
+   "issuer": "Southern Credit Union, The",
+   "name": "Visa Classic",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.119,
+    "good": 0.119,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c549",
+   "issuer": "Statewide Federal Credit Union",
+   "name": "Platinum Visa Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.0995
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c565",
+   "issuer": "Synchrony Financial",
+   "name": "J Crew Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c566",
+   "issuer": "Synchrony Financial",
+   "name": "Virgin Red Rewards World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2024
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c568",
+   "issuer": "Synchrony Financial",
+   "name": "Sun Country Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2889,
+    "great": 0.2089
+   },
+   "annual_fee": 89.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c574",
+   "issuer": "Synchrony Financial",
+   "name": "TJX Rewards Platinum Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3099,
+    "great": 0.3099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c575",
+   "issuer": "Synchrony Financial",
+   "name": "Synchrony Premier World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3399,
+    "great": 0.2724
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c576",
+   "issuer": "Synchrony Financial",
+   "name": "Synchrony Preferred Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3012,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c577",
+   "issuer": "Synchrony Financial",
+   "name": "Synchrony Plus World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3399,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c581",
+   "issuer": "Synchrony Financial",
+   "name": "JCPenney Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c582",
+   "issuer": "Synchrony Financial",
+   "name": "Fleet Rewards Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3399,
+    "great": 0.3349
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c583",
+   "issuer": "Synchrony Financial",
+   "name": "Cathay Pacific Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3174,
+    "great": 0.2574
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c584",
+   "issuer": "Synchrony Financial",
+   "name": "CareCredit Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3299,
+    "great": 0.3299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c585",
+   "issuer": "Synchrony Financial",
+   "name": "Belk Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3499,
+    "great": 0.3499
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c586",
+   "issuer": "Synchrony Financial",
+   "name": "At Home Insider Perks Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3362,
+    "great": 0.3362
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c587",
+   "issuer": "Synchrony Financial",
+   "name": "AEO, Inc. Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3374,
+    "great": 0.3374
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c588",
+   "issuer": "Synchrony Financial",
+   "name": "Techron Advantage Visa Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3399,
+    "great": 0.3399
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c589",
+   "issuer": "Tcm Bank, National Association",
+   "name": "Rewards Platinum",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": null,
+    "great": 0.2074
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 12,
+   "bt_apr": 0.0,
+   "bt_months": 12,
+   "bt_fee": 0.03,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c590",
+   "issuer": "Td Bank Usa, National Association",
+   "name": "Target Circle Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.287,
+    "great": 0.287
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c600",
+   "issuer": "Tidemark Federal Credit Union",
+   "name": "Tidemark FCU Visa Platinum",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.18,
+    "great": 0.1275
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c601",
+   "issuer": "Tinker Federal Credit Union",
+   "name": "Visa Platinum",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.18,
+    "good": 0.1575,
+    "great": 0.13
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0399,
+   "intro_months": 6,
+   "bt_apr": 0.155,
+   "bt_months": 6,
+   "bt_fee": 0.025,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c605",
+   "issuer": "Tongass Federal Credit Union",
+   "name": "Consumer Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1295,
+    "great": 0.0995
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c617",
+   "issuer": "U.S. Bancorp",
+   "name": "Altitude Go Sig",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2749,
+    "great": 0.2049
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c618",
+   "issuer": "U.S. Bancorp",
+   "name": "Cash+ Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2699,
+    "great": 0.2099
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 15,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c619",
+   "issuer": "U.S. Bancorp",
+   "name": "USB Shield",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2699,
+    "great": 0.2299
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 24,
+   "bt_apr": 0.0,
+   "bt_months": 24,
+   "bt_fee": 0.05,
+   "bt_fee_min": 5.0,
+   "rewards": [
+    "cashback",
+    "travel"
+   ]
+  },
+  {
+   "id": "c628",
+   "issuer": "University Of Kentucky Federal Credit Union",
+   "name": "Credit Card Agreement",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": 0.18,
+    "poor": 0.18,
+    "good": 0.1324,
+    "great": 0.1074
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel"
+   ]
+  },
+  {
+   "id": "c643",
+   "issuer": "Webbank",
+   "name": "Avant Credit Card",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": 0.3299,
+    "good": 0.3299,
+    "great": null
+   },
+   "annual_fee": 39.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c645",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Choice Privileges Select Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c646",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Choice Privileges Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c647",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Wells Fargo Autograph Journey Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 95.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c648",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Wells Fargo Attune World Elite Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 13,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback"
+   ]
+  },
+  {
+   "id": "c649",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "One Key Card Mastercard World Elite",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c650",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "One Key+ Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2849
+   },
+   "annual_fee": 99.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c651",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Wells Fargo Reflect Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2824,
+    "great": 0.2399
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 22,
+   "bt_apr": 0.0,
+   "bt_months": 22,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": []
+  },
+  {
+   "id": "c652",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Wells Fargo Active Cash Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2449
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 13,
+   "bt_apr": 0.0,
+   "bt_months": 13,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c654",
+   "issuer": "Wells Fargo Bank, National Association",
+   "name": "Wells Fargo Autograph Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2849,
+    "great": 0.2449
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 13,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c659",
+   "issuer": "Whatcom Educational Credit Union",
+   "name": "Launch Visa",
+   "top25": false,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.1724,
+    "great": null
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
   }
  ],
- "apr_position": {
-  ">760": 0.0,
-  "720-760": 0.25,
-  "680-719": 0.5,
-  "620-679": 0.75,
-  "<620": 1.0,
-  "don't know": 0.75
+ "catalog": {
+  "source": "cfpb_tccp-data_2025-12-31.xlsx",
+  "period": "2025-07-01 to 2025-12-31",
+  "n_plans": 663,
+  "excluded": {
+   "opening_requirement": 177,
+   "not_national": 151,
+   "no_purchase_apr": 28
+  },
+  "n_cards": 307,
+  "n_issuers": 45,
+  "share_top25": 0.899023,
+  "share_fee": 0.283388,
+  "share_rewards": 0.801303,
+  "share_intro": 0.18241,
+  "share_bt": 0.325733,
+  "share_secured": 0.052117,
+  "tiers": {
+   "none": {
+    "n": 25,
+    "apr_median": 0.2724,
+    "apr_p10": 0.1644,
+    "apr_p90": 0.2974
+   },
+   "poor": {
+    "n": 104,
+    "apr_median": 0.2974,
+    "apr_p10": 0.18,
+    "apr_p90": 0.3324
+   },
+   "good": {
+    "n": 263,
+    "apr_median": 0.2849,
+    "apr_p10": 0.17992,
+    "apr_p90": 0.3344
+   },
+   "great": {
+    "n": 274,
+    "apr_median": 0.2549,
+    "apr_p10": 0.17878,
+    "apr_p90": 0.33165
+   }
+  }
  },
+ "tier_of": {
+  ">760": "great",
+  "720-760": "great",
+  "680-719": "good",
+  "620-679": "good",
+  "<620": "poor",
+  "don't know": "good"
+ },
+ "reward_rate": 0.01,
  "regret": {
   "0": {
    "lowest_apr": {
-    "mean_regret": 551.988921,
-    "p90_regret": 1099.475,
-    "share_negative_ev": 0.634333
+    "mean_regret": 122.330668,
+    "p90_regret": 392.976437,
+    "share_negative_ev": 0.23
    },
-   "highest_reward": {
-    "mean_regret": 351.107659,
-    "p90_regret": 1328.490798,
-    "share_negative_ev": 0.370667
+   "rewards_lowest_fee": {
+    "mean_regret": 122.330668,
+    "p90_regret": 392.976437,
+    "share_negative_ev": 0.23
    },
    "value_ignoring_approval": {
-    "mean_regret": 56.965293,
-    "p90_regret": 214.075142,
-    "share_negative_ev": 0.359667
+    "mean_regret": 0.0,
+    "p90_regret": 0.0,
+    "share_negative_ev": 0.0
    },
    "n_profiles": 3000,
-   "denial_cost": 0
+   "n_no_eligible_card": 0,
+   "denial_cost": 0,
+   "reward_rate": 0.01,
+   "share_not_apply": 0.0,
+   "n_distinct_best_cards": 6,
+   "top_best": [
+    [
+     "c617",
+     1206
+    ],
+    [
+     "c530",
+     742
+    ],
+    [
+     "c60",
+     549
+    ],
+    [
+     "c518",
+     242
+    ],
+    [
+     "c453",
+     148
+    ],
+    [
+     "c517",
+     113
+    ]
+   ]
   },
   "25": {
    "lowest_apr": {
-    "mean_regret": 553.316749,
-    "p90_regret": 1099.475,
-    "share_negative_ev": 1.0
+    "mean_regret": 122.382262,
+    "p90_regret": 392.976437,
+    "share_negative_ev": 0.24
    },
-   "highest_reward": {
-    "mean_regret": 352.435487,
-    "p90_regret": 1331.688473,
-    "share_negative_ev": 0.378667
+   "rewards_lowest_fee": {
+    "mean_regret": 122.382262,
+    "p90_regret": 392.976437,
+    "share_negative_ev": 0.24
    },
    "value_ignoring_approval": {
-    "mean_regret": 58.293121,
-    "p90_regret": 218.455601,
-    "share_negative_ev": 0.368
+    "mean_regret": 0.051594,
+    "p90_regret": 0.0,
+    "share_negative_ev": 0.007
    },
    "n_profiles": 3000,
-   "denial_cost": 25
+   "n_no_eligible_card": 0,
+   "denial_cost": 25,
+   "reward_rate": 0.01,
+   "share_not_apply": 0.007,
+   "n_distinct_best_cards": 6,
+   "top_best": [
+    [
+     "c617",
+     1206
+    ],
+    [
+     "c530",
+     742
+    ],
+    [
+     "c60",
+     549
+    ],
+    [
+     "c518",
+     242
+    ],
+    [
+     "c453",
+     146
+    ],
+    [
+     "c517",
+     94
+    ]
+   ]
   },
   "100": {
    "lowest_apr": {
-    "mean_regret": 558.019196,
-    "p90_regret": 1099.475,
-    "share_negative_ev": 1.0
+    "mean_regret": 123.812453,
+    "p90_regret": 394.077224,
+    "share_negative_ev": 0.277667
    },
-   "highest_reward": {
-    "mean_regret": 357.137934,
-    "p90_regret": 1346.639013,
-    "share_negative_ev": 0.399
+   "rewards_lowest_fee": {
+    "mean_regret": 123.812453,
+    "p90_regret": 394.077224,
+    "share_negative_ev": 0.277667
    },
    "value_ignoring_approval": {
-    "mean_regret": 62.995568,
-    "p90_regret": 232.085984,
-    "share_negative_ev": 0.383
+    "mean_regret": 1.481786,
+    "p90_regret": 0.0,
+    "share_negative_ev": 0.049667
    },
    "n_profiles": 3000,
-   "denial_cost": 100
+   "n_no_eligible_card": 0,
+   "denial_cost": 100,
+   "reward_rate": 0.01,
+   "share_not_apply": 0.049667,
+   "n_distinct_best_cards": 6,
+   "top_best": [
+    [
+     "c617",
+     1206
+    ],
+    [
+     "c530",
+     742
+    ],
+    [
+     "c60",
+     542
+    ],
+    [
+     "c518",
+     225
+    ],
+    [
+     "c453",
+     105
+    ],
+    [
+     "c517",
+     31
+    ]
+   ]
+  }
+ },
+ "regret_reward_rate": {
+  "0.0": {
+   "lowest_apr": {
+    "mean_regret": 125.832883,
+    "p90_regret": 395.455704,
+    "share_negative_ev": 1.0
+   },
+   "rewards_lowest_fee": {
+    "mean_regret": 125.832883,
+    "p90_regret": 395.455704,
+    "share_negative_ev": 1.0
+   },
+   "value_ignoring_approval": {
+    "mean_regret": 3.502215,
+    "p90_regret": 10.0,
+    "share_negative_ev": 1.0
+   },
+   "n_profiles": 3000,
+   "n_no_eligible_card": 0,
+   "denial_cost": 25,
+   "reward_rate": 0.0,
+   "share_not_apply": 1.0,
+   "n_distinct_best_cards": 0,
+   "top_best": []
+  },
+  "0.02": {
+   "lowest_apr": {
+    "mean_regret": 122.337318,
+    "p90_regret": 392.976437,
+    "share_negative_ev": 0.153667
+   },
+   "rewards_lowest_fee": {
+    "mean_regret": 122.337318,
+    "p90_regret": 392.976437,
+    "share_negative_ev": 0.153667
+   },
+   "value_ignoring_approval": {
+    "mean_regret": 0.00665,
+    "p90_regret": 0.0,
+    "share_negative_ev": 0.000333
+   },
+   "n_profiles": 3000,
+   "n_no_eligible_card": 0,
+   "denial_cost": 25,
+   "reward_rate": 0.02,
+   "share_not_apply": 0.000333,
+   "n_distinct_best_cards": 6,
+   "top_best": [
+    [
+     "c617",
+     1206
+    ],
+    [
+     "c530",
+     742
+    ],
+    [
+     "c60",
+     549
+    ],
+    [
+     "c518",
+     242
+    ],
+    [
+     "c453",
+     148
+    ],
+    [
+     "c517",
+     112
+    ]
+   ]
   }
  },
  "examples": [
   {
    "band": ">760",
    "p": 0.97,
+   "n_eligible": 274,
    "rank": [
     {
-     "id": "balance_transfer",
-     "rewards": 0.0,
-     "fee": 0,
-     "interest": 0.0,
-     "bt_fee": 90.0,
-     "apr": 0.18,
-     "value": -90.0,
-     "p": 0.97,
-     "ev": -88.05
-    },
-    {
-     "id": "premium_rewards",
-     "rewards": 450.0,
-     "fee": 95,
-     "interest": 630.0,
-     "bt_fee": 0.0,
-     "apr": 0.21,
-     "value": -275.0,
-     "p": 0.97,
-     "ev": -267.5
-    },
-    {
-     "id": "flat_cashback",
-     "rewards": 270.0,
-     "fee": 0,
-     "interest": 600.0,
-     "bt_fee": 0.0,
-     "apr": 0.2,
-     "value": -330.0,
-     "p": 0.97,
-     "ev": -320.85
-    },
-    {
-     "id": "low_rate",
-     "rewards": 0.0,
-     "fee": 0,
-     "interest": 360.0,
-     "bt_fee": 0.0,
-     "apr": 0.12,
-     "value": -360.0,
-     "p": 0.97,
-     "ev": -349.95
-    },
-    {
-     "id": "secured_starter",
+     "id": "c617",
      "rewards": 180.0,
-     "fee": 0,
-     "interest": 780.0,
+     "fee": 0.0,
+     "interest": 0.0,
      "bt_fee": 0.0,
-     "apr": 0.26,
-     "value": -600.0,
+     "apr": 0.2049,
+     "value": 180.0,
      "p": 0.97,
-     "ev": -582.75
+     "ev": 173.85
+    },
+    {
+     "id": "c589",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2074,
+     "value": 180.0,
+     "p": 0.97,
+     "ev": 173.85
+    },
+    {
+     "id": "c618",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2099,
+     "value": 180.0,
+     "p": 0.97,
+     "ev": 173.85
+    },
+    {
+     "id": "c60",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2174,
+     "value": 180.0,
+     "p": 0.97,
+     "ev": 173.85
+    },
+    {
+     "id": "c57",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2199,
+     "value": 180.0,
+     "p": 0.97,
+     "ev": 173.85
     }
    ]
   },
   {
    "band": "680-719",
    "p": 0.83,
+   "n_eligible": 263,
    "rank": [
     {
-     "id": "balance_transfer",
-     "rewards": 0.0,
-     "fee": 0,
-     "interest": 0.0,
-     "bt_fee": 90.0,
-     "apr": 0.23,
-     "value": -90.0,
-     "p": 0.83,
-     "ev": -78.95
-    },
-    {
-     "id": "premium_rewards",
-     "rewards": 450.0,
-     "fee": 95,
-     "interest": 735.0,
-     "bt_fee": 0.0,
-     "apr": 0.245,
-     "value": -380.0,
-     "p": 0.83,
-     "ev": -319.65
-    },
-    {
-     "id": "low_rate",
-     "rewards": 0.0,
-     "fee": 0,
-     "interest": 450.0,
-     "bt_fee": 0.0,
-     "apr": 0.15,
-     "value": -450.0,
-     "p": 0.83,
-     "ev": -377.75
-    },
-    {
-     "id": "flat_cashback",
-     "rewards": 270.0,
-     "fee": 0,
-     "interest": 735.0,
-     "bt_fee": 0.0,
-     "apr": 0.245,
-     "value": -465.0,
-     "p": 0.83,
-     "ev": -390.2
-    },
-    {
-     "id": "secured_starter",
+     "id": "c60",
      "rewards": 180.0,
-     "fee": 0,
-     "interest": 840.0,
+     "fee": 0.0,
+     "interest": 0.0,
      "bt_fee": 0.0,
-     "apr": 0.28,
-     "value": -660.0,
+     "apr": 0.2574,
+     "value": 180.0,
      "p": 0.83,
-     "ev": -552.05
+     "ev": 145.15
+    },
+    {
+     "id": "c57",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2624,
+     "value": 180.0,
+     "p": 0.83,
+     "ev": 145.15
+    },
+    {
+     "id": "c61",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2674,
+     "value": 180.0,
+     "p": 0.83,
+     "ev": 145.15
+    },
+    {
+     "id": "c119",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2674,
+     "value": 180.0,
+     "p": 0.83,
+     "ev": 145.15
+    },
+    {
+     "id": "c114",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2699,
+     "value": 180.0,
+     "p": 0.83,
+     "ev": 145.15
     }
    ]
   },
   {
    "band": "<620",
    "p": 0.4,
+   "n_eligible": 104,
    "rank": [
     {
-     "id": "balance_transfer",
-     "rewards": 0.0,
-     "fee": 0,
+     "id": "c453",
+     "rewards": 180.0,
+     "fee": 0.0,
      "interest": 0.0,
-     "bt_fee": 90.0,
-     "apr": 0.28,
-     "value": -90.0,
-     "p": 0.4,
-     "ev": -51.0
-    },
-    {
-     "id": "premium_rewards",
-     "rewards": 450.0,
-     "fee": 95,
-     "interest": 840.0,
      "bt_fee": 0.0,
-     "apr": 0.28,
-     "value": -485.0,
+     "apr": 0.2949,
+     "value": 180.0,
      "p": 0.4,
-     "ev": -209.0
+     "ev": 57.0
     },
     {
-     "id": "low_rate",
-     "rewards": 0.0,
-     "fee": 0,
-     "interest": 540.0,
+     "id": "c455",
+     "rewards": 180.0,
+     "fee": 39.0,
+     "interest": 0.0,
+     "bt_fee": 0.0,
+     "apr": 0.2974,
+     "value": 141.0,
+     "p": 0.4,
+     "ev": 41.4
+    },
+    {
+     "id": "c283",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 59.7,
      "bt_fee": 0.0,
      "apr": 0.18,
-     "value": -540.0,
+     "value": 120.3,
      "p": 0.4,
-     "ev": -231.0
+     "ev": 33.12
     },
     {
-     "id": "flat_cashback",
-     "rewards": 270.0,
-     "fee": 0,
-     "interest": 870.0,
-     "bt_fee": 0.0,
-     "apr": 0.29,
-     "value": -600.0,
-     "p": 0.4,
-     "ev": -255.0
-    },
-    {
-     "id": "secured_starter",
+     "id": "c530",
      "rewards": 180.0,
-     "fee": 0,
-     "interest": 900.0,
+     "fee": 0.0,
+     "interest": 89.7,
      "bt_fee": 0.0,
-     "apr": 0.3,
-     "value": -720.0,
+     "apr": 0.1799,
+     "value": 90.3,
      "p": 0.4,
-     "ev": -303.0
+     "ev": 21.12
+    },
+    {
+     "id": "c270",
+     "rewards": 180.0,
+     "fee": 0.0,
+     "interest": 89.7,
+     "bt_fee": 0.0,
+     "apr": 0.1999,
+     "value": 90.3,
+     "p": 0.4,
+     "ev": 21.12
     }
    ]
   }
- ]
+ ],
+ "seconds": 29.238298
 }

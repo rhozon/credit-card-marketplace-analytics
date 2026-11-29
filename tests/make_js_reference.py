@@ -34,10 +34,15 @@ out = {"model": mdl, "odds": [], "value": [], "n": [], "msprt": []}
 for p in profiles:
     r, i = py_odds(p)
     out["odds"].append({"in": p, "raw": r, "iso": i})
-for c in recommend.catalog():
-    for band, spend, rev in ((">760", 1500, 0), ("<620", 500, 3000), ("680-719", 2000, 1200)):
-        v = recommend.annual_value(c, band, spend, rev)
-        out["value"].append({"card": c, "in": [band, spend, rev], "value": v["value"], "ev": recommend.expected_value(v["value"], 0.7, 25)})
+# real plans (results/recommend.json): every 9th card, plus every card with a transfer offer among the first 120
+cards = json.loads((ROOT / "results" / "recommend.json").read_text())["cards"]
+sample = [c for i, c in enumerate(cards) if i % 9 == 0 or (i < 120 and c["bt_months"] > 0)]
+for c in sample:
+    for band, spend, rev, rr in ((">760", 1500, 0, 0.01), ("<620", 500, 3000, 0.02), ("680-719", 2000, 1200, 0.01), ("720-760", 800, 60, 0.0)):
+        if recommend.card_apr(c, band) is None:
+            continue
+        v = recommend.annual_value(c, band, spend, rev, rr)
+        out["value"].append({"card": c, "in": [band, spend, rev, rr], "value": v["value"], "ev": recommend.expected_value(v["value"], 0.7, 25)})
 for base, mde, sh, vr in ((0.038, 0.0019, 0.5, 0.0), (0.038, 0.0038, 0.85, 0.25), (0.1, 0.01, 0.5, 0.3)):
     out["n"].append({"in": [base, mde, sh, vr], "n": E.n_per_arm(base, mde, share_t=sh, var_reduction=vr)})
 for d, v, t in ((0.001, 1e-6, 1e-5), (0.0, 4e-6, 2e-6), (0.003, 2e-7, 1.4e-5)):

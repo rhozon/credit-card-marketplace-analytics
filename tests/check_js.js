@@ -10,7 +10,7 @@ for (const c of R.odds) {
   eq('iso ' + c.in.band, M.odds(x, R.model), c.iso, 1e-9);
 }
 for (const c of R.value) {
-  const v = M.annualValue(c.card, c.in[0], c.in[1], c.in[2]);
+  const v = M.annualValue(c.card, c.in[0], c.in[1], c.in[2], c.in[3]);
   eq('value ' + c.card.id + c.in, v.value, c.value, 1e-9);
   eq('ev ' + c.card.id + c.in, M.ev(v.value, 0.7, 25), c.ev, 1e-9);
 }

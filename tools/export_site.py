@@ -12,7 +12,8 @@ rc = json.loads((R / "recommend.json").read_text())
 a = s["approval"]
 d = {
     "approval": {"model": a["app_model"], "bands": a["bands"], "metrics": {k: v["test_isotonic"] for k, v in a["models"].items()}},
-    "cards": rc["cards"],
+    "cards": [{k: v for k, v in c.items() if k != "top25"} for c in rc["cards"]],
+    "catalog": {k: rc["catalog"][k] for k in ("period", "n_plans", "n_cards", "n_issuers")},
     "sce": {k: s[k] for k in ("funnel_wave", "funnel_band", "segments", "sloos")} | {"beliefs": {"table": s["beliefs"]["table"]}},
     "experiment": {k: e["criteo"][k] for k in ("srm", "aa", "balance", "predictability", "effects", "cuped", "peeking", "sequential", "hte")}
                   | {"power": {"base": e["criteo"]["power_visit"]["base"], "var_reduction": e["criteo"]["power_visit"]["var_reduction"]}},

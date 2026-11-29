@@ -33,13 +33,27 @@
     return ys[i - 1] + (ys[i] - ys[i - 1]) * (p - x0) / (x1 - x0);
   };
   M.odds = function (x, mdl) { return M.iso(M.rawOdds(x, mdl.coef), mdl.iso_x, mdl.iso_y); };
-  var APRPOS = {'>760': 0, '720-760': 0.25, '680-719': 0.5, '620-679': 0.75, '<620': 1, "don't know": 0.75};
-  M.annualValue = function (card, band, spend, revolving) {
-    var apr = card.apr_min + APRPOS[band] * (card.apr_max - card.apr_min);
-    var intro = Math.min(card.intro_months || 0, 12);
-    var rewards = card.reward_rate * 12 * spend, interest = apr * revolving * (12 - intro) / 12;
-    var bt = intro > 0 ? (card.bt_fee || 0) * revolving : 0;
-    return {rewards: rewards, fee: card.annual_fee, interest: interest, bt_fee: bt, apr: apr, value: rewards - card.annual_fee - interest - bt};
+  // real plans (CFPB Terms of Credit Card Plans); port of ccm/recommend.py
+  var TIER_OF = {'>760': 'great', '720-760': 'great', '680-719': 'good', '620-679': 'good', '<620': 'poor', "don't know": 'good'};
+  M.tier = function (band) { return TIER_OF[band] || 'good'; };
+  M.cardApr = function (card, band) { var a = card.apr[M.tier(band)]; return a == null ? null : a; };
+  M.revolvingCost = function (card, apr, rev) {
+    var m = Math.min(card.intro_months || 0, 12);
+    var ia = card.intro_apr != null ? card.intro_apr : apr;
+    var purchase = rev * (ia * m + apr * (12 - m)) / 12;
+    if (card.bt_apr != null && (card.bt_months || 0) > 0 && rev > 0) {
+      var mb = Math.min(card.bt_months, 12);
+      var fee = Math.max((card.bt_fee || 0) * rev, card.bt_fee_min || 0);
+      var transfer = rev * (card.bt_apr * mb + apr * (12 - mb)) / 12;
+      if (transfer + fee < purchase) return [transfer, fee];
+    }
+    return [purchase, 0];
+  };
+  M.annualValue = function (card, band, spend, revolving, rewardRate) {
+    var apr = M.cardApr(card, band);
+    var rewards = card.rewards && card.rewards.length ? rewardRate * 12 * spend : 0;
+    var c = M.revolvingCost(card, apr, revolving);
+    return {rewards: rewards, fee: card.annual_fee, interest: c[0], bt_fee: c[1], apr: apr, value: rewards - card.annual_fee - c[0] - c[1]};
   };
   M.ev = function (value, p, denial) { return p * value - (1 - p) * denial; };
   M.nTotal = function (base, mdeAbs, alpha, power, shareT, vr) {
@@ -63,7 +77,11 @@
     bandName: {low: 'baixa', medium: 'média', high: 'alta'},
     card: 'Cartão', apr: 'Juro anual', rewards: 'Recompensa', fee: 'Anuidade', interest: 'Juros', value: 'Valor no 1º ano', ev: 'Valor esperado',
     why: 'Por quê', dont: 'Nenhum cartão tem valor esperado positivo para este perfil: a melhor recomendação é não pedir agora.',
-    catNote: 'Tipos de cartão com termos de exemplo, não produtos reais (veja Limites). A chance é a de um pedido genérico de cartão.',
+    catNote: 'Planos reais, com os termos que os emissores informaram à CFPB para julho a dezembro de 2025 (só planos nacionais; confira os termos atuais com o emissor). A pesquisa não traz a taxa de recompensa: todo cartão que paga recompensa rende a taxa escolhida acima. A chance é a de um pedido genérico de cartão.',
+    rr: 'Recompensa suposta nos cartões que pagam (% do gasto)', top: 'Os 10 melhores de',
+    elig: function (n, N, t) { return n + ' de ' + N + ' planos nacionais aceitam a faixa ' + t + ' do emissor'; },
+    tierName: {none: 'sem score', poor: '619 ou menos', good: '620 a 719', great: '720 ou mais'},
+    intro: function (m, r) { return m + ' meses a ' + r + ' nas compras'; }, btw: function (m, r, f) { return 'transferência: ' + m + ' meses a ' + r + ', tarifa ' + f; },
     base: 'Taxa de visita no controle (%)', mde: 'Menor efeito que importa (% relativo)', alpha: 'Alfa', power: 'Poder', share: 'Parcela no tratamento (%)',
     vr: 'Redução de variância do CUPED (%)', traffic: 'Usuários por dia', need: 'Usuários necessários', days: 'Dias de teste', without: 'sem CUPED',
     srm: 'Divisão observada', srmS: 'qui-quadrado p', aa: 'A/A no controle', bal: 'Balanço das covariáveis', balS: 'maior diferença padronizada',
@@ -87,7 +105,11 @@
     bandName: {low: 'low', medium: 'medium', high: 'high'},
     card: 'Card', apr: 'APR', rewards: 'Rewards', fee: 'Annual fee', interest: 'Interest', value: 'First-year value', ev: 'Expected value',
     why: 'Why', dont: 'No card has a positive expected value for this profile: the best recommendation is not to apply now.',
-    catNote: 'Card types with example terms, not real products (see Limits). The odds are those of a generic card application.',
+    catNote: 'Real plans, with the terms their issuers reported to the CFPB for July to December 2025 (national plans only; check current terms with the issuer). The survey has no reward rates: every card that pays rewards earns the rate set above. The odds are those of a generic card application.',
+    rr: 'Assumed reward rate on cards that pay rewards (% of spend)', top: 'Top 10 of',
+    elig: function (n, N, t) { return n + ' of ' + N + ' national plans accept the issuer tier ' + t; },
+    tierName: {none: 'no score', poor: '619 or less', good: '620 to 719', great: '720 or more'},
+    intro: function (m, r) { return m + ' months at ' + r + ' on purchases'; }, btw: function (m, r, f) { return 'transfer: ' + m + ' months at ' + r + ', fee ' + f; },
     base: 'Control visit rate (%)', mde: 'Smallest effect that matters (% relative)', alpha: 'Alpha', power: 'Power', share: 'Share in treatment (%)',
     vr: 'CUPED variance reduction (%)', traffic: 'Users per day', need: 'Users needed', days: 'Days of testing', without: 'without CUPED',
     srm: 'Observed split', srmS: 'chi-square p', aa: 'A/A inside control', bal: 'Covariate balance', balS: 'largest standardised difference',
@@ -114,6 +136,7 @@
   function sel(id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; }
   function nin(id, v, step, min, max) { return '<input type="number" id="' + id + '" value="' + v + '" step="' + step + '" min="' + min + '" max="' + max + '">'; }
   function val(id) { return parseFloat(document.getElementById(id).value); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]; }); }
 
   // ---------- tab 1: approval odds and cards ----------
   function tabOdds(p) {
@@ -122,8 +145,9 @@
     p.innerHTML = '<div class="ccm-ctls">' + ctl(T.band, sel('o-band', bandOpts, '680-719')) + ctl(T.hasCard, sel('o-card', yn, 1)) +
       ctl(T.maxed, sel('o-max', yn, 0)) + ctl(T.late, sel('o-late', yn, 0)) + ctl(T.able, nin('o-able', 80, 5, 0, 100)) +
       ctl(T.bal, nin('o-bal', 2500, 250, 0, 200000)) + ctl(T.apps, nin('o-apps', 0, 1, 0, 6)) + ctl(T.spend, nin('o-spend', 1500, 100, 0, 20000)) +
-      ctl(T.rev, nin('o-rev', 1000, 250, 0, 50000)) + ctl(T.denial, nin('o-den', 25, 5, 0, 500)) + '</div>' +
-      '<div class="ccm-cards" id="o-cards"></div><div id="o-table"></div><p class="ccm-note">' + T.catNote + '</p>';
+      ctl(T.rev, nin('o-rev', 1000, 250, 0, 50000)) + ctl(T.denial, nin('o-den', 25, 5, 0, 500)) +
+      ctl(T.rr, nin('o-rr', 1, 0.25, 0, 5)) + '</div>' +
+      '<div class="ccm-cards" id="o-cards"></div><p class="ccm-note" id="o-elig"></p><div id="o-table"></div><p class="ccm-note">' + T.catNote + '</p>';
     p.querySelectorAll('input,select').forEach(function (e) { e.addEventListener('input', drawOdds); });
     drawOdds();
   }
@@ -134,22 +158,28 @@
     var pr = M.odds(x, D.approval.model), bands = D.approval.bands, bk = bands[0];
     bands.forEach(function (b) { if (pr >= b.lo && pr < (b.hi >= 1 ? 1.01 : b.hi)) bk = b; });
     document.getElementById('o-cards').innerHTML = cardBox(T.odds, pct(pr, 0), T.oddsS(T.bandName[bk.band], pct(bk.test_obs, 0), pct(bk.test_ci[0], 0), pct(bk.test_ci[1], 0)));
-    var spend = val('o-spend') || 0, rev = val('o-rev') || 0, den = val('o-den') || 0;
-    var rows = D.cards.map(function (c) { var v = M.annualValue(c, band, spend, rev); v.c = c; v.ev = M.ev(v.value, pr, den); return v; })
-      .sort(function (a, b) { return b.ev - a.ev; });
+    var spend = Math.max(val('o-spend') || 0, 0), rev = Math.max(val('o-rev') || 0, 0), den = Math.max(val('o-den') || 0, 0);
+    var rr = Math.min(Math.max(val('o-rr') || 0, 0), 5) / 100;
+    var rows = D.cards.filter(function (c) { return M.cardApr(c, band) != null; })
+      .map(function (c) { var v = M.annualValue(c, band, spend, rev, rr); v.c = c; v.ev = M.ev(v.value, pr, den); return v; })
+      .sort(function (a, b) { return (b.ev - a.ev) || (a.apr - b.apr) || (a.fee - b.fee); });   // same order as recommend.rank()
+    document.getElementById('o-elig').textContent = T.elig(num(rows.length), num(D.cards.length), T.tierName[M.tier(band)]);
     var h = '<table class="ccm-table"><thead><tr><th>' + T.card + '</th><th>' + T.apr + '</th><th>' + T.rewards + '</th><th>' + T.fee + '</th><th>' + T.interest +
       '</th><th>' + T.value + '</th><th>' + T.ev + '</th><th>' + T.why + '</th></tr></thead><tbody>';
-    rows.forEach(function (r, i) {
+    rows.slice(0, 10).forEach(function (r, i) {
       var parts = [];
       if (r.rewards > 0) parts.push((PT ? 'recompensa ' : 'rewards ') + usd(r.rewards));
+      if (r.bt_fee > 0) parts.push(T.btw(r.c.bt_months, pct(r.c.bt_apr, 1), usd(r.bt_fee)));
+      else if (r.c.intro_months && rev > 0) parts.push(T.intro(r.c.intro_months, pct(r.c.intro_apr, 1)));
       if (r.interest > 0) parts.push((PT ? 'juros ' : 'interest ') + usd(-r.interest));
-      if (r.c.intro_months) parts.push((PT ? r.c.intro_months + ' meses sem juros' : r.c.intro_months + ' months at 0%'));
       if (r.fee) parts.push((PT ? 'anuidade ' : 'fee ') + usd(-r.fee));
-      h += '<tr' + (i === 0 && r.ev > 0 ? ' class="best"' : '') + '><td>' + (PT ? r.c.name_pt : r.c.name_en) + '</td><td>' + pct(r.apr, 1) + '</td><td>' + usd(r.rewards) +
-        '</td><td>' + usd(r.fee) + '</td><td>' + usd(r.interest + r.bt_fee) + '</td><td>' + usd(r.value) + '</td><td><b>' + usd(r.ev) + '</b></td><td>' + parts.join(', ') + '</td></tr>';
+      if (r.c.secured) parts.push(PT ? 'cartão com garantia (depósito)' : 'secured (deposit)');
+      h += '<tr' + (i === 0 && r.ev > 0 ? ' class="best"' : '') + '><td>' + esc(r.c.name) + '<br><small>' + esc(r.c.issuer) + '</small></td><td>' + pct(r.apr, 1) +
+        '</td><td>' + usd(r.rewards) + '</td><td>' + usd(r.fee) + '</td><td>' + usd(r.interest + r.bt_fee) + '</td><td>' + usd(r.value) + '</td><td><b>' + usd(r.ev) +
+        '</b></td><td>' + parts.join(', ') + '</td></tr>';
     });
     h += '</tbody></table>';
-    if (rows[0].ev <= 0) h += '<p class="ccm-dec">' + T.dont + '</p>';
+    if (!rows.length || rows[0].ev <= 0) h += '<p class="ccm-dec">' + T.dont + '</p>';
     document.getElementById('o-table').innerHTML = h;
   }
 

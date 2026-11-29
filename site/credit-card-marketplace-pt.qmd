@@ -38,6 +38,9 @@ responde às três com dados públicos.
   (CC BY-NC-SA 4.0) só permite agregados, que é tudo o que esta página mostra.
 * **Teste de e-mail Hillstrom** (2008): 64 mil clientes receberam um e-mail masculino, um feminino
   ou nenhum.
+* **Pesquisa Terms of Credit Card Plans da CFPB** (julho a dezembro de 2025): 663 planos como os
+  emissores os informaram, dos quais os 307 oferecidos em todo o país a qualquer pessoa entram na
+  calculadora.
 * **Base de reclamações da CFPB** (API, 366.831 reclamações sobre cartão) para a métrica de
   proteção, e **FRED** para a parcela de bancos apertando o crédito de cartão e o juro médio.
 :::
@@ -45,19 +48,19 @@ responde às três com dados públicos.
 ::: {.rh-section}
 ## Experimente
 
-Escolha um perfil e veja a chance de aprovação e os cartões ordenados por valor esperado;
+Escolha um perfil e veja a chance de aprovação e 307 planos reais de cartão ordenados por valor esperado;
 dimensione um experimento; leia um teste real de 13,98 milhões de usuários com suas checagens;
 acompanhe o funil desde 2013.
 
 ```{=html}
-<link rel="stylesheet" href="../../assets/case17/sim.css?v=1">
-<div id="ccm-app" data-src="../../assets/case17/data.json?v=1"></div>
+<link rel="stylesheet" href="../../assets/case17/sim.css?v=2">
+<div id="ccm-app" data-src="../../assets/case17/data.json?v=2"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../../assets/case17/sim.js?v=1"></script>
+<script src="../../assets/case17/sim.js?v=2"></script>
 ```
 
 A chance, o valor dos cartões, o tamanho de amostra e a estatística do mSPRT desta página são
-calculados por uma tradução do Python, conferida contra ele em 46 casos a cada push.
+calculados por uma tradução do Python, conferida contra ele em 494 casos a cada push.
 :::
 
 ::: {.rh-section}
@@ -155,11 +158,21 @@ O Brier do modelo nesses 3.774 pares é 0,088; o das próprias pessoas, 0,135. E
 declaram uma chance, o quinto mais pessimista em relação ao modelo (53 pontos abaixo dele) deixou de
 pedir por medo da negativa em 11,4% dos casos, contra 0,5% no quinto do meio.
 
-**Recomendação.** A pesquisa não diz qual cartão foi pedido, então a chance é a mesma para todos os
-cartões de um perfil: ela não reordena os cartões, ela decide se vale recomendar algum. Em 3.000
-perfis tirados das respostas, ordenar por valor ignorando a chance deixa US$ 58 por ano por pessoa
-na mesa, tudo por recomendar um cartão quando não pedir seria melhor (37% dos perfis); escolher o
-cartão de maior recompensa deixa US$ 352, e o de menor juro, US$ 553.
+**Recomendação, com planos reais.** A calculadora ordena os 307 planos para pessoa física de 45
+emissores oferecidos em todo o país a qualquer pessoa (sem exigir vínculo ou associação) na pesquisa
+Terms of Credit Card Plans da CFPB para julho a dezembro de 2025, com o juro da faixa de crédito do
+perfil, a anuidade, a taxa promocional nas compras e a oferta de transferência de saldo. O juro
+anual mediano é 25,5% para score de 720 ou mais e 29,7% para 619 ou menos. A pesquisa diz que tipo
+de recompensa o cartão paga, mas não quanto, então todo cartão com recompensa rende a mesma taxa
+suposta (1% do gasto, ajustável no app). A pesquisa não diz qual cartão foi pedido, então a chance é
+a mesma para todos os cartões de um perfil: ela não reordena os cartões, ela decide se vale pedir
+algum. Em 3.000 perfis tirados das respostas, quase todo mundo tem um plano que vale pedir no
+primeiro ano (0,7% fazem melhor não pedindo, com custo de US$ 25 por negação), porque planos sem
+anuidade com 12 a 15 meses a 0% (ou perto disso) cortam quase todo o juro do primeiro ano; o melhor plano de cada perfil é
+sempre um de seis. Escolher o menor juro deixa US$ 122 por ano por pessoa na mesa (US$ 393 no
+percentil 90), e o plano com recompensa sem anuidade de menor juro deixa o mesmo, porque aqui é o
+mesmo plano. Quase toda essa perda cai sobre os 63% dos perfis que carregam saldo (US$ 193 cada):
+eles pagam o juro normal onde havia um período promocional a 0%.
 
 **O experimento: a divisão passa, o balanço não.** 85,0000% dos usuários ficaram no tratamento
 (p = 0,999), e a diferença do A/A no controle é 0,06 ponto (p = 0,04; uma divisão em vinte cai aí
@@ -194,10 +207,11 @@ preveem, e aqui elas preveem pouco.
 
 A pesquisa traz faixa de score e resultado declarados pela pessoa, não dados de bureau, e não diz
 qual cartão ou emissor foi pedido, então a chance é a de um pedido genérico de cartão, não de um
-cartão específico. Os termos dos cartões na calculadora são exemplos, não produtos reais: as
-planilhas Terms of Credit Card Plans da CFPB, a fonte planejada de termos reais, recusaram o
-download automatizado no dia em que o caso foi construído, então nenhum catálogo real é ordenado
-aqui. A checagem de equidade compara a calibração pelos grupos que os dados têm (faixa de score,
+cartão específico. Os termos dos cartões são os que os emissores informaram à CFPB para julho a
+dezembro de 2025 e podem ter mudado; planos que exigem vínculo ou associação ficam de fora, e só o
+semestre mais recente é ordenado. A pesquisa não traz taxa de recompensa, então uma taxa suposta vale
+para todos. O valor conta só o primeiro ano, o que favorece períodos promocionais longos a 0%, e não
+pedir vale zero, então o juro de um saldo mantido em outro cartão não entra na conta. A checagem de equidade compara a calibração pelos grupos que os dados têm (faixa de score,
 fragilidade financeira, casa própria), no espírito de Fuster et al. (2022); renda, idade e atributos
 protegidos não estão no arquivo, e nada aqui afirma conformidade com regra de crédito. O modelo de
 seleção depende de uma variável de exclusão. A recomendação nunca foi testada online; os números de
@@ -242,7 +256,7 @@ do JavaScript contra o Python a cada push.
 ::: {.rh-section}
 ## Referências
 
-Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, July 1 to December 31, 2025. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
 
 - Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)

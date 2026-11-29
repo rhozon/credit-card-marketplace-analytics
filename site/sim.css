@@ -25,3 +25,5 @@
 #ccm-app .ccm-table tr.best { background: rgba(15,118,110,.1); }
 #ccm-app .ccm-dec { font-weight: 600; border-left: 3px solid #b45309; padding: .3rem .7rem; margin: .4rem 0 1rem; }
 @media (max-width: 760px) { #ccm-app .ccm-split { grid-template-columns: minmax(0, 1fr); } #ccm-app .ccm-chart { height: 320px; } }
+#ccm-app .ccm-table td small { opacity: .7; }
+#ccm-app .ccm-table td:first-child { min-width: 11rem; }

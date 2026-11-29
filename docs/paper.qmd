@@ -68,11 +68,17 @@ to 20% (10 looks) and 40% (100 looks); the mixture SPRT stays at or below 1.7%. 
 X-learner gain 67 visits per 1,000 treated against 13 at random. In Hillstrom all six arm-metric
 effects survive Holm and covariate adjustment cuts variance by about 3%.
 
+The recommendation ranks the 307 plans offered nationally to anyone in the CFPB Terms of Credit Card
+Plans survey for July to December 2025 (45 issuers), with the APR of each profile's credit tier and
+an assumed 1% reward rate, since the survey gives reward kinds but not rates. On 3,000 survey
+profiles, 0.7% are better off not applying; picking the lowest APR leaves US$ 122 a year on the
+table (US$ 193 for the 63% who carry a balance), because it ignores 0% introductory periods.
+
 ## Limits
 
 Score bands and outcomes are self-reported; the card requested is unknown, so odds are generic.
-Card terms in the calculator are examples: the CFPB plan files could not be downloaded
-automatically. Selection rests on one exclusion variable. The Criteo effect size is uncertain
+Card terms are those issuers reported for one semester, reward rates are assumed and value covers
+the first year only. Selection rests on one exclusion variable. The Criteo effect size is uncertain
 until the assignment log is checked.
 
 ## References

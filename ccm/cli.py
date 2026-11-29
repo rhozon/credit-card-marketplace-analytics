@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import approval, experiment as E, metrics_sql, recommend, sce
+from . import approval, experiment as E, metrics_sql, recommend, sce, tccp
 from .sce import DATA
 
 warnings.filterwarnings("ignore")
@@ -111,18 +111,26 @@ def log_mlflow(m: dict) -> None:
 
 
 def run_recommend() -> dict:
+    t = time.time()
     pr = pd.read_parquet(OUT / "profiles.parquet")
-    cards = recommend.catalog()
+    cat = tccp.to_cards(tccp.load(DATA / tccp.FILE))
+    cards = cat["cards"]
     rng = np.random.default_rng(0)
     profiles = [{"band": b, "revolving": float(min(bal, 20_000)) * rng.uniform(0.3, 1.0) if bal > 0 else 0.0,
                  "spend": float(rng.choice([500, 1000, 2000, 4000])), "p": float(p)}
                 for b, bal, p in zip(pr.score_band, pr.card_balance.fillna(0), pr.p)]
-    res = {"cards": cards, "apr_position": recommend.APR_POSITION,
-           "regret": {str(c): recommend.regret_study(profiles, cards, c) for c in (0, 25, 100)}}
+    res = {"cards": cards,
+           "catalog": {"source": tccp.FILE, "period": tccp.PERIOD, "n_plans": cat["n_plans"], "excluded": cat["excluded"]}
+                      | tccp.summary(cards),
+           "tier_of": recommend.TIER_OF, "reward_rate": recommend.REWARD_RATE,
+           "regret": {str(c): recommend.regret_study(profiles, cards, c) for c in (0, 25, 100)},
+           "regret_reward_rate": {str(r): recommend.regret_study(profiles, cards, 25, r) for r in (0.0, 0.02)}}
     ex = []
     for band, p in ((">760", 0.97), ("680-719", 0.83), ("<620", 0.40)):
-        ex.append({"band": band, "p": p, "rank": recommend.rank(cards, band, 1500, 3000, p, 25)})
+        ex.append({"band": band, "p": p, "n_eligible": len(recommend.eligible(cards, band)),
+                   "rank": recommend.rank(cards, band, 1500, 3000, p, 25)[:5]})
     res["examples"] = ex
+    res["seconds"] = time.time() - t
     dump("recommend", res)
     return res
 

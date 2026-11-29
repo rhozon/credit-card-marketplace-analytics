@@ -15,7 +15,9 @@ What a product analytics team behind a card comparison site needs, on public dat
    approval odds of discouraged borrowers. Stated beliefs about approval are compared with the
    outcome the same person reports months later.
 3. **Card recommendation.** First-year value of a card for a spending profile, weighted by the
-   chance of approval and the cost of a denial, and the value lost by simpler ranking rules.
+   chance of approval and the cost of a denial, and the value lost by simpler ranking rules, on the
+   307 real plans offered nationally to anyone in the CFPB Terms of Credit Card Plans survey for July
+   to December 2025 (`ccm/tccp.py`).
 4. **Experiment reading.** Criteo Uplift v2.1 (13.98 million users) and the Hillstrom e-mail test:
    sample ratio, A/A, covariate balance and a classifier check, effects with the delta method,
    regression adjustment (CUPED), power, peeking against the always-valid mSPRT, Holm, and
@@ -46,12 +48,16 @@ python -m tests.make_js_reference && node tests/check_js.js
 * Criteo Uplift Prediction Dataset v2.1 (Diemert et al.), CC BY-NC-SA 4.0, from the Hugging Face
   page of Criteo. Only aggregates are published; the tests use a schema-only stand-in.
 * Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008).
+* CFPB Terms of Credit Card Plans survey data, July 1 to December 31, 2025
+  (`cfpb_tccp-data_2025-12-31.xlsx` from the CFPB's survey page, saved in the data folder). The
+  CFPB server refuses scripted downloads, so the file was saved from a browser.
 * CFPB Consumer Complaint Database (API) and FRED series DRTSCLCC, TERMCBCCINTNS, TERMCBCCALLNS.
 
-The card terms in `ccm/catalog_example.json` are examples for the calculator, not real products.
-The CFPB Terms of Credit Card Plans files were the intended source; they refused automated download
-when this was built. Placing the semester files in the data folder and mapping their columns to the
-same fields ranks real plans with the same code.
+How the survey becomes a catalogue (`ccm/tccp.py`): plans offered nationally and open to anyone
+(no "requirements for opening") are kept, business cards and plans without a purchase APR are
+dropped; the APR is read per credit tier, and the code 9.99 that some issuers enter for a tier means
+the tier is not offered. The survey gives the kinds of rewards, not their rates, so one assumed
+rate (`recommend.REWARD_RATE`, 1% of spend) stands in for all of them.
 
 ## Layout
 
