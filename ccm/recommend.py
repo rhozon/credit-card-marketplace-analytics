@@ -83,10 +83,11 @@ RULES = {
 }
 
 
-def regret_study(profiles, cards, denial_cost=25.0, reward_rate=REWARD_RATE) -> dict:
+def regret_study(profiles, cards, denial_cost=25.0, reward_rate=REWARD_RATE, keep_best=False) -> dict:
     """For profiles drawn from the survey, the value each simple ranking rule leaves on the table against the
     expected-value ranking (where not applying is an option worth zero), under the same model and terms.
-    It measures the cost of ignoring parts of the problem, not an online result."""
+    It measures the cost of ignoring parts of the problem, not an online result. With keep_best, "best"
+    lists each profile's best plan id (None: better not to apply), for profiles with an eligible card."""
     reg = {k: [] for k in RULES}
     neg = {k: 0 for k in RULES}
     best_card, skipped = [], 0
@@ -111,4 +112,6 @@ def regret_study(profiles, cards, denial_cost=25.0, reward_rate=REWARD_RATE) -> 
             "share_not_apply": float(np.mean([b is None for b in best_card])),
             "n_distinct_best_cards": len({b for b in best_card if b is not None}),
             "top_best": Counter(b for b in best_card if b is not None).most_common(10)}
+    if keep_best:
+        out["best"] = best_card
     return out

@@ -68,7 +68,7 @@
   if (!root) return;
   var PT = (document.documentElement.lang || '').toLowerCase().indexOf('pt') === 0;
   var T = PT ? {
-    tabs: ['Chance de aprovação e cartões', 'Desenhe o experimento', 'Leia o experimento', 'Funil e coortes'],
+    tabs: ['Chance de aprovação e cartões', 'Termos dos cartões desde 2022', 'Desenhe o experimento', 'Leia o experimento', 'Funil e coortes'],
     loading: 'Carregando...', band: 'Faixa de score (autodeclarada)', bands: ['abaixo de 620', '620 a 679', '680 a 719', '720 a 760', 'acima de 760', 'não sei'],
     hasCard: 'Já tem cartão', maxed: 'Estourou o limite nos últimos 12 meses', late: 'Atraso acima de 30 dias nos últimos 12 meses',
     able: 'Chance de conseguir US$ 2.000 em um mês (%)', bal: 'Saldo atual nos cartões (US$)', apps: 'Outros pedidos de crédito no ano',
@@ -94,9 +94,16 @@
     funnelT: 'Funil por onda da pesquisa (ponderado)', approval: 'Aprovação entre quem pediu', applied: 'Pediu cartão', disc: 'Desistiu por esperar negação',
     ns: 'North star: aprovados por pessoa com necessidade de crédito', sloos: 'Bancos apertando o crédito de cartão (SLOOS, % líquido, eixo direito)',
     bandT: 'Por faixa de score', segT: 'Segmentos (classes latentes)', share2: 'Parcela', appr: 'Aprovação', belT: 'O que as pessoas acham contra o que acontece',
-    belief: 'Chance que a pessoa declara', obs: 'Aprovação observada depois', model: 'Modelo', n: 'n'
+    belief: 'Chance que a pessoa declara', obs: 'Aprovação observada depois', model: 'Modelo', n: 'n',
+    histT: 'Juro do mesmo plano: variação acumulada desde o 2º semestre de 2022 (mediana, pontos percentuais)',
+    sem: function (l) { return l.slice(0, 4) + (l.slice(5) === 'H1' ? ' 1º sem.' : ' 2º sem.'); },
+    fredInt: 'Juro médio pago por quem financia saldo (FRED, contas com juros)', pp: 'pontos percentuais',
+    semester: 'Semestre', plans: 'Planos na pesquisa', ranked: 'Planos ranqueados', issuers: 'Emissores', aprGreat: 'Juro mediano, 720 ou mais',
+    introS: 'Com juro de entrada', lowCost: 'Custo de escolher o menor juro (US$/ano)', bestP: 'Melhor plano para mais perfis',
+    stillNext: 'Melhor plano ainda na pesquisa seguinte', notApply: 'Melhor não pedir',
+    histNote: 'A pesquisa ouve os 25 maiores emissores e ao menos 125 outros, e os outros mudam de um semestre para o outro: a mediana de todos os planos mistura mudança de preço com mudança de quem responde. O gráfico compara só o mesmo plano (mesmo emissor e nome) de um semestre para o seguinte e soma as variações. A linha cinza é o juro médio que as contas pagam, que também muda com os saldos.'
   } : {
-    tabs: ['Approval odds and cards', 'Design the experiment', 'Read the experiment', 'Funnel and cohorts'],
+    tabs: ['Approval odds and cards', 'Card terms since 2022', 'Design the experiment', 'Read the experiment', 'Funnel and cohorts'],
     loading: 'Loading...', band: 'Credit score band (self-reported)', bands: ['below 620', '620 to 679', '680 to 719', '720 to 760', 'above 760', "don't know"],
     hasCard: 'Already has a card', maxed: 'Maxed out a card in the past 12 months', late: 'Payment 30+ days late in the past 12 months',
     able: 'Chance of raising US$ 2,000 within a month (%)', bal: 'Current card balance (US$)', apps: 'Other credit applications this year',
@@ -122,7 +129,14 @@
     funnelT: 'Funnel by survey wave (weighted)', approval: 'Approval among applicants', applied: 'Applied for a card', disc: 'Discouraged (expected a denial)',
     ns: 'North star: approvals per person with a credit need', sloos: 'Banks tightening card credit (SLOOS, net %, right axis)',
     bandT: 'By score band', segT: 'Segments (latent classes)', share2: 'Share', appr: 'Approval', belT: 'What people expect against what happens',
-    belief: 'Stated chance', obs: 'Approval observed later', model: 'Model', n: 'n'
+    belief: 'Stated chance', obs: 'Approval observed later', model: 'Model', n: 'n',
+    histT: 'APR of the same plan: change since July to December 2022 (median, percentage points)',
+    sem: function (l) { return (l.slice(5) === 'H1' ? 'Jan-Jun ' : 'Jul-Dec ') + l.slice(0, 4); },
+    fredInt: 'Average rate paid by accounts carrying a balance (FRED, accounts assessed interest)', pp: 'percentage points',
+    semester: 'Semester', plans: 'Plans in the survey', ranked: 'Plans ranked', issuers: 'Issuers', aprGreat: 'Median APR, 720 or more',
+    introS: 'With an intro rate', lowCost: 'Cost of picking the lowest APR (US$/year)', bestP: 'Best plan for most profiles',
+    stillNext: 'Best plan still in the next survey', notApply: 'Better not to apply',
+    histNote: 'The survey covers the 25 largest issuers and at least 125 others, and the others change from one semester to the next: the median of all plans mixes price changes with changes in who reports. The chart compares only the same plan (same issuer and name) from one semester to the next and adds up the changes. The grey line is the average rate accounts pay, which also moves with balances.'
   };
   var C = {teal: '#0f766e', amber: '#b45309', blue: '#1d4ed8', red: '#b42318', grey: '#6b7280', violet: '#6d28d9'};
   var D, charts = {};
@@ -183,7 +197,34 @@
     document.getElementById('o-table').innerHTML = h;
   }
 
-  // ---------- tab 2: design ----------
+  // ---------- tab 2: card terms since 2022 (ccm/history.py) ----------
+  function tabHistory(p) {
+    var h = D.history, S = h.semesters, f0 = S[0].fred_int;
+    p.innerHTML = '<h4>' + T.histT + '</h4><div class="ccm-chart"><canvas id="h-apr"></canvas></div><p class="ccm-note">' + T.histNote + '</p><div id="h-table"></div>';
+    var HC = {great: '#1d4ed8', good: '#0d9488', poor: '#b45309'};   // validated categorical order (dataviz validate_palette.js)
+    var ds = ['great', 'good', 'poor'].map(function (t) {
+      return {label: T.tierName[t], data: h.matched[t].cum.map(function (x) { return 100 * x; }), borderColor: HC[t], backgroundColor: HC[t],
+        borderWidth: 2, pointRadius: 4, pointHoverRadius: 6};
+    });
+    ds.push({label: T.fredInt, data: S.map(function (s) { return s.fred_int == null || f0 == null ? null : s.fred_int - f0; }),
+      borderColor: C.grey, backgroundColor: C.grey, borderDash: [5, 4], borderWidth: 2, pointRadius: 3});
+    chart('h-apr', {type: 'line', data: {labels: S.map(function (s) { return T.sem(s.label); }), datasets: ds},
+      options: {maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
+        scales: {y: {title: {display: true, text: T.pp}, grid: {color: '#e5e7eb'}}, x: {grid: {display: false}}},
+        plugins: {legend: {labels: {boxWidth: 12}}, tooltip: {callbacks: {label: function (c) {
+          return c.dataset.label + ': ' + (c.parsed.y >= 0 ? '+' : '') + num(c.parsed.y, 2) + ' pp'; }}}}}});
+    var t = '<table class="ccm-table"><thead><tr><th>' + T.semester + '</th><th>' + T.plans + '</th><th>' + T.ranked + '</th><th>' + T.issuers + '</th><th>' +
+      T.aprGreat + '</th><th>' + T.introS + '</th><th>' + T.lowCost + '</th><th>' + T.bestP + '</th><th>' + T.stillNext + '</th><th>' + T.notApply + '</th></tr></thead><tbody>';
+    S.forEach(function (s) {
+      t += '<tr><td>' + T.sem(s.label) + '</td><td>' + num(s.n_plans) + '</td><td>' + num(s.n_cards) + '</td><td>' + num(s.n_issuers) + '</td><td>' + pct(s.apr.great, 1) +
+        '</td><td>' + pct(s.share_intro, 0) + '</td><td>' + usd(s.regret_lowest_apr) + '</td><td>' +
+        (s.best ? esc(s.best.name) + '<br><small>' + esc(s.best.issuer) + ', ' + pct(s.best.share, 0) + (PT ? ' dos perfis' : ' of profiles') + '</small>' : '-') +
+        '</td><td>' + (s.still_next == null ? '-' : pct(s.still_next, 0)) + '</td><td>' + pct(s.share_not_apply, 1) + '</td></tr>';
+    });
+    document.getElementById('h-table').innerHTML = t + '</tbody></table>';
+  }
+
+  // ---------- tab 3: design ----------
   function tabDesign(p) {
     var e = D.experiment;
     p.innerHTML = '<div class="ccm-ctls">' + ctl(T.base, nin('d-base', (100 * e.power.base).toFixed(2), 0.1, 0.1, 90)) + ctl(T.mde, nin('d-mde', 5, 0.5, 0.5, 100)) +
@@ -199,7 +240,7 @@
     document.getElementById('d-cards').innerHTML = cardBox(T.need, num(n1), num(n0) + ' ' + T.without) + cardBox(T.days, num(Math.ceil(n1 / tr)), num(Math.ceil(n0 / tr)) + ' ' + T.without);
   }
 
-  // ---------- tab 3: read ----------
+  // ---------- tab 4: read ----------
   function tabRead(p) {
     var c = D.experiment;
     var maxSmd = Math.max.apply(null, c.balance.map(function (b) { return Math.abs(b.smd); }));
@@ -246,7 +287,7 @@
     document.getElementById('r-hill').innerHTML = ht + '</tbody></table>';
   }
 
-  // ---------- tab 4: funnel ----------
+  // ---------- tab 5: funnel ----------
   function tabFunnel(p) {
     var f = D.sce;
     p.innerHTML = '<h4>' + T.funnelT + '</h4><div class="ccm-chart"><canvas id="f-wave"></canvas></div>' +
@@ -282,7 +323,7 @@
     D = data;
     root.innerHTML = '';
     var tabs = el('div', {'class': 'ccm-tabs'}), pane = el('div');
-    var fns = [tabOdds, tabDesign, tabRead, tabFunnel];
+    var fns = [tabOdds, tabHistory, tabDesign, tabRead, tabFunnel];
     T.tabs.forEach(function (t, i) {
       var b = el('button', {type: 'button'}, t);
       b.addEventListener('click', function () { tabs.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); Object.keys(charts).forEach(function (k) { charts[k].destroy(); delete charts[k]; }); fns[i](pane); });

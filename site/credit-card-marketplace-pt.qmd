@@ -38,9 +38,10 @@ responde às três com dados públicos.
   (CC BY-NC-SA 4.0) só permite agregados, que é tudo o que esta página mostra.
 * **Teste de e-mail Hillstrom** (2008): 64 mil clientes receberam um e-mail masculino, um feminino
   ou nenhum.
-* **Pesquisa Terms of Credit Card Plans da CFPB** (julho a dezembro de 2025): 663 planos como os
-  emissores os informaram, dos quais os 307 oferecidos em todo o país a qualquer pessoa entram na
-  calculadora.
+* **Pesquisa Terms of Credit Card Plans da CFPB** (sete semestres, julho de 2022 a dezembro de
+  2025): de 547 a 729 planos por semestre, como os emissores os informaram. A calculadora ordena os
+  333 de julho a dezembro de 2025 oferecidos em todo o país a qualquer pessoa; os seis anteriores
+  dão a história dos termos dos cartões.
 * **Base de reclamações da CFPB** (API, 366.831 reclamações sobre cartão) para a métrica de
   proteção, e **FRED** para a parcela de bancos apertando o crédito de cartão e o juro médio.
 :::
@@ -48,19 +49,19 @@ responde às três com dados públicos.
 ::: {.rh-section}
 ## Experimente
 
-Escolha um perfil e veja a chance de aprovação e 307 planos reais de cartão ordenados por valor esperado;
-dimensione um experimento; leia um teste real de 13,98 milhões de usuários com suas checagens;
-acompanhe o funil desde 2013.
+Escolha um perfil e veja a chance de aprovação e 333 planos reais de cartão ordenados por valor esperado;
+veja como os termos dos cartões mudaram desde 2022; dimensione um experimento; leia um teste real
+de 13,98 milhões de usuários com suas checagens; acompanhe o funil desde 2013.
 
 ```{=html}
-<link rel="stylesheet" href="../../assets/case17/sim.css?v=2">
-<div id="ccm-app" data-src="../../assets/case17/data.json?v=2"></div>
+<link rel="stylesheet" href="../../assets/case17/sim.css?v=3">
+<div id="ccm-app" data-src="../../assets/case17/data.json?v=3"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../../assets/case17/sim.js?v=2"></script>
+<script src="../../assets/case17/sim.js?v=3"></script>
 ```
 
 A chance, o valor dos cartões, o tamanho de amostra e a estatística do mSPRT desta página são
-calculados por uma tradução do Python, conferida contra ele em 494 casos a cada push.
+calculados por uma tradução do Python, conferida contra ele em 512 casos a cada push.
 :::
 
 ::: {.rh-section}
@@ -101,6 +102,14 @@ cartão definido pela faixa de score), com os meses iniciais a 0%. Valor esperad
 menos (1 menos chance) x o custo de uma negativa. Não pedir vale zero, então um cartão só aparece
 se superar isso. Tarifas e juros são onde está o custo do cartão para a maioria dos consumidores
 (Agarwal et al., 2015).
+
+**Sete semestres, o mesmo plano.** Cada semestre da pesquisa desde julho de 2022 passa pelo mesmo
+leitor, pela mesma ordenação e pelos mesmos 3.000 perfis. A pesquisa ouve os 25 maiores emissores e
+ao menos 125 outros, e os outros não precisam ser os mesmos de um semestre para o outro (FAQ da
+pesquisa na CFPB), então o juro mediano de todos os planos mistura mudança de preço com mudança de
+quem responde. A mudança de preço é lida no mesmo plano (mesmo emissor e mesmo nome de produto) de
+um semestre para o seguinte, e as variações medianas são somadas desde julho a dezembro de 2022. O
+juro médio pago pelas contas que pagam juros (FRED) fica ao lado.
 
 **Ler um experimento: checagens primeiro.** Divisão observada contra a planejada (Fabijan et al.,
 2019); um A/A dentro do controle; diferenças padronizadas das 12 variáveis anteriores ao
@@ -158,7 +167,7 @@ O Brier do modelo nesses 3.774 pares é 0,088; o das próprias pessoas, 0,135. E
 declaram uma chance, o quinto mais pessimista em relação ao modelo (53 pontos abaixo dele) deixou de
 pedir por medo da negativa em 11,4% dos casos, contra 0,5% no quinto do meio.
 
-**Recomendação, com planos reais.** A calculadora ordena os 307 planos para pessoa física de 45
+**Recomendação, com planos reais.** A calculadora ordena os 333 planos para pessoa física de 45
 emissores oferecidos em todo o país a qualquer pessoa (sem exigir vínculo ou associação) na pesquisa
 Terms of Credit Card Plans da CFPB para julho a dezembro de 2025, com o juro da faixa de crédito do
 perfil, a anuidade, a taxa promocional nas compras e a oferta de transferência de saldo. O juro
@@ -173,6 +182,24 @@ sempre um de seis. Escolher o menor juro deixa US$ 122 por ano por pessoa na mes
 percentil 90), e o plano com recompensa sem anuidade de menor juro deixa o mesmo, porque aqui é o
 mesmo plano. Quase toda essa perda cai sobre os 63% dos perfis que carregam saldo (US$ 193 cada):
 eles pagam o juro normal onde havia um período promocional a 0%.
+
+**Três anos de termos de cartão.** No mesmo plano, o juro oferecido a quem tem score de 720 ou mais
+subiu 1,75 ponto do segundo semestre de 2022 para o primeiro de 2023 e mais 0,5 até o fim de 2023,
+ficou parado em 2024 e caiu um quarto de ponto em 2025: 2,0 pontos no total, 1,75 para 620 a 719 e
+1,1 para 619 ou menos. O juro médio pago pelas contas que financiam saldo subiu 1,9 ponto no mesmo
+período. O juro mediano de todo o catálogo para 720 ou mais subiu 5,25 pontos (de 20,2% para
+25,5%), mais que o dobro da mudança de preço, porque os planos mudaram: 89 emissores no segundo
+semestre de 2022, entre 37 e 71 desde então. Um marketplace que acompanha a mediana do próprio
+catálogo confundiria uma mistura nova com alta de preço. A recomendação se mantém em todo semestre
+num ponto e não em outro. A parcela de perfis que faz melhor não pedindo é 0,7% todas as vezes, e
+escolher o menor juro sempre perde dinheiro, mas quanto varia de US$ 6 por ano (segundo semestre de
+2022) a US$ 352 (segundo semestre de 2023): depende de o plano de menor juro ter também um período
+longo a 0%. O plano que é o melhor para mais perfis mudou em cinco das seis passagens de um semestre
+para o seguinte, e a parcela de perfis cujo melhor plano continua na pesquisa seguinte vai de 0% a
+100%, em boa parte porque emissores menores entram e saem da amostra (um plano de cooperativa de
+crédito que hoje é o melhor para um quarto dos perfis não estava no primeiro semestre de 2025). A
+pesquisa é um catálogo de pesquisa, não um feed ao vivo: um marketplace precisa dos termos dos
+próprios emissores e tem de reordenar quando eles mudam.
 
 **O experimento: a divisão passa, o balanço não.** 85,0000% dos usuários ficaram no tratamento
 (p = 0,999), e a diferença do A/A no controle é 0,06 ponto (p = 0,04; uma divisão em vinte cai aí
@@ -208,8 +235,9 @@ preveem, e aqui elas preveem pouco.
 A pesquisa traz faixa de score e resultado declarados pela pessoa, não dados de bureau, e não diz
 qual cartão ou emissor foi pedido, então a chance é a de um pedido genérico de cartão, não de um
 cartão específico. Os termos dos cartões são os que os emissores informaram à CFPB para julho a
-dezembro de 2025 e podem ter mudado; planos que exigem vínculo ou associação ficam de fora, e só o
-semestre mais recente é ordenado. A pesquisa não traz taxa de recompensa, então uma taxa suposta vale
+dezembro de 2025 e podem ter mudado; planos que exigem vínculo ou associação ficam de fora; a
+calculadora ordena o semestre mais recente, e os seis anteriores servem à história, onde os planos
+são pareados por emissor e nome de produto, então um plano que mudou de nome conta como novo. A pesquisa não traz taxa de recompensa, então uma taxa suposta vale
 para todos. O valor conta só o primeiro ano, o que favorece períodos promocionais longos a 0%, e não
 pedir vale zero, então o juro de um saldo mantido em outro cartão não entra na conta. A checagem de equidade compara a calibração pelos grupos que os dados têm (faixa de score,
 fragilidade financeira, casa própria), no espírito de Fuster et al. (2022); renda, idade e atributos
@@ -249,14 +277,14 @@ python -m ccm.report                  # a leitura do experimento
 node tests/check_js.js                # os cálculos da página = Python
 ```
 
-A suíte tem **20 testes** (o de PySpark roda no CI, com Java), e o CI também roda as 46 checagens
+A suíte tem **48 testes** (o de PySpark roda no CI, com Java), e o CI também roda as 512 checagens
 do JavaScript contra o Python a cada push.
 :::
 
 ::: {.rh-section}
 ## Referências
 
-Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, July 1 to December 31, 2025. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025, and CFPB, TCCP Survey FAQs. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
 
 - Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)

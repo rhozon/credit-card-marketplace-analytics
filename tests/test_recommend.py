@@ -66,3 +66,11 @@ def test_regret_is_never_negative():
                 {"band": "680-719", "spend": 2000, "revolving": 1500, "p": 0.7}]
     r = recommend.regret_study(profiles, cs)
     assert all(r[k]["mean_regret"] >= 0 for k in recommend.RULES)
+
+
+def test_regret_study_can_return_each_profile_best_plan():
+    cs = [card(id="lo", rewards=["cashback"], apr=dict(FLAT, good=0.15)), card(id="hi", annual_fee=500.0)]
+    profiles = [{"band": "680-719", "spend": 1000, "revolving": 0, "p": 0.9}, {"band": "680-719", "spend": 0, "revolving": 0, "p": 0.1}]
+    r = recommend.regret_study(profiles, cs, keep_best=True)
+    assert r["best"] == ["lo", None]
+    assert "best" not in recommend.regret_study(profiles, cs)

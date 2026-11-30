@@ -2,6 +2,7 @@
 
 python -m ccm.cli sce          funnel, metrics SQL, segments, approval model, selection, beliefs
 python -m ccm.cli recommend    expected-value ranking and the regret study
+python -m ccm.cli history      the seven semesters of card terms, July 2022 to December 2025
 python -m ccm.cli experiment   Criteo and Hillstrom readings
 python -m ccm.cli all
 """
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import approval, experiment as E, metrics_sql, recommend, sce, tccp
+from . import approval, experiment as E, history, metrics_sql, recommend, sce, tccp
 from .sce import DATA
 
 warnings.filterwarnings("ignore")
@@ -110,15 +111,20 @@ def log_mlflow(m: dict) -> None:
                          "iso_y": m["app_model"]["iso_y"]}, "app_model.json")
 
 
+def _profiles() -> list[dict]:
+    """The 3,000 survey profiles of the regret study, with spend and carried balance drawn once (seed 0)."""
+    pr = pd.read_parquet(OUT / "profiles.parquet")
+    rng = np.random.default_rng(0)
+    return [{"band": b, "revolving": float(min(bal, 20_000)) * rng.uniform(0.3, 1.0) if bal > 0 else 0.0,
+             "spend": float(rng.choice([500, 1000, 2000, 4000])), "p": float(p)}
+            for b, bal, p in zip(pr.score_band, pr.card_balance.fillna(0), pr.p)]
+
+
 def run_recommend() -> dict:
     t = time.time()
-    pr = pd.read_parquet(OUT / "profiles.parquet")
     cat = tccp.to_cards(tccp.load(DATA / tccp.FILE))
     cards = cat["cards"]
-    rng = np.random.default_rng(0)
-    profiles = [{"band": b, "revolving": float(min(bal, 20_000)) * rng.uniform(0.3, 1.0) if bal > 0 else 0.0,
-                 "spend": float(rng.choice([500, 1000, 2000, 4000])), "p": float(p)}
-                for b, bal, p in zip(pr.score_band, pr.card_balance.fillna(0), pr.p)]
+    profiles = _profiles()
     res = {"cards": cards,
            "catalog": {"source": tccp.FILE, "period": tccp.PERIOD, "n_plans": cat["n_plans"], "excluded": cat["excluded"]}
                       | tccp.summary(cards),
@@ -132,6 +138,39 @@ def run_recommend() -> dict:
     res["examples"] = ex
     res["seconds"] = time.time() - t
     dump("recommend", res)
+    return res
+
+
+def run_history() -> dict:
+    """Every semester of the survey through the same loader, ranking and profiles (ccm/history.py)."""
+    t = time.time()
+    profiles = _profiles()
+    fred = {s: pd.read_csv(DATA / f"fred_{s}.csv", index_col=0, parse_dates=True).iloc[:, 0]
+            for s in ("TERMCBCCALLNS", "TERMCBCCINTNS")}
+    sem, cats, bests = [], [], []
+    for label, start, end, f in history.SEMESTERS:
+        cat = tccp.to_cards(tccp.load(DATA / f))
+        cards = cat["cards"]
+        rs = recommend.regret_study(profiles, cards, 25, keep_best=True)
+        by_id = {c["id"]: c for c in cards}
+        sem.append({"label": label, "start": start, "end": end, "file": f, "n_plans": cat["n_plans"], "excluded": cat["excluded"]}
+                   | tccp.summary(cards)
+                   | {"regret": {k: rs[k] for k in recommend.RULES}, "share_not_apply": rs["share_not_apply"], "n_profiles": rs["n_profiles"],
+                      "n_distinct_best_cards": rs["n_distinct_best_cards"],
+                      "top_best": [{"issuer": by_id[i]["issuer"], "name": by_id[i]["name"], "n": n} for i, n in rs["top_best"][:3]],
+                      "fred": {s: history.value_at(v, end) for s, v in fred.items()}})
+        cats.append(cards)
+        bests.append(rs["best"])
+    for i in range(len(cats) - 1):
+        sem[i]["best_still_offered_next"] = history.still_offered(bests[i], cats[i], cats[i + 1])
+    matched = {}
+    for tier in ("poor", "good", "great"):
+        steps = [None] + [history.matched_change(cats[i - 1], cats[i], tier) for i in range(1, len(cats))]
+        matched[tier] = {"steps": steps,
+                         "cum_median": history.chain([None] + [s["median"] for s in steps[1:]]),
+                         "cum_mean": history.chain([None] + [s["mean"] for s in steps[1:]])}
+    res = {"semesters": sem, "matched": matched, "seconds": time.time() - t}
+    dump("history", res)
     return res
 
 
@@ -213,6 +252,8 @@ def main(argv=None):
         run_sce()
     if cmd in ("recommend", "all"):
         run_recommend()
+    if cmd in ("history", "all"):
+        run_history()
     if cmd in ("experiment", "all"):
         run_experiment()
 

@@ -24,17 +24,37 @@ import pandas as pd
 
 TIERS = ("none", "poor", "good", "great")
 TIER_COL = {"none": "no score", "poor": "poor", "good": "good", "great": "great"}
-TIER_LABEL = {"No credit score": "none", "Credit score 619 or less": "poor",
-              "Credit scores from 620 to 719": "good", "Credit score of 720 or greater": "great"}
+# the label of a tier changed in 2023 ("Poor or fair credit (credit score 619 or less)" became
+# "Credit score 619 or less"), so a tier is recognised by the words both versions share
+TIER_KEY = (("no credit score", "none"), ("619 or less", "poor"), ("620 to 719", "good"), ("720 or greater", "great"))
 REWARD_LABEL = {"Cashback rewards": "cashback", "Travel-related rewards": "travel", "Other rewards": "other"}
 FILE = "cfpb_tccp-data_2025-12-31.xlsx"
 PERIOD = "2025-07-01 to 2025-12-31"
+
+# July to December 2022 used other names: the purchase, intro, transfer and cash advance blocks
+# repeat the same headers, which pandas suffixes .1, .2 and .3
+_OLD_FIELD = {"Poor or Fair Credit": "poor", "Good Credit": "good", "Great Credit": "great",
+              "Minimum APR": "min", "Median APR": "median", "Maximum APR": "max"}
+_OLD_BLOCK = {"": "Purchase APR", ".1": "Intro APR", ".2": "Transfer APR", ".3": "Advance APR"}
+
+
+def normalize(df: pd.DataFrame) -> pd.DataFrame:
+    """Rename the 2022 layout to the current one; any other layout is returned as is."""
+    if "Median APR" not in df.columns:
+        return df
+    ren = {f"{old}{suf}": f"{block} {new}" for old, new in _OLD_FIELD.items() for suf, block in _OLD_BLOCK.items()}
+    return df.rename(columns={c: ren[c] for c in df.columns if c in ren})
 
 
 def load(path: str | Path) -> pd.DataFrame:
     """The survey sheet: nine lines of title and period, the header on line ten."""
     df = pd.read_excel(path, header=9)
-    return df.loc[:, [c for c in df.columns if not str(c).startswith("Unnamed")]]
+    return normalize(df.loc[:, [c for c in df.columns if not str(c).startswith("Unnamed")]])
+
+
+def _tier(label: str) -> str | None:
+    s = label.strip().lower()
+    return next((t for key, t in TIER_KEY if key in s), None)
 
 
 def _num(x) -> float | None:
@@ -61,9 +81,12 @@ def _months(x) -> int:
 
 
 def tier_aprs(r) -> dict:
-    targeted = {TIER_LABEL[t.strip()] for t in str(r.get("Targeted Credit Tiers", "")).split(";") if t.strip() in TIER_LABEL}
+    targeted = {_tier(t) for t in str(r.get("Targeted Credit Tiers", "")).split(";")} - {None}
     median, vmax = _rate(r.get("Purchase APR median")), _rate(r.get("Purchase APR max"))
-    vary = _yes(r.get("Purchase APR Vary by Credit Tier"))
+    raw = {t: _num(r.get(f"Purchase APR {TIER_COL[t]}")) for t in TIERS}
+    # in 2022 the "vary" field is often blank or "No" while the tier APRs differ: without a median,
+    # the tier APRs are the information there is
+    vary = _yes(r.get("Purchase APR Vary by Credit Tier")) or (median is None and any(v is not None for v in raw.values()))
     out = {}
     for t in TIERS:
         if t not in targeted:
@@ -71,8 +94,7 @@ def tier_aprs(r) -> dict:
         elif not vary:
             out[t] = median
         else:
-            raw = _num(r.get(f"Purchase APR {TIER_COL[t]}"))
-            out[t] = (vmax if vmax is not None else median) if raw is None else _rate(raw)
+            out[t] = (vmax if vmax is not None else median) if raw[t] is None else _rate(raw[t])
     return out
 
 
@@ -89,7 +111,9 @@ def to_cards(df: pd.DataFrame) -> dict:
         if any(w in name.lower() for w in ("business", "commercial", "corporate")):
             excluded["business"] += 1
             continue
-        if _rate(r.get("Purchase APR median")) is None:
+        # until June 2024 the median is blank when the APR varies by tier, so any purchase APR counts
+        if str(r.get("Purchase APR Offered?", "")).strip().lower() == "no" or all(
+                _rate(r.get(f"Purchase APR {k}")) is None for k in ("median", "max", *TIER_COL.values())):
             excluded["no_purchase_apr"] += 1
             continue
         apr = tier_aprs(r)

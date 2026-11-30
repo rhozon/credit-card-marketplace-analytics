@@ -37,8 +37,9 @@ know whether each change to the product worked. This case answers the three with
   85% exposed, with visits and conversions and 12 pre-treatment features. Its licence
   (CC BY-NC-SA 4.0) allows aggregates only, which is all this page shows.
 * **Hillstrom e-mail test** (2008): 64,000 customers sent a men's e-mail, a women's e-mail or none.
-* **CFPB Terms of Credit Card Plans survey** (July to December 2025): 663 plans as their issuers
-  reported them, of which the 307 offered nationally to anyone are ranked by the calculator.
+* **CFPB Terms of Credit Card Plans survey** (seven semesters, July 2022 to December 2025): 547
+  to 729 plans a semester as their issuers reported them. The calculator ranks the 333 of July to
+  December 2025 offered nationally to anyone; the earlier six give the history of card terms.
 * **CFPB complaint database** (API, 366,831 credit card complaints) for the guardrail metric, and
   **FRED** for the share of banks tightening card standards and the average card interest rate.
 :::
@@ -46,18 +47,19 @@ know whether each change to the product worked. This case answers the three with
 ::: {.rh-section}
 ## Try it
 
-Pick a profile and see the approval odds and 307 real card plans ranked by expected value; size an
-experiment; read a real 13.98 million-user test with its checks; follow the funnel since 2013.
+Pick a profile and see the approval odds and 333 real card plans ranked by expected value; see how
+card terms moved since 2022; size an experiment; read a real 13.98 million-user test with its
+checks; follow the funnel since 2013.
 
 ```{=html}
-<link rel="stylesheet" href="../assets/case17/sim.css?v=2">
-<div id="ccm-app" data-src="../assets/case17/data.json?v=2"></div>
+<link rel="stylesheet" href="../assets/case17/sim.css?v=3">
+<div id="ccm-app" data-src="../assets/case17/data.json?v=3"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../assets/case17/sim.js?v=2"></script>
+<script src="../assets/case17/sim.js?v=3"></script>
 ```
 
 The odds, card values, sample sizes and mSPRT statistic on this page are computed by a port of the
-Python, checked against it in 494 cases on every push.
+Python, checked against it in 512 cases on every push.
 :::
 
 ::: {.rh-section}
@@ -97,6 +99,14 @@ annual fee, minus interest on the balance carried (at a point of the card's APR 
 score band), with intro months at 0%. Expected value = odds x value - (1 - odds) x the cost of a
 denial. Not applying is worth zero, so a card is shown only if it beats that. Fees and interest are where
 card costs sit for most consumers (Agarwal et al., 2015).
+
+**Seven semesters, the same plan.** Every semester of the survey since July 2022 goes through the
+same reader, the same ranking and the same 3,000 profiles. The survey covers the 25 largest issuers
+and at least 125 others, and the others need not be the same from one semester to the next (CFPB
+survey FAQ), so the median APR of all plans mixes price changes with changes in who reports. Price
+changes are read on the same plan (same issuer and product name) from one semester to the next,
+and the median changes are added up from July to December 2022. The average rate paid by accounts
+assessed interest (FRED) is set beside them.
 
 **Reading an experiment: checks first.** Sample ratio against the planned split (Fabijan et al.,
 2019); an A/A split of the control group; standardised differences of the 12 pre-treatment
@@ -155,7 +165,7 @@ said 65%. The model's Brier score on these 3,774 pairs is 0.088, the people's ow
 everyone who states a chance, the fifth most pessimistic against the model (53 points below it)
 did not apply for fear of a denial 11.4% of the time, against 0.5% in the middle fifth.
 
-**Recommendation, on real plans.** The calculator ranks the 307 consumer plans from 45 issuers
+**Recommendation, on real plans.** The calculator ranks the 333 consumer plans from 45 issuers
 that are offered nationally to anyone (no membership or affiliation needed) in the CFPB's Terms of
 Credit Card Plans survey for July to December 2025, with the APR of the profile's credit tier, the
 annual fee, the introductory purchase rate and the balance transfer offer. The median APR is 25.5%
@@ -170,6 +180,23 @@ Picking the lowest APR leaves US$ 122 a year per person on the table (US$ 393 at
 percentile), and the no-fee rewards plan with the lowest APR leaves the same, because here it is the
 same plan. Almost all of that loss falls on the 63% of profiles who carry a balance (US$ 193 each):
 they pay the regular rate where a 0% introductory period was on offer.
+
+**Three years of card terms.** For the same plan, the APR offered to scores of 720 or more rose
+1.75 points from the second half of 2022 to the first half of 2023 and 0.5 more by the end of 2023,
+did not move in 2024, and fell a quarter point in 2025: 2.0 points in all, 1.75 for 620 to 719 and
+1.1 for 619 or less. The average rate paid by accounts carrying a balance rose 1.9 points over the
+same period. The median APR of the whole catalogue for 720 or more rose 5.25 points (20.2% to
+25.5%), more than twice the price change, because the plans changed: 89 issuers in the second half
+of 2022, between 37 and 71 since. A marketplace that tracks the median of its catalogue would
+mistake a new mix for a price rise. The recommendation holds in every semester in one respect and
+not in another. The share of profiles better off not applying is 0.7% each time, and picking the
+lowest APR always loses money, but how much swings from US$ 6 a year (second half of 2022) to
+US$ 352 (second half of 2023): it depends on whether the plan with the lowest APR also has a long
+0% period. The plan that is best for the most profiles changed in five of the six moves from one
+semester to the next, and the share of profiles whose best plan is still in the next survey ranges
+from 0% to 100%, largely because smaller issuers come and go from the sample (a credit union plan
+that is best for a quarter of the profiles now was missing in the first half of 2025). The survey is a research catalogue, not a live
+feed: a marketplace needs the issuers' own terms and has to re-rank when they change.
 
 **The experiment: the sample ratio passes, the balance does not.** 85.0000% of users were in
 treatment (p = 0.999), and the A/A difference in control is 0.06 points (p = 0.04, one split in
@@ -205,8 +232,9 @@ winsorising at the 99th percentile changes nothing. CUPED is worth what the cova
 The survey reports self-assessed score bands and outcomes, not bureau data, and it does not say
 which card or issuer was requested, so the odds are those of a generic card application, not of a
 given card. The card terms are what issuers reported to the CFPB for July to December 2025 and
-may have changed since; plans that need a membership or affiliation are left out, and the latest
-semester is the only one ranked. The survey has no reward rates, so one assumed rate stands in for
+may have changed since; plans that need a membership or affiliation are left out; the calculator
+ranks the latest semester, and the earlier six serve the history, where plans are matched by issuer
+and product name, so a renamed plan counts as a new one. The survey has no reward rates, so one assumed rate stands in for
 all of them. Value counts the first year only, which favours long 0% introductory periods, and not
 applying is worth zero, so interest on a balance kept on another card is not counted. The fairness check compares calibration by the
 groups the data has (score band, financial fragility, home ownership), in the spirit of Fuster et
@@ -246,14 +274,14 @@ python -m ccm.report                  # the experiment readout
 node tests/check_js.js                # the page's calculations = Python
 ```
 
-The suite has **20 tests** (the PySpark one runs in CI, with Java), and CI also runs the 46 checks
+The suite has **48 tests** (the PySpark one runs in CI, with Java), and CI also runs the 512 checks
 of the JavaScript against the Python on every push.
 :::
 
 ::: {.rh-section}
 ## References
 
-Data: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), used under its terms; FRBNY disclaims responsibility for this analysis and interpretation. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, July 1 to December 31, 2025. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+Data: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), used under its terms; FRBNY disclaims responsibility for this analysis and interpretation. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025, and CFPB, TCCP Survey FAQs. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
 
 - Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)

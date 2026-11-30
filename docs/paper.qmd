@@ -23,7 +23,9 @@ October 2025) records card applications in the past 12 months, their outcome, di
 (not applying for fear of a denial), a self-reported score band, balances, late payments and the
 stated chance of approval. It has no income, age or education. The Criteo Uplift v2.1 experiment
 (13,979,592 users, 85% exposed to advertising) and the Hillstrom e-mail test (64,000 customers, three
-arms) are the experiments. FRED and the CFPB complaint API give context and a guardrail.
+arms) are the experiments. The CFPB Terms of Credit Card Plans survey (seven semesters, July 2022
+to December 2025, 547 to 729 plans each) gives the card terms. FRED and the CFPB complaint API give
+context and a guardrail.
 
 ## Methods
 
@@ -68,17 +70,25 @@ to 20% (10 looks) and 40% (100 looks); the mixture SPRT stays at or below 1.7%. 
 X-learner gain 67 visits per 1,000 treated against 13 at random. In Hillstrom all six arm-metric
 effects survive Holm and covariate adjustment cuts variance by about 3%.
 
-The recommendation ranks the 307 plans offered nationally to anyone in the CFPB Terms of Credit Card
+The recommendation ranks the 333 plans offered nationally to anyone in the CFPB Terms of Credit Card
 Plans survey for July to December 2025 (45 issuers), with the APR of each profile's credit tier and
 an assumed 1% reward rate, since the survey gives reward kinds but not rates. On 3,000 survey
 profiles, 0.7% are better off not applying; picking the lowest APR leaves US$ 122 a year on the
 table (US$ 193 for the 63% who carry a balance), because it ignores 0% introductory periods.
 
+Across the seven semesters, the APR of the same plan (same issuer and name, chained semester to
+semester) rose 2.0 points for scores of 720 or more, 1.75 for 620 to 719 and 1.1 for 619 or less,
+against 1.9 points for the average rate paid by accounts assessed interest (FRED). The median APR of
+the whole catalogue for 720 or more rose 5.25 points, because the reporting issuers changed (89 in
+the second half of 2022, 37 to 71 since). The share of profiles better off not applying is 0.7% in
+every semester; the cost of picking the lowest APR ranges from US$ 6 to US$ 352 a year.
+
 ## Limits
 
 Score bands and outcomes are self-reported; the card requested is unknown, so odds are generic.
-Card terms are those issuers reported for one semester, reward rates are assumed and value covers
-the first year only. Selection rests on one exclusion variable. The Criteo effect size is uncertain
+Card terms are those issuers reported to the survey, whose smaller issuers change between
+semesters; plans are matched across semesters by issuer and name. Reward rates are assumed and
+value covers the first year only. Selection rests on one exclusion variable. The Criteo effect size is uncertain
 until the assignment log is checked.
 
 ## References

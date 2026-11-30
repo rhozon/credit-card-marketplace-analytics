@@ -75,3 +75,56 @@ def test_fees_intro_transfer_and_rewards():
 def test_no_intro_or_transfer_gives_zero_months():
     c = cards(row())[0]
     assert c["intro_months"] == 0 and c["bt_months"] == 0 and c["annual_fee"] == 0 and c["rewards"] == []
+
+
+def test_tiered_plan_without_a_median_is_kept():
+    # before July 2024 issuers left the median blank when the APR varies by tier
+    c = cards(row(**{"Purchase APR Vary by Credit Tier": "Yes", "Purchase APR median": np.nan,
+                     "Purchase APR good": 0.25, "Purchase APR great": 0.2}))
+    assert len(c) == 1 and c[0]["apr"] == {"none": 0.29, "poor": 0.29, "good": 0.25, "great": 0.2}
+
+
+def test_median_coded_9_99_does_not_hide_the_tier_aprs():
+    c = cards(row(**{"Purchase APR Vary by Credit Tier": "Yes", "Purchase APR median": 9.99, "Purchase APR max": 0.32,
+                     "Targeted Credit Tiers": "Credit scores from 620 to 719; Credit score of 720 or greater",
+                     "Purchase APR good": 0.32, "Purchase APR great": 0.22}))
+    assert len(c) == 1 and c[0]["apr"] == {"none": None, "poor": None, "good": 0.32, "great": 0.22}
+
+
+def test_tier_aprs_are_used_when_the_median_is_missing_even_if_vary_is_blank():
+    # July to December 2022: "vary by credit tier" is often blank or "No" while the tier APRs differ
+    for vary in (np.nan, "No"):
+        c = cards(row(**{"Purchase APR Vary by Credit Tier": vary, "Purchase APR median": np.nan, "Purchase APR max": 0.19,
+                         "Purchase APR poor": 0.19, "Purchase APR good": 0.17, "Purchase APR great": 0.15}))
+        assert len(c) == 1 and c[0]["apr"] == {"none": 0.19, "poor": 0.19, "good": 0.17, "great": 0.15}
+
+
+def test_plan_with_no_apr_at_all_is_dropped():
+    out = tccp.to_cards(pd.DataFrame([row(**{"Purchase APR median": np.nan, "Purchase APR max": np.nan})]))
+    assert out["cards"] == [] and out["excluded"] == {"no_purchase_apr": 1}
+
+
+def test_the_2022_layout_is_read_like_the_current_one():
+    old = {
+        "Institution Name": "Bank A", "Product Name": "Card", "Availability of Credit Card Plan": "National",
+        "Requirements for Opening": "No", "Secured Card": "No",
+        "Targeted Credit Tiers": "Poor or fair credit (credit score 619 or less); Good credit (credit scores from 620 to 719); "
+                                 "Great Credit (credit score of 720 or greater)",
+        "Purchase APR Offered?": "Yes", "Purchase APR Vary by Credit Tier": "Yes",
+        "Poor or Fair Credit": 0.3, "Good Credit": 0.25, "Great Credit": 0.2,
+        "Minimum APR": 0.2, "Median APR": np.nan, "Maximum APR": 0.3,
+        "Introductory APR Offered?": "Yes", "Poor or Fair Credit.1": np.nan, "Good Credit.1": np.nan, "Great Credit.1": np.nan,
+        "Minimum APR.1": 0.0, "Median APR.1": 0.0, "Maximum APR.1": 0.0, "Median Length of Introductory APR": 15.0,
+        "Balance Transfer Offered?": "No", "Poor or Fair Credit.2": np.nan, "Good Credit.2": np.nan, "Great Credit.2": np.nan,
+        "Minimum APR.2": np.nan, "Median APR.2": np.nan, "Maximum APR.2": np.nan,
+        "Annual Fee": 0.0, "Rewards": "Cashback rewards",
+    }
+    c = tccp.to_cards(tccp.normalize(pd.DataFrame([old])))["cards"]
+    assert len(c) == 1
+    assert c[0]["apr"] == {"none": None, "poor": 0.3, "good": 0.25, "great": 0.2}
+    assert c[0]["intro_apr"] == 0.0 and c[0]["intro_months"] == 15 and c[0]["rewards"] == ["cashback"]
+
+
+def test_normalize_leaves_the_current_layout_alone():
+    df = pd.DataFrame([row()])
+    assert list(tccp.normalize(df).columns) == list(df.columns)

@@ -1,0 +1,813 @@
+{
+ "semesters": [
+  {
+   "label": "2022-H2",
+   "start": "2022-07-01",
+   "end": "2022-12-31",
+   "file": "cfpb_tccp-data_2022-07-01_2022_12-31.xlsx",
+   "n_plans": 648,
+   "excluded": {
+    "opening_requirement": 82,
+    "not_national": 255,
+    "no_purchase_apr": 6
+   },
+   "n_cards": 305,
+   "n_issuers": 89,
+   "share_top25": 0.0,
+   "share_fee": 0.042623,
+   "share_rewards": 0.731148,
+   "share_intro": 0.327869,
+   "share_bt": 0.314754,
+   "share_secured": 0.052459,
+   "tiers": {
+    "none": {
+     "n": 0,
+     "apr_median": null,
+     "apr_p10": null,
+     "apr_p90": null
+    },
+    "poor": {
+     "n": 121,
+     "apr_median": 0.2287,
+     "apr_p10": 0.165,
+     "apr_p90": 0.2949
+    },
+    "good": {
+     "n": 245,
+     "apr_median": 0.2399,
+     "apr_p10": 0.14104,
+     "apr_p90": 0.2924
+    },
+    "great": {
+     "n": 279,
+     "apr_median": 0.2024,
+     "apr_p10": 0.11746,
+     "apr_p90": 0.2799
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 6.085902,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.031
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 6.085902,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.031
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 3,
+   "top_best": [
+    {
+     "issuer": "JPMORGAN CHASE BANK, NATIONAL ASSOCIATION",
+     "name": "Freedom Student",
+     "n": 2739
+    },
+    {
+     "issuer": "KEESLER FEDERAL CREDIT UNION",
+     "name": "VISA Platinum",
+     "n": 146
+    },
+    {
+     "issuer": "SOUTHEAST FINANCIAL CREDIT UNION",
+     "name": "Visa Platinum Credit Card",
+     "n": 94
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 19.07,
+    "TERMCBCCINTNS": 20.4
+   },
+   "best_still_offered_next": 0.919436
+  },
+  {
+   "label": "2023-H1",
+   "start": "2023-01-01",
+   "end": "2023-06-30",
+   "file": "cfpb_tccp-data_2023-01-01_2023-06-30.xlsx",
+   "n_plans": 648,
+   "excluded": {
+    "not_national": 211,
+    "opening_requirement": 79,
+    "no_purchase_apr": 13
+   },
+   "n_cards": 345,
+   "n_issuers": 67,
+   "share_top25": 0.0,
+   "share_fee": 0.22029,
+   "share_rewards": 0.75942,
+   "share_intro": 0.173913,
+   "share_bt": 0.255072,
+   "share_secured": 0.04058,
+   "tiers": {
+    "none": {
+     "n": 19,
+     "apr_median": 0.2949,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.3224
+    },
+    "poor": {
+     "n": 120,
+     "apr_median": 0.2899,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.3124
+    },
+    "good": {
+     "n": 267,
+     "apr_median": 0.2899,
+     "apr_p10": 0.17996,
+     "apr_p90": 0.30786
+    },
+    "great": {
+     "n": 313,
+     "apr_median": 0.2349,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.2999
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 27.871942,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.087
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 2.235439,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.02
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 3,
+   "top_best": [
+    {
+     "issuer": "BAXTER CREDIT UNION",
+     "name": "Travel Rewards Visa Signature",
+     "n": 2739
+    },
+    {
+     "issuer": "FIRST NATIONAL BANK OF OMAHA",
+     "name": "Mary Kay\u00ae Rewards Visa\u00ae Card",
+     "n": 146
+    },
+    {
+     "issuer": "PURDUE FEDERAL CREDIT UNION",
+     "name": "Traditional Rewards Visa",
+     "n": 94
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 20.84,
+    "TERMCBCCINTNS": 22.16
+   },
+   "best_still_offered_next": 0.080564
+  },
+  {
+   "label": "2023-H2",
+   "start": "2023-07-01",
+   "end": "2023-12-31",
+   "file": "cfpb_tccp-data_2023-07-01_2023_12-31.xlsx",
+   "n_plans": 729,
+   "excluded": {
+    "not_national": 243,
+    "opening_requirement": 111,
+    "no_purchase_apr": 4
+   },
+   "n_cards": 371,
+   "n_issuers": 67,
+   "share_top25": 0.84097,
+   "share_fee": 0.256065,
+   "share_rewards": 0.727763,
+   "share_intro": 0.177898,
+   "share_bt": 0.269542,
+   "share_secured": 0.043127,
+   "tiers": {
+    "none": {
+     "n": 18,
+     "apr_median": 0.29115,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.30315
+    },
+    "poor": {
+     "n": 144,
+     "apr_median": 0.2974,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.31415
+    },
+    "good": {
+     "n": 318,
+     "apr_median": 0.2899,
+     "apr_p10": 0.1878,
+     "apr_p90": 0.3174
+    },
+    "great": {
+     "n": 332,
+     "apr_median": 0.2449,
+     "apr_p10": 0.18,
+     "apr_p90": 0.3024
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 351.530575,
+     "p90_regret": 838.507083,
+     "share_negative_ev": 0.800667
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 215.85681,
+     "p90_regret": 712.870222,
+     "share_negative_ev": 0.349333
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 3,
+   "top_best": [
+    {
+     "issuer": "FIRST TECHNOLOGY FEDERAL CREDIT UNION",
+     "name": "Choice Rewards World MasterCard",
+     "n": 1206
+    },
+    {
+     "issuer": "POLICE CREDIT UNION OF CT",
+     "name": "Visa Classic",
+     "n": 1078
+    },
+    {
+     "issuer": "KITSAP CREDIT UNION",
+     "name": "Kitsap Visa Credit Card",
+     "n": 695
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 21.47,
+    "TERMCBCCINTNS": 22.75
+   },
+   "best_still_offered_next": 0.404834
+  },
+  {
+   "label": "2024-H1",
+   "start": "2024-01-01",
+   "end": "2024-06-30",
+   "file": "cfpb_tccp-data_2024-06-30.xlsx",
+   "n_plans": 628,
+   "excluded": {
+    "opening_requirement": 136,
+    "not_national": 105,
+    "no_purchase_apr": 7,
+    "business": 3
+   },
+   "n_cards": 377,
+   "n_issuers": 71,
+   "share_top25": 0.811671,
+   "share_fee": 0.249337,
+   "share_rewards": 0.753316,
+   "share_intro": 0.206897,
+   "share_bt": 0.312997,
+   "share_secured": 0.06366,
+   "tiers": {
+    "none": {
+     "n": 25,
+     "apr_median": 0.2699,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.2999
+    },
+    "poor": {
+     "n": 150,
+     "apr_median": 0.2974,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.3424
+    },
+    "good": {
+     "n": 319,
+     "apr_median": 0.2924,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.3424
+    },
+    "great": {
+     "n": 339,
+     "apr_median": 0.2524,
+     "apr_p10": 0.17192,
+     "apr_p90": 0.3312
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 275.346962,
+     "p90_regret": 807.455316,
+     "share_negative_ev": 0.543333
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 185.298035,
+     "p90_regret": 580.957298,
+     "share_negative_ev": 0.329333
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 5,
+   "top_best": [
+    {
+     "issuer": "First Technology Federal Credit Union",
+     "name": "Choice Rewards World MasterCard",
+     "n": 1755
+    },
+    {
+     "issuer": "S.C. State Federal Credit Union",
+     "name": "SCU Standard Visa Card",
+     "n": 742
+    },
+    {
+     "issuer": "Winthrop Area Federal Credit Union",
+     "name": "Visa Credit Card Platinum",
+     "n": 242
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 21.51,
+    "TERMCBCCINTNS": 22.78
+   },
+   "best_still_offered_next": 0.968446
+  },
+  {
+   "label": "2024-H2",
+   "start": "2024-07-01",
+   "end": "2024-12-31",
+   "file": "cfpb_tccp-data_2024-12-31_uYJ9Krf.xlsx",
+   "n_plans": 566,
+   "excluded": {
+    "opening_requirement": 133,
+    "no_purchase_apr": 4,
+    "not_national": 73
+   },
+   "n_cards": 356,
+   "n_issuers": 65,
+   "share_top25": 0.859551,
+   "share_fee": 0.258427,
+   "share_rewards": 0.825843,
+   "share_intro": 0.176966,
+   "share_bt": 0.314607,
+   "share_secured": 0.05618,
+   "tiers": {
+    "none": {
+     "n": 23,
+     "apr_median": 0.2599,
+     "apr_p10": 0.17406,
+     "apr_p90": 0.2999
+    },
+    "poor": {
+     "n": 120,
+     "apr_median": 0.2999,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.3349
+    },
+    "good": {
+     "n": 308,
+     "apr_median": 0.2924,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.33815
+    },
+    "great": {
+     "n": 318,
+     "apr_median": 0.2574,
+     "apr_p10": 0.17596,
+     "apr_p90": 0.3349
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 82.39124,
+     "p90_regret": 259.000949,
+     "share_negative_ev": 0.236
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 64.641944,
+     "p90_regret": 213.361558,
+     "share_negative_ev": 0.175
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 2,
+   "top_best": [
+    {
+     "issuer": "Kitsap Credit Union",
+     "name": "Kitsap Visa Credit Card",
+     "n": 1901
+    },
+    {
+     "issuer": "Sandia Area Federal Credit Union",
+     "name": "Consumer Credit Card",
+     "n": 1078
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 21.47,
+    "TERMCBCCINTNS": 22.8
+   },
+   "best_still_offered_next": 0.0
+  },
+  {
+   "label": "2025-H1",
+   "start": "2025-01-01",
+   "end": "2025-06-30",
+   "file": "cfpb_tccp-data_2025-06-30.xlsx",
+   "n_plans": 547,
+   "excluded": {
+    "opening_requirement": 124,
+    "not_national": 88,
+    "no_purchase_apr": 4
+   },
+   "n_cards": 331,
+   "n_issuers": 37,
+   "share_top25": 0.936556,
+   "share_fee": 0.253776,
+   "share_rewards": 0.827795,
+   "share_intro": 0.169184,
+   "share_bt": 0.311178,
+   "share_secured": 0.048338,
+   "tiers": {
+    "none": {
+     "n": 23,
+     "apr_median": 0.2899,
+     "apr_p10": 0.18,
+     "apr_p90": 0.2994
+    },
+    "poor": {
+     "n": 109,
+     "apr_median": 0.2974,
+     "apr_p10": 0.23932,
+     "apr_p90": 0.3349
+    },
+    "good": {
+     "n": 287,
+     "apr_median": 0.2924,
+     "apr_p10": 0.2424,
+     "apr_p90": 0.3399
+    },
+    "great": {
+     "n": 296,
+     "apr_median": 0.2574,
+     "apr_p10": 0.1924,
+     "apr_p90": 0.3324
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 235.514742,
+     "p90_regret": 777.806349,
+     "share_negative_ev": 0.357
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 235.514742,
+     "p90_regret": 777.806349,
+     "share_negative_ev": 0.357
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 4,
+   "top_best": [
+    {
+     "issuer": "Bank Of America, National Association",
+     "name": "Bank of America Unlimited Cash Rewards",
+     "n": 1206
+    },
+    {
+     "issuer": "Joplin Metro Credit Union",
+     "name": "JOPLIN METRO CREDIT UNION PLATINUM VISA",
+     "n": 1078
+    },
+    {
+     "issuer": "Wells Fargo Bank, National Association",
+     "name": "Wells Fargo Attune World Elite Mastercard",
+     "n": 549
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 21.16,
+    "TERMCBCCINTNS": 22.25
+   },
+   "best_still_offered_next": 1.0
+  },
+  {
+   "label": "2025-H2",
+   "start": "2025-07-01",
+   "end": "2025-12-31",
+   "file": "cfpb_tccp-data_2025-12-31.xlsx",
+   "n_plans": 663,
+   "excluded": {
+    "opening_requirement": 177,
+    "not_national": 151,
+    "no_purchase_apr": 2
+   },
+   "n_cards": 333,
+   "n_issuers": 45,
+   "share_top25": 0.906907,
+   "share_fee": 0.267267,
+   "share_rewards": 0.816817,
+   "share_intro": 0.171171,
+   "share_bt": 0.306306,
+   "share_secured": 0.048048,
+   "tiers": {
+    "none": {
+     "n": 25,
+     "apr_median": 0.2724,
+     "apr_p10": 0.1644,
+     "apr_p90": 0.2974
+    },
+    "poor": {
+     "n": 104,
+     "apr_median": 0.2974,
+     "apr_p10": 0.18,
+     "apr_p90": 0.3324
+    },
+    "good": {
+     "n": 289,
+     "apr_median": 0.2899,
+     "apr_p10": 0.18192,
+     "apr_p90": 0.33766
+    },
+    "great": {
+     "n": 300,
+     "apr_median": 0.2549,
+     "apr_p10": 0.1799,
+     "apr_p90": 0.32765
+    }
+   },
+   "regret": {
+    "lowest_apr": {
+     "mean_regret": 122.382262,
+     "p90_regret": 392.976437,
+     "share_negative_ev": 0.24
+    },
+    "rewards_lowest_fee": {
+     "mean_regret": 122.382262,
+     "p90_regret": 392.976437,
+     "share_negative_ev": 0.24
+    },
+    "value_ignoring_approval": {
+     "mean_regret": 0.051594,
+     "p90_regret": 0.0,
+     "share_negative_ev": 0.007
+    }
+   },
+   "share_not_apply": 0.007,
+   "n_profiles": 3000,
+   "n_distinct_best_cards": 6,
+   "top_best": [
+    {
+     "issuer": "U.S. Bancorp",
+     "name": "Altitude Go Sig",
+     "n": 1206
+    },
+    {
+     "issuer": "Sandia Area Federal Credit Union",
+     "name": "Consumer Credit Card",
+     "n": 742
+    },
+    {
+     "issuer": "Bank Of America, National Association",
+     "name": "Bank of America Travel Rewards",
+     "n": 549
+    }
+   ],
+   "fred": {
+    "TERMCBCCALLNS": 20.97,
+    "TERMCBCCINTNS": 22.3
+   }
+  }
+ ],
+ "matched": {
+  "poor": {
+   "steps": [
+    null,
+    {
+     "n": 44,
+     "median": 0.01065,
+     "mean": 0.011302,
+     "share_up": 0.75,
+     "share_down": 0.136364
+    },
+    {
+     "n": 73,
+     "median": 0.0025,
+     "mean": 0.004748,
+     "share_up": 0.60274,
+     "share_down": 0.054795
+    },
+    {
+     "n": 95,
+     "median": 0.0,
+     "mean": 0.007218,
+     "share_up": 0.336842,
+     "share_down": 0.042105
+    },
+    {
+     "n": 104,
+     "median": 0.0,
+     "mean": -0.000585,
+     "share_up": 0.173077,
+     "share_down": 0.413462
+    },
+    {
+     "n": 82,
+     "median": -0.0025,
+     "mean": -0.000565,
+     "share_up": 0.134146,
+     "share_down": 0.621951
+    },
+    {
+     "n": 73,
+     "median": 0.0,
+     "mean": -0.001112,
+     "share_up": 0.09589,
+     "share_down": 0.493151
+    }
+   ],
+   "cum_median": [
+    0.0,
+    0.01065,
+    0.01315,
+    0.01315,
+    0.01315,
+    0.01065,
+    0.01065
+   ],
+   "cum_mean": [
+    0.0,
+    0.011302,
+    0.01605,
+    0.023268,
+    0.022683,
+    0.022119,
+    0.021007
+   ]
+  },
+  "good": {
+   "steps": [
+    null,
+    {
+     "n": 141,
+     "median": 0.015,
+     "mean": 0.01602,
+     "share_up": 0.808511,
+     "share_down": 0.078014
+    },
+    {
+     "n": 194,
+     "median": 0.005,
+     "mean": 0.00816,
+     "share_up": 0.747423,
+     "share_down": 0.051546
+    },
+    {
+     "n": 232,
+     "median": 0.0,
+     "mean": 0.004458,
+     "share_up": 0.271552,
+     "share_down": 0.099138
+    },
+    {
+     "n": 261,
+     "median": 0.0,
+     "mean": 0.000418,
+     "share_up": 0.249042,
+     "share_down": 0.398467
+    },
+    {
+     "n": 234,
+     "median": -0.0025,
+     "mean": -0.001119,
+     "share_up": 0.132479,
+     "share_down": 0.521368
+    },
+    {
+     "n": 226,
+     "median": 0.0,
+     "mean": -0.00107,
+     "share_up": 0.132743,
+     "share_down": 0.473451
+    }
+   ],
+   "cum_median": [
+    0.0,
+    0.015,
+    0.02,
+    0.02,
+    0.02,
+    0.0175,
+    0.0175
+   ],
+   "cum_mean": [
+    0.0,
+    0.01602,
+    0.02418,
+    0.028637,
+    0.029055,
+    0.027936,
+    0.026866
+   ]
+  },
+  "great": {
+   "steps": [
+    null,
+    {
+     "n": 171,
+     "median": 0.0175,
+     "mean": 0.017501,
+     "share_up": 0.888889,
+     "share_down": 0.05848
+    },
+    {
+     "n": 238,
+     "median": 0.005,
+     "mean": 0.008826,
+     "share_up": 0.798319,
+     "share_down": 0.071429
+    },
+    {
+     "n": 252,
+     "median": 0.0,
+     "mean": 0.004745,
+     "share_up": 0.313492,
+     "share_down": 0.079365
+    },
+    {
+     "n": 277,
+     "median": 0.0,
+     "mean": 0.003978,
+     "share_up": 0.34657,
+     "share_down": 0.389892
+    },
+    {
+     "n": 246,
+     "median": -0.0025,
+     "mean": -0.003683,
+     "share_up": 0.109756,
+     "share_down": 0.658537
+    },
+    {
+     "n": 238,
+     "median": 0.0,
+     "mean": 0.001157,
+     "share_up": 0.201681,
+     "share_down": 0.411765
+    }
+   ],
+   "cum_median": [
+    0.0,
+    0.0175,
+    0.0225,
+    0.0225,
+    0.0225,
+    0.02,
+    0.02
+   ],
+   "cum_mean": [
+    0.0,
+    0.017501,
+    0.026327,
+    0.031072,
+    0.035051,
+    0.031368,
+    0.032525
+   ]
+  }
+ },
+ "seconds": 53.503803
+}

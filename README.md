@@ -16,8 +16,10 @@ What a product analytics team behind a card comparison site needs, on public dat
    outcome the same person reports months later.
 3. **Card recommendation.** First-year value of a card for a spending profile, weighted by the
    chance of approval and the cost of a denial, and the value lost by simpler ranking rules, on the
-   307 real plans offered nationally to anyone in the CFPB Terms of Credit Card Plans survey for July
-   to December 2025 (`ccm/tccp.py`).
+   333 real plans offered nationally to anyone in the CFPB Terms of Credit Card Plans survey for July
+   to December 2025 (`ccm/tccp.py`). The same reader, ranking and profiles run on all seven semesters
+   since July 2022 (`ccm/history.py`): the APR change of the same plan from one semester to the next,
+   chained, against the median of the whole catalogue, and how stable the recommendation is.
 4. **Experiment reading.** Criteo Uplift v2.1 (13.98 million users) and the Hillstrom e-mail test:
    sample ratio, A/A, covariate balance and a classifier check, effects with the delta method,
    regression adjustment (CUPED), power, peeking against the always-valid mSPRT, Holm, and
@@ -48,16 +50,19 @@ python -m tests.make_js_reference && node tests/check_js.js
 * Criteo Uplift Prediction Dataset v2.1 (Diemert et al.), CC BY-NC-SA 4.0, from the Hugging Face
   page of Criteo. Only aggregates are published; the tests use a schema-only stand-in.
 * Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008).
-* CFPB Terms of Credit Card Plans survey data, July 1 to December 31, 2025
-  (`cfpb_tccp-data_2025-12-31.xlsx` from the CFPB's survey page, saved in the data folder). The
-  CFPB server refuses scripted downloads, so the file was saved from a browser.
+* CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025
+  (the seven `cfpb_tccp-data_*.xlsx` files listed in `ccm/history.py`, from the CFPB's survey page,
+  saved in the data folder). The CFPB server refuses scripted downloads, so the files were saved from
+  a browser.
 * CFPB Consumer Complaint Database (API) and FRED series DRTSCLCC, TERMCBCCINTNS, TERMCBCCALLNS.
 
 How the survey becomes a catalogue (`ccm/tccp.py`): plans offered nationally and open to anyone
 (no "requirements for opening") are kept, business cards and plans without a purchase APR are
 dropped; the APR is read per credit tier, and the code 9.99 that some issuers enter for a tier means
 the tier is not offered. The survey gives the kinds of rewards, not their rates, so one assumed
-rate (`recommend.REWARD_RATE`, 1% of spend) stands in for all of them.
+rate (`recommend.REWARD_RATE`, 1% of spend) stands in for all of them. The layout changed over the
+years: July to December 2022 uses other column and tier names (`tccp.normalize`), and until June 2024
+the median APR is blank when the APR varies by tier, so the tier APRs are read instead.
 
 ## Layout
 
@@ -66,6 +71,8 @@ ccm/sce.py          survey cleaning, funnel, latent classes
 ccm/metrics_sql.py  runs sql/metrics.sql in DuckDB
 ccm/approval.py     approval models, calibration, selection probit, discouraged borrowers, beliefs
 ccm/recommend.py    card value, expected value, regret of simple rules
+ccm/tccp.py         the CFPB survey files as a card catalogue
+ccm/history.py      seven semesters: same-plan APR changes, recommendation stability
 ccm/experiment.py   SRM, balance, delta method, CUPED, power, peeking, mSPRT, Holm, X/DR learners, Qini
 ccm/lake.py         gold statistics in DuckDB and Delta
 ccm/report.py       the experiment readout

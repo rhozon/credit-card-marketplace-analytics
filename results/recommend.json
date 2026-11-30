@@ -3524,6 +3524,77 @@
    ]
   },
   {
+   "id": "c222",
+   "issuer": "Comenity Bank",
+   "name": "New York Yankees Mastercard\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3199,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c223",
+   "issuer": "Comenity Bank",
+   "name": "Bread Rewards\u2122 American Express\u00ae",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3399,
+    "great": 0.2624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "travel",
+    "other"
+   ]
+  },
+  {
+   "id": "c224",
+   "issuer": "Comenity Bank",
+   "name": "Caesars Rewards Prestige Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2224
+   },
+   "annual_fee": 149.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
    "id": "c225",
    "issuer": "Comenity Bank",
    "name": "Talbots World Mastercard",
@@ -3557,6 +3628,29 @@
     "poor": null,
     "good": 0.3599,
     "great": 0.3599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c227",
+   "issuer": "Comenity Bank",
+   "name": "Caesars Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2224
    },
    "annual_fee": 0.0,
    "intro_apr": null,
@@ -3616,6 +3710,29 @@
    ]
   },
   {
+   "id": "c230",
+   "issuer": "Comenity Bank",
+   "name": "PlayStation Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3199,
+    "great": 0.2599
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
    "id": "c231",
    "issuer": "Comenity Bank",
    "name": "LOFT Mastercard",
@@ -3635,6 +3752,78 @@
    "bt_fee": 0.0,
    "bt_fee_min": 0.0,
    "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c232",
+   "issuer": "Comenity Capital Bank",
+   "name": "AAA Daily Advantage Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3324,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c233",
+   "issuer": "Comenity Capital Bank",
+   "name": "AAA Daily Advantage Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3324,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
+    "other"
+   ]
+  },
+  {
+   "id": "c234",
+   "issuer": "Comenity Capital Bank",
+   "name": "AAA Travel Advantage Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3224,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
     "other"
    ]
   },
@@ -3685,6 +3874,167 @@
    ]
   },
   {
+   "id": "c237",
+   "issuer": "Comenity Capital Bank",
+   "name": "Unity\u2122 by Hard Rock Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3199,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c238",
+   "issuer": "Comenity Capital Bank",
+   "name": "Good Sam Travel Visa Signature Card",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3499,
+    "great": 0.2799
+   },
+   "annual_fee": 249.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c239",
+   "issuer": "Comenity Capital Bank",
+   "name": "Crypto.com Visa Signature",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3224,
+    "great": 0.2624
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c240",
+   "issuer": "Comenity Capital Bank",
+   "name": "Petco Pay Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3499,
+    "great": 0.2899
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c241",
+   "issuer": "Comenity Capital Bank",
+   "name": "Sephora Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3275,
+    "great": 0.2384
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c242",
+   "issuer": "Comenity Capital Bank",
+   "name": "Good Sam Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3499,
+    "great": 0.2499
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c243",
+   "issuer": "Comenity Capital Bank",
+   "name": "Interval World Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
    "id": "c244",
    "issuer": "Comenity Capital Bank",
    "name": "IKEA Visa",
@@ -3704,6 +4054,260 @@
    "bt_fee": 0.0,
    "bt_fee_min": 0.0,
    "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c245",
+   "issuer": "Comenity Capital Bank",
+   "name": "Ulta Beauty Rewards Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3059,
+    "great": 0.2634
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c246",
+   "issuer": "Comenity Capital Bank",
+   "name": "Sportsman's Warehouse Explorewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c247",
+   "issuer": "Comenity Capital Bank",
+   "name": "Penn National Gaming mycash Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.2924,
+    "great": 0.2024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c248",
+   "issuer": "Comenity Capital Bank",
+   "name": "Lands' End Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3499,
+    "great": 0.2899
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c249",
+   "issuer": "Comenity Capital Bank",
+   "name": "Good Sam Coast to Coast Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3499,
+    "great": 0.2749
+   },
+   "annual_fee": 0.0,
+   "intro_apr": 0.0,
+   "intro_months": 6,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c250",
+   "issuer": "Comenity Capital Bank",
+   "name": "Worldwide Vacation & Travel Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c251",
+   "issuer": "Comenity Capital Bank",
+   "name": "Toyota Rewards Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c252",
+   "issuer": "Comenity Capital Bank",
+   "name": "Lexus Pursuits Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2024
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c253",
+   "issuer": "Comenity Capital Bank",
+   "name": "NFL Extra Points Visa",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3224,
+    "great": 0.2199
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c254",
+   "issuer": "Comenity Capital Bank",
+   "name": "NFL Green Bay Packers Extra Points Mastercard",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3224,
+    "great": 0.1999
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": null,
+   "bt_months": 0,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "other"
+   ]
+  },
+  {
+   "id": "c255",
+   "issuer": "Comenity Capital Bank",
+   "name": "Bread Cashback American Express",
+   "top25": true,
+   "secured": false,
+   "apr": {
+    "none": null,
+    "poor": null,
+    "good": 0.3424,
+    "great": 0.2224
+   },
+   "annual_fee": 0.0,
+   "intro_apr": null,
+   "intro_months": 0,
+   "bt_apr": 0.0,
+   "bt_months": 15,
+   "bt_fee": 0.0,
+   "bt_fee_min": 0.0,
+   "rewards": [
+    "cashback",
     "other"
    ]
   },
@@ -7060,16 +7664,16 @@
   "excluded": {
    "opening_requirement": 177,
    "not_national": 151,
-   "no_purchase_apr": 28
+   "no_purchase_apr": 2
   },
-  "n_cards": 307,
+  "n_cards": 333,
   "n_issuers": 45,
-  "share_top25": 0.899023,
-  "share_fee": 0.283388,
-  "share_rewards": 0.801303,
-  "share_intro": 0.18241,
-  "share_bt": 0.325733,
-  "share_secured": 0.052117,
+  "share_top25": 0.906907,
+  "share_fee": 0.267267,
+  "share_rewards": 0.816817,
+  "share_intro": 0.171171,
+  "share_bt": 0.306306,
+  "share_secured": 0.048048,
   "tiers": {
    "none": {
     "n": 25,
@@ -7084,16 +7688,16 @@
     "apr_p90": 0.3324
    },
    "good": {
-    "n": 263,
-    "apr_median": 0.2849,
-    "apr_p10": 0.17992,
-    "apr_p90": 0.3344
+    "n": 289,
+    "apr_median": 0.2899,
+    "apr_p10": 0.18192,
+    "apr_p90": 0.33766
    },
    "great": {
-    "n": 274,
+    "n": 300,
     "apr_median": 0.2549,
-    "apr_p10": 0.17878,
-    "apr_p90": 0.33165
+    "apr_p10": 0.1799,
+    "apr_p90": 0.32765
    }
   }
  },
@@ -7334,7 +7938,7 @@
   {
    "band": ">760",
    "p": 0.97,
-   "n_eligible": 274,
+   "n_eligible": 300,
    "rank": [
     {
      "id": "c617",
@@ -7396,7 +8000,7 @@
   {
    "band": "680-719",
    "p": 0.83,
-   "n_eligible": 263,
+   "n_eligible": 289,
    "rank": [
     {
      "id": "c60",
@@ -7518,5 +8122,5 @@
    ]
   }
  ],
- "seconds": 29.238298
+ "seconds": 35.09158
 }
