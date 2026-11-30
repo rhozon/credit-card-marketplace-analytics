@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import approval, experiment as E, history, metrics_sql, recommend, sce, tccp
+from . import approval, experiment as E, history, legacy, metrics_sql, recommend, sce, tccp
 from .sce import DATA
 
 warnings.filterwarnings("ignore")
@@ -169,7 +169,13 @@ def run_history() -> dict:
         matched[tier] = {"steps": steps,
                          "cum_median": history.chain([None] + [s["median"] for s in steps[1:]]),
                          "cum_mean": history.chain([None] + [s["mean"] for s in steps[1:]])}
-    res = {"semesters": sem, "matched": matched, "seconds": time.time() - t}
+    # the earlier survey, 1990 to 2022: one plan per institution, read beside the new one, not chained to it
+    old = legacy.load(DATA / legacy.FILE)
+    old_sem = [s | {"fred_all": history.value_at(fred["TERMCBCCALLNS"], s["date"])} for s in legacy.by_semester(old)]
+    res = {"semesters": sem, "matched": matched,
+           "legacy": {"file": legacy.FILE, "semesters": old_sem, "same_plan": legacy.same_plan(old),
+                      "n_rows": int(len(old)), "swapped_fee_grace": list(legacy.SWAPPED_FEE_GRACE)},
+           "seconds": time.time() - t}
     dump("history", res)
     return res
 

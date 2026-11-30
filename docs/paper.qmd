@@ -24,7 +24,8 @@ October 2025) records card applications in the past 12 months, their outcome, di
 stated chance of approval. It has no income, age or education. The Criteo Uplift v2.1 experiment
 (13,979,592 users, 85% exposed to advertising) and the Hillstrom e-mail test (64,000 customers, three
 arms) are the experiments. The CFPB Terms of Credit Card Plans survey (seven semesters, July 2022
-to December 2025, 547 to 729 plans each) gives the card terms. FRED and the CFPB complaint API give
+to December 2025, 547 to 729 plans each) gives the card terms, and its predecessor (January 1990
+to July 2022, 9,538 plans, one per institution) the long view. FRED and the CFPB complaint API give
 context and a guardrail.
 
 ## Methods
@@ -81,7 +82,11 @@ semester) rose 2.0 points for scores of 720 or more, 1.75 for 620 to 719 and 1.1
 against 1.9 points for the average rate paid by accounts assessed interest (FRED). The median APR of
 the whole catalogue for 720 or more rose 5.25 points, because the reporting issuers changed (89 in
 the second half of 2022, 37 to 71 since). The share of profiles better off not applying is 0.7% in
-every semester; the cost of picking the lowest APR ranges from US$ 6 to US$ 352 a year.
+every semester; the cost of picking the lowest APR ranges from US$ 6 to US$ 352 a year. In the
+earlier survey the median APR of each institution's largest plan went from 18.0% (1990) to 12.0%
+(2009) and 15.8% (2022), close to FRED's average card rate; the share of these plans with an annual
+fee fell from 89% to 14%, the share with a variable rate rose from 18% to about 70%, and a
+variable-rate plan's APR changed in 48% of consecutive surveys against 9% for fixed rates.
 
 ## Limits
 

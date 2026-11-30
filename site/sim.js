@@ -68,7 +68,7 @@
   if (!root) return;
   var PT = (document.documentElement.lang || '').toLowerCase().indexOf('pt') === 0;
   var T = PT ? {
-    tabs: ['Chance de aprovação e cartões', 'Termos dos cartões desde 2022', 'Desenhe o experimento', 'Leia o experimento', 'Funil e coortes'],
+    tabs: ['Chance de aprovação e cartões', 'Termos dos cartões desde 1990', 'Desenhe o experimento', 'Leia o experimento', 'Funil e coortes'],
     loading: 'Carregando...', band: 'Faixa de score (autodeclarada)', bands: ['abaixo de 620', '620 a 679', '680 a 719', '720 a 760', 'acima de 760', 'não sei'],
     hasCard: 'Já tem cartão', maxed: 'Estourou o limite nos últimos 12 meses', late: 'Atraso acima de 30 dias nos últimos 12 meses',
     able: 'Chance de conseguir US$ 2.000 em um mês (%)', bal: 'Saldo atual nos cartões (US$)', apps: 'Outros pedidos de crédito no ano',
@@ -95,6 +95,12 @@
     ns: 'North star: aprovados por pessoa com necessidade de crédito', sloos: 'Bancos apertando o crédito de cartão (SLOOS, % líquido, eixo direito)',
     bandT: 'Por faixa de score', segT: 'Segmentos (classes latentes)', share2: 'Parcela', appr: 'Aprovação', belT: 'O que as pessoas acham contra o que acontece',
     belief: 'Chance que a pessoa declara', obs: 'Aprovação observada depois', model: 'Modelo', n: 'n',
+    legT: '1990 a 2022: o maior plano de cada instituição (pesquisa anterior da CFPB)', legAprT: 'Juro anual (%)',
+    legApr: 'Juro mediano do maior plano de cada instituição', legFred: 'Juro médio pago por todas as contas (FRED)',
+    legShareT: 'Parcela dos planos (%)', legVar: 'Juro variável', legFee: 'Com anuidade',
+    legM: function (l) { var m = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']; return m[+l.slice(5) - 1] + ' ' + l.slice(0, 4); },
+    legNote: function (v, nv, f, nf) { return 'Até 2022 cada instituição informava um plano só, o com mais cartões, com um único juro: outro desenho de pesquisa, por isso as duas séries ficam lado a lado e não são emendadas. A pesquisa parou entre julho de 2000 e janeiro de 2001, e julho de 2020 tem só 30 planos (flexibilidade da CFPB na covid). Em janeiro de 2018 a fonte trocou as colunas de anuidade e carência; aqui elas foram destrocadas. No mesmo plano, de uma data para a seguinte, o juro mudou em ' + v + ' das ' + nv + ' comparações de planos de juro variável e em ' + f + ' das ' + nf + ' de juro fixo.'; },
+    newT: 'Desde julho de 2022: todos os planos (pesquisa atual)',
     histT: 'Juro do mesmo plano: variação acumulada desde o 2º semestre de 2022 (mediana, pontos percentuais)',
     sem: function (l) { return l.slice(0, 4) + (l.slice(5) === 'H1' ? ' 1º sem.' : ' 2º sem.'); },
     fredInt: 'Juro médio pago por quem financia saldo (FRED, contas com juros)', pp: 'pontos percentuais',
@@ -103,7 +109,7 @@
     stillNext: 'Melhor plano ainda na pesquisa seguinte', notApply: 'Melhor não pedir',
     histNote: 'A pesquisa ouve os 25 maiores emissores e ao menos 125 outros, e os outros mudam de um semestre para o outro: a mediana de todos os planos mistura mudança de preço com mudança de quem responde. O gráfico compara só o mesmo plano (mesmo emissor e nome) de um semestre para o seguinte e soma as variações. A linha cinza é o juro médio que as contas pagam, que também muda com os saldos.'
   } : {
-    tabs: ['Approval odds and cards', 'Card terms since 2022', 'Design the experiment', 'Read the experiment', 'Funnel and cohorts'],
+    tabs: ['Approval odds and cards', 'Card terms since 1990', 'Design the experiment', 'Read the experiment', 'Funnel and cohorts'],
     loading: 'Loading...', band: 'Credit score band (self-reported)', bands: ['below 620', '620 to 679', '680 to 719', '720 to 760', 'above 760', "don't know"],
     hasCard: 'Already has a card', maxed: 'Maxed out a card in the past 12 months', late: 'Payment 30+ days late in the past 12 months',
     able: 'Chance of raising US$ 2,000 within a month (%)', bal: 'Current card balance (US$)', apps: 'Other credit applications this year',
@@ -130,6 +136,12 @@
     ns: 'North star: approvals per person with a credit need', sloos: 'Banks tightening card credit (SLOOS, net %, right axis)',
     bandT: 'By score band', segT: 'Segments (latent classes)', share2: 'Share', appr: 'Approval', belT: 'What people expect against what happens',
     belief: 'Stated chance', obs: 'Approval observed later', model: 'Model', n: 'n',
+    legT: '1990 to 2022: the largest plan of each institution (the CFPB\'s earlier survey)', legAprT: 'APR (%)',
+    legApr: 'Median APR of each institution\'s largest plan', legFred: 'Average rate paid by all accounts (FRED)',
+    legShareT: 'Share of plans (%)', legVar: 'Variable rate', legFee: 'With an annual fee',
+    legM: function (l) { var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return m[+l.slice(5) - 1] + ' ' + l.slice(0, 4); },
+    legNote: function (v, nv, f, nf) { return 'Until 2022 each institution reported one plan, the one with the most cards, with a single APR: a different survey design, so the two series sit side by side and are not chained. The survey stopped from July 2000 to January 2001, and July 2020 has only 30 plans (the CFPB\'s COVID-19 flexibility). In January 2018 the source swapped the annual fee and grace period columns; they are swapped back here. For the same plan from one date to the next, the APR changed in ' + v + ' of ' + nv + ' comparisons of variable-rate plans and in ' + f + ' of ' + nf + ' of fixed-rate plans.'; },
+    newT: 'Since July 2022: every plan (the current survey)',
     histT: 'APR of the same plan: change since July to December 2022 (median, percentage points)',
     sem: function (l) { return (l.slice(5) === 'H1' ? 'Jan-Jun ' : 'Jul-Dec ') + l.slice(0, 4); },
     fredInt: 'Average rate paid by accounts carrying a balance (FRED, accounts assessed interest)', pp: 'percentage points',
@@ -197,10 +209,37 @@
     document.getElementById('o-table').innerHTML = h;
   }
 
-  // ---------- tab 2: card terms since 2022 (ccm/history.py) ----------
+  // ---------- tab 2: card terms since 1990 (ccm/legacy.py, ccm/history.py) ----------
+  function legacyGrid(L) {   // every survey date from January 1990 to July 2022, so the 2000-2001 suspension shows as a gap
+    var by = {}, out = [];
+    L.forEach(function (r) { by[r.label] = r; });
+    for (var y = +L[0].label.slice(0, 4); y <= +L[L.length - 1].label.slice(0, 4); y++) {
+      ['01', '07'].forEach(function (m) { var k = y + '-' + m; if (k >= L[0].label && k <= L[L.length - 1].label) out.push(by[k] || {label: k}); });
+    }
+    return out;
+  }
   function tabHistory(p) {
-    var h = D.history, S = h.semesters, f0 = S[0].fred_int;
-    p.innerHTML = '<h4>' + T.histT + '</h4><div class="ccm-chart"><canvas id="h-apr"></canvas></div><p class="ccm-note">' + T.histNote + '</p><div id="h-table"></div>';
+    var h = D.history, S = h.semesters, f0 = S[0].fred_int, G = legacyGrid(h.legacy.semesters), sp = h.legacy.same_plan;
+    p.innerHTML = '<h4>' + T.legT + '</h4><div class="ccm-split"><div><h4>' + T.legAprT + '</h4><div class="ccm-chart ccm-chart-s"><canvas id="h-leg-apr"></canvas></div></div>' +
+      '<div><h4>' + T.legShareT + '</h4><div class="ccm-chart ccm-chart-s"><canvas id="h-leg-share"></canvas></div></div></div>' +
+      '<p class="ccm-note">' + T.legNote(pct(sp.variable.share_changed, 0), num(sp.variable.pairs), pct(sp.fixed.share_changed, 0), num(sp.fixed.pairs)) + '</p>' +
+      '<h4>' + T.newT + '</h4><h4>' + T.histT + '</h4><div class="ccm-chart"><canvas id="h-apr"></canvas></div><p class="ccm-note">' + T.histNote + '</p><div id="h-table"></div>';
+    var LC = {apr: '#1d4ed8', variable: '#0d9488', fee: '#b45309'};   // same validated order as below
+    function pc(v) { return v == null ? null : 100 * v; }
+    function lineOpts(unit, yMin, yMax) {
+      return {maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, spanGaps: false,
+        scales: {y: {title: {display: true, text: unit}, min: yMin, max: yMax, grid: {color: '#e5e7eb'}}, x: {grid: {display: false}, ticks: {maxTicksLimit: 8}}},
+        plugins: {legend: {labels: {boxWidth: 12}}, tooltip: {callbacks: {label: function (c) { return c.dataset.label + ': ' + (c.parsed.y == null ? '-' : num(c.parsed.y, 1) + '%'); }}}}};
+    }
+    var labels = G.map(function (r) { return T.legM(r.label); });
+    chart('h-leg-apr', {type: 'line', data: {labels: labels, datasets: [
+      {label: T.legApr, data: G.map(function (r) { return pc(r.apr_median); }), borderColor: LC.apr, backgroundColor: LC.apr, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5},
+      {label: T.legFred, data: G.map(function (r) { return r.fred_all == null ? null : r.fred_all; }), borderColor: C.grey, backgroundColor: C.grey, borderDash: [5, 4], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5}]},
+      options: lineOpts('%', 10, 20)});
+    chart('h-leg-share', {type: 'line', data: {labels: labels, datasets: [
+      {label: T.legVar, data: G.map(function (r) { return pc(r.share_variable); }), borderColor: LC.variable, backgroundColor: LC.variable, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5},
+      {label: T.legFee, data: G.map(function (r) { return pc(r.share_annual_fee); }), borderColor: LC.fee, backgroundColor: LC.fee, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5}]},
+      options: lineOpts('%', 0, 100)});
     var HC = {great: '#1d4ed8', good: '#0d9488', poor: '#b45309'};   // validated categorical order (dataviz validate_palette.js)
     var ds = ['great', 'good', 'poor'].map(function (t) {
       return {label: T.tierName[t], data: h.matched[t].cum.map(function (x) { return 100 * x; }), borderColor: HC[t], backgroundColor: HC[t],

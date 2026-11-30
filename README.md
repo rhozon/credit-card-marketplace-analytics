@@ -19,7 +19,10 @@ What a product analytics team behind a card comparison site needs, on public dat
    333 real plans offered nationally to anyone in the CFPB Terms of Credit Card Plans survey for July
    to December 2025 (`ccm/tccp.py`). The same reader, ranking and profiles run on all seven semesters
    since July 2022 (`ccm/history.py`): the APR change of the same plan from one semester to the next,
-   chained, against the median of the whole catalogue, and how stable the recommendation is.
+   chained, against the median of the whole catalogue, and how stable the recommendation is. The
+   CFPB's earlier survey (1990 to 2022, one plan per institution, `ccm/legacy.py`) gives the long view:
+   the median APR against FRED's average card rate, the share of plans with an annual fee or a
+   variable rate, and how often the same plan's APR changes.
 4. **Experiment reading.** Criteo Uplift v2.1 (13.98 million users) and the Hillstrom e-mail test:
    sample ratio, A/A, covariate balance and a classifier check, effects with the delta method,
    regression adjustment (CUPED), power, peeking against the always-valid mSPRT, Holm, and
@@ -54,6 +57,10 @@ python -m tests.make_js_reference && node tests/check_js.js
   (the seven `cfpb_tccp-data_*.xlsx` files listed in `ccm/history.py`, from the CFPB's survey page,
   saved in the data folder). The CFPB server refuses scripted downloads, so the files were saved from
   a browser.
+* CFPB credit card survey data, January 1990 to July 2022, exported as CSV from
+  data.consumerfinance.gov/Credit-Card-Survey-Data (saved as `tccp-legacy/tccp_1990-2022.csv`). In
+  its January 2018 batch the annual fee and grace period columns are swapped; `ccm/legacy.py` swaps
+  them back.
 * CFPB Consumer Complaint Database (API) and FRED series DRTSCLCC, TERMCBCCINTNS, TERMCBCCALLNS.
 
 How the survey becomes a catalogue (`ccm/tccp.py`): plans offered nationally and open to anyone
@@ -73,6 +80,7 @@ ccm/approval.py     approval models, calibration, selection probit, discouraged 
 ccm/recommend.py    card value, expected value, regret of simple rules
 ccm/tccp.py         the CFPB survey files as a card catalogue
 ccm/history.py      seven semesters: same-plan APR changes, recommendation stability
+ccm/legacy.py       the 1990 to 2022 survey: one plan per institution
 ccm/experiment.py   SRM, balance, delta method, CUPED, power, peeking, mSPRT, Holm, X/DR learners, Qini
 ccm/lake.py         gold statistics in DuckDB and Delta
 ccm/report.py       the experiment readout

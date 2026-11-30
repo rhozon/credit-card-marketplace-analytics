@@ -28,6 +28,9 @@ d = {
                        "still_next": x.get("best_still_offered_next"), "fred_int": x["fred"]["TERMCBCCINTNS"]}
                       for x in hi["semesters"]],
         "matched": {t: {"cum": m["cum_median"], "n": [st["n"] if st else None for st in m["steps"]]} for t, m in hi["matched"].items()},
+        "legacy": {"semesters": [{k: x[k] for k in ("label", "n_plans", "apr_median", "share_variable", "share_annual_fee", "fred_all")}
+                                 for x in hi["legacy"]["semesters"]],
+                   "same_plan": hi["legacy"]["same_plan"]},
     },
 }
 for k in ("x_learner", "dr_learner"):

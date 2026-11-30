@@ -40,6 +40,9 @@ know whether each change to the product worked. This case answers the three with
 * **CFPB Terms of Credit Card Plans survey** (seven semesters, July 2022 to December 2025): 547
   to 729 plans a semester as their issuers reported them. The calculator ranks the 333 of July to
   December 2025 offered nationally to anyone; the earlier six give the history of card terms.
+* **CFPB credit card survey, 1990 to 2022** (data.consumerfinance.gov): 9,538 plans in 64 survey
+  dates, one per institution (the plan with the most cards), with its APR, whether it is fixed or
+  variable, the annual fee, the late fee and the grace period.
 * **CFPB complaint database** (API, 366,831 credit card complaints) for the guardrail metric, and
   **FRED** for the share of banks tightening card standards and the average card interest rate.
 :::
@@ -48,14 +51,14 @@ know whether each change to the product worked. This case answers the three with
 ## Try it
 
 Pick a profile and see the approval odds and 333 real card plans ranked by expected value; see how
-card terms moved since 2022; size an experiment; read a real 13.98 million-user test with its
+card terms moved since 1990; size an experiment; read a real 13.98 million-user test with its
 checks; follow the funnel since 2013.
 
 ```{=html}
-<link rel="stylesheet" href="../assets/case17/sim.css?v=3">
-<div id="ccm-app" data-src="../assets/case17/data.json?v=3"></div>
+<link rel="stylesheet" href="../assets/case17/sim.css?v=4">
+<div id="ccm-app" data-src="../assets/case17/data.json?v=4"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../assets/case17/sim.js?v=3"></script>
+<script src="../assets/case17/sim.js?v=4"></script>
 ```
 
 The odds, card values, sample sizes and mSPRT statistic on this page are computed by a port of the
@@ -106,7 +109,10 @@ and at least 125 others, and the others need not be the same from one semester t
 survey FAQ), so the median APR of all plans mixes price changes with changes in who reports. Price
 changes are read on the same plan (same issuer and product name) from one semester to the next,
 and the median changes are added up from July to December 2022. The average rate paid by accounts
-assessed interest (FRED) is set beside them.
+assessed interest (FRED) is set beside them. The earlier survey (1990 to 2022) asked each
+institution for one plan, its largest, with a single APR, so it is read beside the new one and not
+chained to it: only 30 of its 146 plans of July 2022 appear by name in the new survey. Its January
+2018 batch has the annual fee and grace period columns swapped, and they are swapped back.
 
 **Reading an experiment: checks first.** Sample ratio against the planned split (Fabijan et al.,
 2019); an A/A split of the control group; standardised differences of the 12 pre-treatment
@@ -181,6 +187,17 @@ percentile), and the no-fee rewards plan with the lowest APR leaves the same, be
 same plan. Almost all of that loss falls on the 63% of profiles who carry a balance (US$ 193 each):
 they pay the regular rate where a 0% introductory period was on offer.
 
+**Thirty-two years of the largest plans.** The median APR of the plan with the most cards at each
+institution was 18.0% in January 1990, fell to 12.0% in January 2009 and was 15.8% in July 2022. It
+stayed close to the average rate paid by all accounts (FRED, from late 1994): 0.7 points above it
+in the median survey date, between 1.6 below (January 2010) and 2.7 above (July 2020, when only 30
+plans were reported). What changed more is the shape of the price. 89% of these plans charged an
+annual fee in January 1990, 5% in January 2017 and 14% in July 2022. 18% had a variable rate in
+January 1990, about 70% since 2010, almost all tied to the prime rate. For the same plan from one
+survey date to the next, the APR changed in 48% of 3,815 comparisons of variable-rate plans and in
+9% of 2,487 of fixed-rate plans. For a comparison page, a fixed-rate quote ages slowly and a
+variable one has to be refreshed whenever rates move.
+
 **Three years of card terms.** For the same plan, the APR offered to scores of 720 or more rose
 1.75 points from the second half of 2022 to the first half of 2023 and 0.5 more by the end of 2023,
 did not move in 2024, and fell a quarter point in 2025: 2.0 points in all, 1.75 for 620 to 719 and
@@ -234,7 +251,8 @@ which card or issuer was requested, so the odds are those of a generic card appl
 given card. The card terms are what issuers reported to the CFPB for July to December 2025 and
 may have changed since; plans that need a membership or affiliation are left out; the calculator
 ranks the latest semester, and the earlier six serve the history, where plans are matched by issuer
-and product name, so a renamed plan counts as a new one. The survey has no reward rates, so one assumed rate stands in for
+and product name, so a renamed plan counts as a new one. The 1990 to 2022 survey reports one plan per
+institution and is not chained to the current one. The survey has no reward rates, so one assumed rate stands in for
 all of them. Value counts the first year only, which favours long 0% introductory periods, and not
 applying is worth zero, so interest on a balance kept on another card is not counted. The fairness check compares calibration by the
 groups the data has (score band, financial fragility, home ownership), in the spirit of Fuster et
@@ -274,14 +292,14 @@ python -m ccm.report                  # the experiment readout
 node tests/check_js.js                # the page's calculations = Python
 ```
 
-The suite has **48 tests** (the PySpark one runs in CI, with Java), and CI also runs the 512 checks
+The suite has **53 tests** (the PySpark one runs in CI, with Java), and CI also runs the 512 checks
 of the JavaScript against the Python on every push.
 :::
 
 ::: {.rh-section}
 ## References
 
-Data: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), used under its terms; FRBNY disclaims responsibility for this analysis and interpretation. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025, and CFPB, TCCP Survey FAQs. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+Data: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), used under its terms; FRBNY disclaims responsibility for this analysis and interpretation. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025, and CFPB, TCCP Survey FAQs. CFPB credit card survey data, January 1990 to July 2022 (data.consumerfinance.gov). CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS, TERMCBCCALLNS).
 
 - Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)

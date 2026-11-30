@@ -42,6 +42,9 @@ responde às três com dados públicos.
   2025): de 547 a 729 planos por semestre, como os emissores os informaram. A calculadora ordena os
   333 de julho a dezembro de 2025 oferecidos em todo o país a qualquer pessoa; os seis anteriores
   dão a história dos termos dos cartões.
+* **Pesquisa de cartões da CFPB, 1990 a 2022** (data.consumerfinance.gov): 9.538 planos em 64 datas
+  de pesquisa, um por instituição (o plano com mais cartões), com o juro, se é fixo ou variável, a
+  anuidade, a multa por atraso e a carência.
 * **Base de reclamações da CFPB** (API, 366.831 reclamações sobre cartão) para a métrica de
   proteção, e **FRED** para a parcela de bancos apertando o crédito de cartão e o juro médio.
 :::
@@ -50,14 +53,14 @@ responde às três com dados públicos.
 ## Experimente
 
 Escolha um perfil e veja a chance de aprovação e 333 planos reais de cartão ordenados por valor esperado;
-veja como os termos dos cartões mudaram desde 2022; dimensione um experimento; leia um teste real
+veja como os termos dos cartões mudaram desde 1990; dimensione um experimento; leia um teste real
 de 13,98 milhões de usuários com suas checagens; acompanhe o funil desde 2013.
 
 ```{=html}
-<link rel="stylesheet" href="../../assets/case17/sim.css?v=3">
-<div id="ccm-app" data-src="../../assets/case17/data.json?v=3"></div>
+<link rel="stylesheet" href="../../assets/case17/sim.css?v=4">
+<div id="ccm-app" data-src="../../assets/case17/data.json?v=4"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="../../assets/case17/sim.js?v=3"></script>
+<script src="../../assets/case17/sim.js?v=4"></script>
 ```
 
 A chance, o valor dos cartões, o tamanho de amostra e a estatística do mSPRT desta página são
@@ -109,7 +112,10 @@ ao menos 125 outros, e os outros não precisam ser os mesmos de um semestre para
 pesquisa na CFPB), então o juro mediano de todos os planos mistura mudança de preço com mudança de
 quem responde. A mudança de preço é lida no mesmo plano (mesmo emissor e mesmo nome de produto) de
 um semestre para o seguinte, e as variações medianas são somadas desde julho a dezembro de 2022. O
-juro médio pago pelas contas que pagam juros (FRED) fica ao lado.
+juro médio pago pelas contas que pagam juros (FRED) fica ao lado. A pesquisa anterior (1990 a 2022)
+pedia a cada instituição um plano só, o maior, com um único juro, então ela é lida ao lado da nova e
+não emendada nela: só 30 dos seus 146 planos de julho de 2022 aparecem pelo nome na pesquisa nova. No
+lote de janeiro de 2018 as colunas de anuidade e de carência vêm trocadas, e foram destrocadas.
 
 **Ler um experimento: checagens primeiro.** Divisão observada contra a planejada (Fabijan et al.,
 2019); um A/A dentro do controle; diferenças padronizadas das 12 variáveis anteriores ao
@@ -183,6 +189,17 @@ percentil 90), e o plano com recompensa sem anuidade de menor juro deixa o mesmo
 mesmo plano. Quase toda essa perda cai sobre os 63% dos perfis que carregam saldo (US$ 193 cada):
 eles pagam o juro normal onde havia um período promocional a 0%.
 
+**Trinta e dois anos dos maiores planos.** O juro anual mediano do plano com mais cartões de cada
+instituição era 18,0% em janeiro de 1990, caiu para 12,0% em janeiro de 2009 e estava em 15,8% em
+julho de 2022. Ele ficou perto do juro médio pago por todas as contas (FRED, desde o fim de 1994):
+0,7 ponto acima na data mediana, entre 1,6 abaixo (janeiro de 2010) e 2,7 acima (julho de 2020,
+quando só 30 planos foram informados). O que mudou mais foi o formato do preço. 89% desses planos
+cobravam anuidade em janeiro de 1990, 5% em janeiro de 2017 e 14% em julho de 2022. 18% tinham juro
+variável em janeiro de 1990, cerca de 70% desde 2010, quase todos atrelados à taxa prime. No mesmo
+plano, de uma data da pesquisa para a seguinte, o juro mudou em 48% das 3.815 comparações de planos
+de juro variável e em 9% das 2.487 de juro fixo. Para uma página de comparação, a cotação de um plano
+de juro fixo envelhece devagar, e a de um variável precisa ser atualizada sempre que os juros mudam.
+
 **Três anos de termos de cartão.** No mesmo plano, o juro oferecido a quem tem score de 720 ou mais
 subiu 1,75 ponto do segundo semestre de 2022 para o primeiro de 2023 e mais 0,5 até o fim de 2023,
 ficou parado em 2024 e caiu um quarto de ponto em 2025: 2,0 pontos no total, 1,75 para 620 a 719 e
@@ -237,7 +254,8 @@ qual cartão ou emissor foi pedido, então a chance é a de um pedido genérico 
 cartão específico. Os termos dos cartões são os que os emissores informaram à CFPB para julho a
 dezembro de 2025 e podem ter mudado; planos que exigem vínculo ou associação ficam de fora; a
 calculadora ordena o semestre mais recente, e os seis anteriores servem à história, onde os planos
-são pareados por emissor e nome de produto, então um plano que mudou de nome conta como novo. A pesquisa não traz taxa de recompensa, então uma taxa suposta vale
+são pareados por emissor e nome de produto, então um plano que mudou de nome conta como novo. A
+pesquisa de 1990 a 2022 informa um plano por instituição e não é emendada na atual. A pesquisa não traz taxa de recompensa, então uma taxa suposta vale
 para todos. O valor conta só o primeiro ano, o que favorece períodos promocionais longos a 0%, e não
 pedir vale zero, então o juro de um saldo mantido em outro cartão não entra na conta. A checagem de equidade compara a calibração pelos grupos que os dados têm (faixa de score,
 fragilidade financeira, casa própria), no espírito de Fuster et al. (2022); renda, idade e atributos
@@ -277,14 +295,14 @@ python -m ccm.report                  # a leitura do experimento
 node tests/check_js.js                # os cálculos da página = Python
 ```
 
-A suíte tem **48 testes** (o de PySpark roda no CI, com Java), e o CI também roda as 512 checagens
+A suíte tem **53 testes** (o de PySpark roda no CI, com Java), e o CI também roda as 512 checagens
 do JavaScript contra o Python a cada push.
 :::
 
 ::: {.rh-section}
 ## Referências
 
-Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025, and CFPB, TCCP Survey FAQs. CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS).
+Dados: Survey of Consumer Expectations, Credit Access Survey, © 2013-2026 Federal Reserve Bank of New York (FRBNY), usado conforme seus termos; o FRBNY não se responsabiliza por esta análise e interpretação. Criteo Uplift Prediction Dataset v2.1 (CC BY-NC-SA 4.0). Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008). CFPB Terms of Credit Card Plans survey data, seven semesters, July 1, 2022 to December 31, 2025, and CFPB, TCCP Survey FAQs. CFPB credit card survey data, January 1990 to July 2022 (data.consumerfinance.gov). CFPB Consumer Complaint Database. FRED, Federal Reserve Bank of St. Louis (DRTSCLCC, TERMCBCCINTNS, TERMCBCCALLNS).
 
 - Agarwal, S., Chomsisengphet, S., Mahoney, N. and Stroebel, J. (2015). Regulating Consumer Financial Products: Evidence from Credit Cards. *The Quarterly Journal of Economics*, 130(1), 111-164. [doi:10.1093/qje/qju037](https://doi.org/10.1093/qje/qju037)
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *Proceedings of the sixth ACM international conference on Web search and data mining*, 123-132. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)
