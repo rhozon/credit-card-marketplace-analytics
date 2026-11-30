@@ -27,3 +27,6 @@
 @media (max-width: 760px) { #ccm-app .ccm-split { grid-template-columns: minmax(0, 1fr); } #ccm-app .ccm-chart { height: 320px; } }
 #ccm-app .ccm-table td small { opacity: .7; }
 #ccm-app .ccm-table td:first-child { min-width: 11rem; }
+#ccm-app .ccm-hist td:first-child { min-width: 6.5rem; white-space: nowrap; }
+#ccm-app .ccm-hist th.plan, #ccm-app .ccm-hist td.plan { text-align: left; min-width: 15rem; }
+#ccm-app .ccm-hist td:last-child { text-align: right; }

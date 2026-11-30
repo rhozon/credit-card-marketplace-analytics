@@ -213,11 +213,11 @@
         scales: {y: {title: {display: true, text: T.pp}, grid: {color: '#e5e7eb'}}, x: {grid: {display: false}}},
         plugins: {legend: {labels: {boxWidth: 12}}, tooltip: {callbacks: {label: function (c) {
           return c.dataset.label + ': ' + (c.parsed.y >= 0 ? '+' : '') + num(c.parsed.y, 2) + ' pp'; }}}}}});
-    var t = '<table class="ccm-table"><thead><tr><th>' + T.semester + '</th><th>' + T.plans + '</th><th>' + T.ranked + '</th><th>' + T.issuers + '</th><th>' +
-      T.aprGreat + '</th><th>' + T.introS + '</th><th>' + T.lowCost + '</th><th>' + T.bestP + '</th><th>' + T.stillNext + '</th><th>' + T.notApply + '</th></tr></thead><tbody>';
+    var t = '<table class="ccm-table ccm-hist"><thead><tr><th>' + T.semester + '</th><th>' + T.plans + '</th><th>' + T.ranked + '</th><th>' + T.issuers + '</th><th>' +
+      T.aprGreat + '</th><th>' + T.introS + '</th><th>' + T.lowCost + '</th><th class="plan">' + T.bestP + '</th><th>' + T.stillNext + '</th><th>' + T.notApply + '</th></tr></thead><tbody>';
     S.forEach(function (s) {
       t += '<tr><td>' + T.sem(s.label) + '</td><td>' + num(s.n_plans) + '</td><td>' + num(s.n_cards) + '</td><td>' + num(s.n_issuers) + '</td><td>' + pct(s.apr.great, 1) +
-        '</td><td>' + pct(s.share_intro, 0) + '</td><td>' + usd(s.regret_lowest_apr) + '</td><td>' +
+        '</td><td>' + pct(s.share_intro, 0) + '</td><td>' + usd(s.regret_lowest_apr) + '</td><td class="plan">' +
         (s.best ? esc(s.best.name) + '<br><small>' + esc(s.best.issuer) + ', ' + pct(s.best.share, 0) + (PT ? ' dos perfis' : ' of profiles') + '</small>' : '-') +
         '</td><td>' + (s.still_next == null ? '-' : pct(s.still_next, 0)) + '</td><td>' + pct(s.share_not_apply, 1) + '</td></tr>';
     });
